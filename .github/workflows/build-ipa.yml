@@ -1,0 +1,212 @@
+name: Build IPA and test on simulator
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'dist/**'
+      - 'README.md'
+      - 'design/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Check strings
+        run: python3 tools/check_strings.py
+
+      - name: Generate Xcode project
+        run: |
+          xcodegen generate
+          xcodebuild -list -project DAEF.xcodeproj
+
+      - name: Build without code signing
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project DAEF.xcodeproj \
+            -scheme DAEF \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            clean build 2>&1 | tee build.log | grep -E "error:|warning: .*(Swift|deprecated)|BUILD|Compiling|Linking" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Package IPA
+        run: |
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          test -n "$APP_PATH"
+          rm -rf dist/Payload dist/DAEF-unsigned.ipa
+          mkdir -p dist/Payload
+          cp -R "$APP_PATH" dist/Payload/
+          cd dist
+          zip -qr DAEF-unsigned.ipa Payload
+          unzip -l DAEF-unsigned.ipa | tail -1
+          ls -la DAEF-unsigned.ipa
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Payload/DAEF.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" Payload/DAEF.app/Info.plist
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAEF-unsigned-ipa
+          path: dist/DAEF-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Keep build errors
+        if: failure()
+        run: |
+          mkdir -p qa
+          grep -E "error:" build.log | head -200 > qa/build-errors.txt || true
+          tail -200 build.log > qa/build-tail.txt || true
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: qa/
+
+      - name: Commit IPA to dist/ (stable direct link)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp dist/DAEF-unsigned.ipa /tmp/DAEF-unsigned.ipa
+          git fetch origin main
+          git checkout -B main origin/main
+          mkdir -p dist && cp /tmp/DAEF-unsigned.ipa dist/DAEF-unsigned.ipa
+          git add dist/DAEF-unsigned.ipa
+          git -c commit.gpgsign=false commit -m "Update dist IPA (build ${{ github.run_number }}) [skip ci]" || echo "no change"
+          git push origin main
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" dist/DAEF-unsigned.ipa \
+            --repo "${{ github.repository }}" \
+            --title "DAEF build ${{ github.run_number }}" \
+            --notes "Unsigned IPA. Sign it with your own tool (ESign, Sideloadly, AltStore...) before installing."
+
+  test:
+    name: Simulator tests and screenshots
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select the newest Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Pick and boot a simulator
+        id: sim
+        run: |
+          UDID=$(python3 tools/pick_sim.py)
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project DAEF.xcodeproj -scheme DAEF \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build-test.log | grep -E "error:|BUILD|TEST BUILD" || true
+          grep -q "TEST BUILD SUCCEEDED" build-test.log
+
+      - name: Put photos and videos in the simulator, install, grant access
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          xcrun simctl addmedia "$UDID" UITests/Fixtures/*.jpg UITests/Fixtures/*.mp4
+          APP=$(find DD/Build/Products -maxdepth 2 -name "DAEF.app" -path "*iphonesimulator*" | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant photos sa.daef.app || echo "privacy grant failed (the tests handle the prompt)"
+
+      - name: Run UI tests
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project DAEF.xcodeproj -scheme DAEF \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DD \
+            -resultBundlePath TestResults.xcresult 2>&1 | tee test.log | grep -E "Test Case|error|failed|passed|\*\* TEST" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" test.log
+
+      - name: Collect results
+        if: always()
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          mkdir -p qa/shots
+          if [ -d TestResults.xcresult ]; then
+            xcrun xcresulttool export attachments --path TestResults.xcresult --output-path qa-raw || true
+            [ -f qa-raw/manifest.json ] && python3 tools/collect_shots.py qa-raw qa/shots || true
+            for f in qa/shots/*.txt; do [ -f "$f" ] && mv "$f" qa/; done
+            xcrun xcresulttool get test-results summary --path TestResults.xcresult --compact > qa/summary.json || true
+            xcrun xcresulttool get test-results tests --path TestResults.xcresult --compact > qa/tests.json || true
+          fi
+          xcrun simctl spawn "$UDID" log show --last 90m --style compact --predicate 'subsystem == "sa.daef.app"' > qa/app-log.txt 2>/dev/null || true
+          grep -E "Test Case|error|XCTAssert|failed" test.log | head -300 > qa/test-lines.txt || true
+          tail -150 test.log > qa/test-tail.txt || true
+          echo "commit=${{ github.sha }} run=${{ github.run_number }} result=${{ steps.tests.outcome }}" > qa/RUN.txt
+          ls -la qa qa/shots | head -80
+
+      - name: Publish results to the qa-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/qa && cp -R qa /tmp/qa
+          git checkout --orphan qa-results-tmp
+          git rm -rf . > /dev/null 2>&1 || true
+          rm -rf ./*
+          cp -R /tmp/qa/. .
+          git add -A
+          git -c commit.gpgsign=false commit -m "QA results for ${{ github.sha }} (run ${{ github.run_number }})" > /dev/null
+          git push -f origin HEAD:qa-results
+
+      - name: Fail the job when tests failed
+        if: steps.tests.outcome != 'success'
+        run: exit 1

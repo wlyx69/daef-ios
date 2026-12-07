@@ -1,0 +1,152 @@
+/* DAEF — Arabic (default) */
+"tab.home" = "الرئيسية";
+"tab.review" = "مراجعة";
+"tab.settings" = "الإعدادات";
+
+"home.how" = "كيف يشتغل";
+"home.toDelete" = "بينحذف";
+"home.nothingToDelete" = "ما فيه شي ينحذف";
+"home.breakdown" = "صور %@  ·  فيديو %@";
+"home.toKeep" = "بيبقى";
+"home.favorites" = "مفضّلة";
+"home.keptShare" = "%@ من مكتبتك بيبقى";
+"home.hiddenProtected" = "المخفية محمية: %@";
+"home.includes" = "يشمل";
+"home.photos" = "الصور";
+"home.videos" = "الفيديو";
+"home.noFavorites.title" = "ما عندك ولا مفضّلة";
+"home.noFavorites.body" = "يعني كل الصور والفيديو بتنحذف. حط قلب على اللي تبيه من «مراجعة» أو من تطبيق الصور.";
+"home.deleteButton" = "احذف %@";
+"home.reviewFirst" = "راجع قبل الحذف";
+"home.recoverNote" = "تروح «المحذوفة مؤخرًا» 30 يوم وتقدر ترجعها";
+
+"confirm.title" = "متأكد؟";
+"confirm.delete" = "بينحذف";
+"confirm.keep" = "بيبقى";
+"confirm.note.recover" = "تروح «المحذوفة مؤخرًا» وتقدر ترجعها خلال 30 يوم.";
+"confirm.note.icloud" = "لو صور iCloud شغالة، الحذف يشمل كل أجهزتك.";
+"confirm.note.apple" = "بعدها آبل بتسألك تأكيد أخير.";
+"confirm.note.hidden" = "الصور المخفية (%@) محمية وما تنحذف.";
+"confirm.noFavorites.ack" = "فاهم إن كل شي بينحذف";
+"confirm.authFailed" = "ما تم التأكيد بـ %@. جرّب مرة ثانية.";
+
+"common.cancel" = "إلغاء";
+"common.back" = "رجوع";
+"common.done" = "تم";
+"common.close" = "إغلاق";
+"common.undo" = "تراجع";
+
+"faceid.reason" = "تأكيد قبل حذف الصور";
+
+"flow.waiting.title" = "آبل بتسألك الحين";
+"flow.waiting.body" = "اضغط «حذف» في النافذة اللي طلعت عشان يكمل.";
+"flow.deleting.title" = "جاري الحذف…";
+"flow.deleting.body" = "لا تقفل التطبيق. المكتبات الكبيرة تاخذ شوي.";
+"flow.cancelled.title" = "انلغى الحذف";
+"flow.cancelled.body" = "ما انحذف ولا شي.";
+"flow.failed.title" = "ما كمل الحذف";
+"flow.failed.body" = "ما انحذف شي. السبب من آبل: %@";
+"flow.stuck.title" = "نافذة آبل ما طلعت";
+"flow.stuck.body" = "هذا خلل معروف عند آبل، يصير غالبًا مع صور ProRAW الجديدة. جرّب كذا:";
+"flow.stuck.step1" = "افتح تطبيق الصور وبعدها سكّره";
+"flow.stuck.step2" = "أعد تشغيل الجوال";
+"flow.stuck.step3" = "ارجع هنا وجرّب مرة ثانية";
+
+"result.title" = "انتهينا";
+"result.deleted" = "انحذفت";
+"result.kept" = "%@ باقية مثل ما هي";
+"result.freeSpace.title" = "عشان تفضّي المساحة الحين";
+"result.freeSpace.step1" = "افتح تطبيق الصور";
+"result.freeSpace.step2" = "انزل لألبوم «المحذوفة مؤخرًا»";
+"result.freeSpace.step3" = "«اختيار» وبعدها «حذف الكل»";
+"result.openPhotos" = "افتح الصور";
+
+"review.newestFirst" = "الأحدث أولًا";
+"review.segment.delete" = "بينحذف %@";
+"review.segment.keep" = "بيبقى %@";
+"review.hint.delete" = "اضغط القلب على أي صورة تبيها تبقى";
+"review.hint.keep" = "شيل القلب من أي صورة عشان تنحذف";
+"review.empty.delete" = "ما فيه شي ينحذف";
+"review.empty.keep" = "ما عندك مفضّلة للحين.\nحط قلب من «بينحذف».";
+"review.toast.failed" = "ما قدرت أغيّرها، جرّب مرة ثانية";
+"review.toast.saved" = "انحفظت، بتبقى";
+"review.toast.unsaved" = "انشال القلب، بتنحذف";
+"review.heart.remove" = "شيل القلب";
+"review.heart.add" = "حط قلب عشان تبقى";
+"review.cell.video" = "فيديو";
+"review.cell.photo" = "صورة";
+
+"viewer.kept" = "بتبقى";
+"viewer.keep" = "خلها تبقى";
+
+"onboarding.skip" = "تخطي";
+"onboarding.1.title" = "احذف كل الصور…\nإلا المفضّلة";
+"onboarding.1.body" = "تنظيف كامل بضغطة وحدة، والصور اللي عليها قلب تبقى مثل ما هي.";
+"onboarding.2.title" = "القلب يحميها";
+"onboarding.2.body" = "أي صورة أو فيديو عليه قلب في تطبيق الصور يبقى. وتقدر تحط القلب من داخل التطبيق قبل الحذف.";
+"onboarding.3.title" = "تقدر ترجع أي شي";
+"onboarding.3.body" = "المحذوفات تروح «المحذوفة مؤخرًا» 30 يوم، وآبل تسألك قبل أي حذف.";
+"onboarding.pageOf" = "الصفحة %@ من %@";
+"onboarding.next" = "التالي";
+"onboarding.start" = "ابدأ";
+
+"permission.ask.title" = "نحتاج نشوف صورك";
+"permission.ask.body" = "عشان نعدّ صورك ونحذف اللي مو مفضّلة. كل شي يصير داخل جوالك، وما يطلع منه شي.";
+"permission.ask.button" = "اسمح بالوصول للصور";
+"permission.limited.title" = "الوصول محدود";
+"permission.limited.body" = "اخترت صور معيّنة بس، فالتطبيق ما يشوف الباقي. غيّر الوصول إلى «كل الصور» من الإعدادات.";
+"permission.denied.title" = "الوصول مقفول";
+"permission.denied.body" = "DAEF يحتاج يشوف صورك عشان يعدّها ويحذف اللي مو مفضّلة. فعّل الوصول من الإعدادات.";
+"permission.openSettings" = "افتح الإعدادات";
+"permission.tip.full" = "اختر الوصول الكامل. لو اخترت «محدود» التطبيق يشوف بس الصور اللي تحددها.";
+"permission.tip.private" = "ما فيه حساب ولا إنترنت ولا جمع بيانات.";
+
+"appearance.system" = "تلقائي";
+"appearance.light" = "فاتح";
+"appearance.dark" = "غامق";
+
+"settings.section.deletion" = "الحذف";
+"settings.hidden" = "الصور المخفية";
+"settings.hidden.on" = "تنحذف مع الباقي";
+"settings.hidden.off" = "محمية، ما تنحذف";
+"settings.faceid" = "%@ قبل الحذف";
+"settings.faceid.sub" = "طبقة أمان زيادة";
+"settings.section.display" = "العرض";
+"settings.appearance" = "المظهر";
+"settings.language" = "اللغة";
+"settings.section.support" = "الدعم";
+"settings.how" = "كيف يشتغل";
+"settings.contact" = "تواصل معنا";
+"settings.rate" = "قيّم التطبيق";
+"settings.rate.later" = "شكرًا لك! التقييم يكتمل لما ينزل التطبيق في App Store";
+"settings.share" = "شارك التطبيق";
+"settings.share.message" = "DAEF يحذف كل صورك إلا المفضّلة";
+"settings.section.about" = "عن التطبيق";
+"settings.privacy" = "الخصوصية";
+"settings.history" = "سجل التنظيف";
+"settings.history.none" = "ما فيه للحين";
+"settings.version" = "الإصدار";
+"settings.footer" = "DAEF · صُمّم في الرياض";
+
+"contact.title" = "تواصل معنا";
+"contact.subtitle" = "نقرأ كل رسالة ونرد عليك.";
+"contact.email" = "إيميل";
+"contact.soon" = "قريبًا";
+"contact.whatsapp" = "واتساب";
+"contact.whatsapp.hello" = "هلا، عندي سؤال عن DAEF";
+"contact.idea" = "اقترح فكرة";
+"contact.idea.subject" = "اقتراح لـ DAEF";
+"contact.bug" = "بلّغ عن مشكلة";
+"contact.bug.subject" = "مشكلة في DAEF";
+"contact.note" = "بلاغ المشكلة يرفق رقم الإصدار ونسخة iOS بس، بدون أي صور.";
+
+"privacy.lead" = "صورك ما تطلع من جوالك.";
+"privacy.point1" = "كل شي يصير على جهازك: العد والمراجعة والحذف.";
+"privacy.point2" = "ما فيه إنترنت ولا حساب ولا سيرفر.";
+"privacy.point3" = "ما فيه تتبع ولا إعلانات ولا جمع بيانات.";
+"privacy.point4" = "الحذف يصير بعد موافقتك وتأكيد آبل، والمحذوفات تبقى 30 يوم في «المحذوفة مؤخرًا».";
+"privacy.updated" = "آخر تحديث: ديسمبر 2026";
+
+"history.empty" = "ما فيه تنظيف للحين";
+"history.kept" = "بقى %@";
+"history.deleted" = "انحذف %@";

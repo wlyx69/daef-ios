@@ -1,0 +1,82 @@
+name: DAEF
+options:
+  bundleIdPrefix: sa.daef
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: ar
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_BITCODE: "NO"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  DAEF:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+        excludes:
+          - "Fonts/OFL-IBM-Plex.txt"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: sa.daef.app
+        PRODUCT_NAME: DAEF
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: DAEF
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: DAEF
+        CFBundleName: DAEF
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: ar
+        CFBundleLocalizations: [ar, en]
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiredDeviceCapabilities: [arm64]
+        UIUserInterfaceStyle: Automatic
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryUsageDescription: "DAEF counts your photos and deletes everything except your favorites. Nothing leaves your iPhone."
+        NSFaceIDUsageDescription: "Confirm it's you before deleting."
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+  DAEFUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+        excludes:
+          - "Fixtures/**"
+    dependencies:
+      - target: DAEF
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: sa.daef.app.uitests
+        TEST_TARGET_NAME: DAEF
+        GENERATE_INFOPLIST_FILE: "YES"
+schemes:
+  DAEF:
+    build:
+      targets:
+        DAEF: all
+        DAEFUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - name: DAEFUITests
+    archive:
+      config: Release

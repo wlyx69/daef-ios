@@ -1,0 +1,152 @@
+/* DAEF — English */
+"tab.home" = "Home";
+"tab.review" = "Review";
+"tab.settings" = "Settings";
+
+"home.how" = "How it works";
+"home.toDelete" = "To delete";
+"home.nothingToDelete" = "Nothing to delete";
+"home.breakdown" = "Photos %@  ·  Videos %@";
+"home.toKeep" = "To keep";
+"home.favorites" = "favorites";
+"home.keptShare" = "%@ of your library stays";
+"home.hiddenProtected" = "Hidden, protected: %@";
+"home.includes" = "Includes";
+"home.photos" = "Photos";
+"home.videos" = "Videos";
+"home.noFavorites.title" = "You have no favorites";
+"home.noFavorites.body" = "That means every photo and video will be deleted. Add a heart to what you want to keep, in Review or in the Photos app.";
+"home.deleteButton" = "Delete %@";
+"home.reviewFirst" = "Review before deleting";
+"home.recoverNote" = "Items go to Recently Deleted for 30 days, so you can bring them back";
+
+"confirm.title" = "Are you sure?";
+"confirm.delete" = "To delete";
+"confirm.keep" = "To keep";
+"confirm.note.recover" = "Items go to Recently Deleted and can be recovered for 30 days.";
+"confirm.note.icloud" = "If iCloud Photos is on, this deletes them on all your devices.";
+"confirm.note.apple" = "Apple will ask you for a final confirmation.";
+"confirm.note.hidden" = "Hidden items (%@) are protected and won't be deleted.";
+"confirm.noFavorites.ack" = "I understand everything will be deleted";
+"confirm.authFailed" = "%@ didn't confirm. Try again.";
+
+"common.cancel" = "Cancel";
+"common.back" = "Back";
+"common.done" = "Done";
+"common.close" = "Close";
+"common.undo" = "Undo";
+
+"faceid.reason" = "Confirm before deleting photos";
+
+"flow.waiting.title" = "Apple is asking you now";
+"flow.waiting.body" = "Tap “Delete” in the dialog to continue.";
+"flow.deleting.title" = "Deleting…";
+"flow.deleting.body" = "Keep the app open. Large libraries take a moment.";
+"flow.cancelled.title" = "Deletion cancelled";
+"flow.cancelled.body" = "Nothing was deleted.";
+"flow.failed.title" = "Deletion didn't finish";
+"flow.failed.body" = "Nothing was deleted. Apple's reason: %@";
+"flow.stuck.title" = "Apple's dialog didn't appear";
+"flow.stuck.body" = "This is a known Apple bug, usually with new ProRAW photos. Try this:";
+"flow.stuck.step1" = "Open the Photos app, then close it";
+"flow.stuck.step2" = "Restart your iPhone";
+"flow.stuck.step3" = "Come back and try again";
+
+"result.title" = "All done";
+"result.deleted" = "deleted";
+"result.kept" = "%@ kept as they are";
+"result.freeSpace.title" = "To free up the space now";
+"result.freeSpace.step1" = "Open the Photos app";
+"result.freeSpace.step2" = "Go to the Recently Deleted album";
+"result.freeSpace.step3" = "Tap Select, then Delete All";
+"result.openPhotos" = "Open Photos";
+
+"review.newestFirst" = "Newest first";
+"review.segment.delete" = "To delete %@";
+"review.segment.keep" = "To keep %@";
+"review.hint.delete" = "Tap the heart on anything you want to keep";
+"review.hint.keep" = "Remove the heart to let it be deleted";
+"review.empty.delete" = "Nothing to delete";
+"review.empty.keep" = "No favorites yet.\nAdd a heart from To delete.";
+"review.toast.failed" = "Couldn't change it, try again";
+"review.toast.saved" = "Saved, it stays";
+"review.toast.unsaved" = "Heart removed, it will be deleted";
+"review.heart.remove" = "Remove heart";
+"review.heart.add" = "Add a heart to keep it";
+"review.cell.video" = "Video";
+"review.cell.photo" = "Photo";
+
+"viewer.kept" = "Kept";
+"viewer.keep" = "Keep it";
+
+"onboarding.skip" = "Skip";
+"onboarding.1.title" = "Delete all photos…\nexcept favorites";
+"onboarding.1.body" = "A full clean-up in one tap. Anything with a heart stays exactly as it is.";
+"onboarding.2.title" = "The heart protects";
+"onboarding.2.body" = "Any photo or video with a heart in the Photos app stays. You can add hearts here before deleting, too.";
+"onboarding.3.title" = "Nothing is final";
+"onboarding.3.body" = "Deleted items sit in Recently Deleted for 30 days, and Apple asks you before anything is deleted.";
+"onboarding.pageOf" = "Page %@ of %@";
+"onboarding.next" = "Next";
+"onboarding.start" = "Get started";
+
+"permission.ask.title" = "We need to see your photos";
+"permission.ask.body" = "To count your library and delete what isn't a favorite. Everything happens on your iPhone and nothing leaves it.";
+"permission.ask.button" = "Allow photo access";
+"permission.limited.title" = "Limited access";
+"permission.limited.body" = "You picked only some photos, so the app can't see the rest. Switch access to All Photos in Settings.";
+"permission.denied.title" = "Access is off";
+"permission.denied.body" = "DAEF needs to see your photos to count them and delete what isn't a favorite. Turn access on in Settings.";
+"permission.openSettings" = "Open Settings";
+"permission.tip.full" = "Choose full access. With limited access the app only sees the photos you pick.";
+"permission.tip.private" = "No account, no internet, no data collection.";
+
+"appearance.system" = "Automatic";
+"appearance.light" = "Light";
+"appearance.dark" = "Dark";
+
+"settings.section.deletion" = "Deletion";
+"settings.hidden" = "Hidden photos";
+"settings.hidden.on" = "Deleted with the rest";
+"settings.hidden.off" = "Protected, never deleted";
+"settings.faceid" = "%@ before deleting";
+"settings.faceid.sub" = "An extra safety step";
+"settings.section.display" = "Display";
+"settings.appearance" = "Appearance";
+"settings.language" = "Language";
+"settings.section.support" = "Support";
+"settings.how" = "How it works";
+"settings.contact" = "Contact us";
+"settings.rate" = "Rate the app";
+"settings.rate.later" = "Thank you! Rating opens once the app is on the App Store";
+"settings.share" = "Share the app";
+"settings.share.message" = "DAEF deletes all your photos except favorites";
+"settings.section.about" = "About";
+"settings.privacy" = "Privacy";
+"settings.history" = "Cleanup history";
+"settings.history.none" = "None yet";
+"settings.version" = "Version";
+"settings.footer" = "DAEF · Designed in Riyadh";
+
+"contact.title" = "Contact us";
+"contact.subtitle" = "We read every message and reply.";
+"contact.email" = "Email";
+"contact.soon" = "Coming soon";
+"contact.whatsapp" = "WhatsApp";
+"contact.whatsapp.hello" = "Hi, I have a question about DAEF";
+"contact.idea" = "Suggest an idea";
+"contact.idea.subject" = "Idea for DAEF";
+"contact.bug" = "Report a problem";
+"contact.bug.subject" = "Problem in DAEF";
+"contact.note" = "A problem report includes only the app version and iOS version, never photos.";
+
+"privacy.lead" = "Your photos never leave your iPhone.";
+"privacy.point1" = "Everything happens on your device: counting, reviewing and deleting.";
+"privacy.point2" = "No internet, no account, no server.";
+"privacy.point3" = "No tracking, no ads, no data collection.";
+"privacy.point4" = "Deletion happens only after you and Apple confirm, and deleted items stay 30 days in Recently Deleted.";
+"privacy.updated" = "Last updated: December 2026";
+
+"history.empty" = "No cleanups yet";
+"history.kept" = "%@ kept";
+"history.deleted" = "%@ deleted";
