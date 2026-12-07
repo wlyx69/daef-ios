@@ -92,10 +92,11 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.plex(17, .semibold, relativeTo: .headline))
-            .foregroundStyle(Color.paper)
+            .foregroundStyle(isEnabled ? Color.paper : Color.ink2)
             .frame(maxWidth: .infinity, minHeight: 56)
             .padding(.horizontal, 20)
-            .background(Capsule().fill(Color.ink.opacity(isEnabled ? 1 : 0.22)))
+            .background(Capsule().fill(isEnabled ? Color.ink : Color.fill))
+            .overlay(Capsule().strokeBorder(Color.line, lineWidth: isEnabled ? 0 : 1))
             .contentShape(Capsule())
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)

@@ -18,13 +18,14 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     deleteBlock
+                    // Shown right under the big number so it is seen without scrolling.
+                    if library.hasLoaded && counts.keep == 0 && counts.deleteTotal > 0 {
+                        noFavoritesWarning.padding(.top, 18)
+                    }
                     Hairline().padding(.vertical, 20)
                     keepBlock
                     Hairline().padding(.vertical, 20)
                     typeBlock
-                    if library.hasLoaded && counts.keep == 0 && counts.deleteTotal > 0 {
-                        noFavoritesWarning.padding(.top, 24)
-                    }
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 12)

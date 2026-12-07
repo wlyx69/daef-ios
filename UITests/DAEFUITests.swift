@@ -341,7 +341,13 @@ final class T2_Flow: DAEFTestCase {
 
         tab(app, 0, labels: arTabs)
         wait(app.staticTexts["home.keepCount"], label: "0")
-        XCTAssertTrue(app.descendants(matching: .any)["home.noFavorites"].waitForExistence(timeout: 10), "no-favorites warning on Home")
+        let warning = app.descendants(matching: .any)["home.noFavorites"]
+        XCTAssertTrue(warning.waitForExistence(timeout: 10), "no-favorites warning on Home")
+        // It has to be seen without scrolling: fully on screen and above the delete button.
+        let deleteButton = app.buttons["home.delete"]
+        note("flow-warning-frames", "warning=\(warning.frame) deleteButton=\(deleteButton.frame) window=\(app.windows.firstMatch.frame)")
+        XCTAssertGreaterThanOrEqual(warning.frame.minY, 0, "warning starts on screen")
+        XCTAssertLessThanOrEqual(warning.frame.maxY, deleteButton.frame.minY, "warning visible above the delete button without scrolling")
         snap(app, "flow-07-home-no-favorites")
 
         app.buttons["home.delete"].tap()
