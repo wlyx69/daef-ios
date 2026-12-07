@@ -303,6 +303,10 @@ final class PhotoLibraryModel {
                 self.finish(success: true, error: nil)
                 return
             }
+            if DebugHooks.fakeStuck {
+                appLog.notice("test: delete request not sent")
+                return
+            }
             let request = Unchecked(value: toDelete)
             PHPhotoLibrary.shared().performChanges({
                 PHAssetChangeRequest.deleteAssets(request.value)

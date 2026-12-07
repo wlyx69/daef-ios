@@ -244,6 +244,29 @@ final class T1_Screens: DAEFTestCase {
 // MARK: - 2. The real thing: cancel, then rescue and delete
 
 final class T2_Flow: DAEFTestCase {
+    /// Apple's dialog never comes (the ProRAW bug): after 15 s a help screen shows, Back returns, nothing is deleted.
+    func test0_NoAnswerFromAppleShowsHelp() {
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light", "-daefSeedFavorites", "2", "-daefFakeStuck"])
+        grantPhotos(app)
+        let before = waitForCounts(app)
+        XCTAssertGreaterThan(before.delete, 0, "library has items to delete")
+
+        app.buttons["home.delete"].tap()
+        XCTAssertTrue(app.buttons["confirm.delete"].waitForExistence(timeout: 10))
+        app.buttons["confirm.delete"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["flow.waiting"].waitForExistence(timeout: 10), "waiting screen")
+
+        let stuck = app.staticTexts["flow.stuck"]
+        XCTAssertTrue(stuck.waitForExistence(timeout: 30), "help screen when Apple never answers")
+        sleep(1)
+        snap(app, "flow-10-stuck")
+        app.buttons["flow.back"].tap()
+
+        wait(app.staticTexts["home.deleteCount"], label: fmt(before.delete))
+        wait(app.staticTexts["home.keepCount"], label: fmt(before.keep))
+        app.terminate()
+    }
+
     func test1_CancelInAppleDialogDeletesNothing() {
         let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light", "-daefSeedFavorites", "2"])
         grantPhotos(app)
@@ -301,6 +324,15 @@ final class T2_Flow: DAEFTestCase {
         sleep(1)
         snap(app, "flow-04-result")
         note("flow-delete-debug", app.staticTexts["debug.info"].exists ? app.staticTexts["debug.info"].label : "-")
+
+        // «افتح الصور» opens Apple's Photos app, then we come back to the result
+        app.buttons["result.openPhotos"].tap()
+        let photos = XCUIApplication(bundleIdentifier: "com.apple.mobileslideshow")
+        XCTAssertTrue(photos.wait(for: .runningForeground, timeout: 15), "Photos app opened")
+        sleep(2)
+        snap(app, "flow-04b-photos-opened", fullScreen: true)
+        app.activate()
+        XCTAssertTrue(app.buttons["result.done"].waitForExistence(timeout: 15), "back on the result screen")
         app.buttons["result.done"].tap()
 
         // Only the favorites are left

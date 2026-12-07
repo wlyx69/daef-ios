@@ -115,6 +115,8 @@ enum DebugHooks {
     static var isUITest = false
     static var forcedAccess: LibraryAccess?
     static var seedFavorites = 0
+    /// UI tests only: never send the delete request, as if Apple's dialog never came.
+    static var fakeStuck = false
 
     static func applyLaunchArguments() {
         let args = ProcessInfo.processInfo.arguments
@@ -134,9 +136,11 @@ enum DebugHooks {
         if let forced = value(after: "-daefForceAuth") { forcedAccess = LibraryAccess(rawValue: forced) }
         if args.contains("-daefFaceIDOn") { settings.requireFaceID = true }
         if let seed = value(after: "-daefSeedFavorites"), let n = Int(seed) { seedFavorites = n }
+        fakeStuck = args.contains("-daefFakeStuck")
     }
     #else
     static let isUITest = false
+    static let fakeStuck = false
     static func applyLaunchArguments() {}
     #endif
 }
