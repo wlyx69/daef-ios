@@ -1,0 +1,2512 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project DAEF.xcodeproj -scheme DAEF -destination id=7A2652BF-7906-405B-8874-BDCBE0DAEEE8 -derivedDataPath DD -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/daef-ios/daef-ios/TestResults.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:7A2652BF-7906-405B-8874-BDCBE0DAEEE8, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:7A2652BF-7906-405B-8874-BDCBE0DAEEE8, OS:26.2, name:iPhone 17 Pro }
+2026-12-07 18:39:21.522230+0000 DAEFUITests-Runner[21333:60968] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-07 18:39:47.781.
+Test Suite 'DAEFUITests.xctest' started at 2026-12-07 18:39:47.783.
+Test Suite 'T1_Screens' started at 2026-12-07 18:39:47.784.
+Test Case '-[DAEFUITests.T1_Screens test1_ArabicLight]' started.
+    t =     0.00s Start Test at 2026-12-07 18:39:47.787
+    t =     1.42s Set Up
+    t =     1.44s Open sa.daef.app
+    t =     1.44s     Launch sa.daef.app
+    t =     9.59s         Setting up automation session
+    t =    12.73s         Wait for sa.daef.app to idle
+    t =    15.01s Waiting 15.0s for "onboarding.next" Button to exist
+    t =    16.05s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next" Button`
+    t =    16.05s         Checking existence of `"onboarding.next" Button`
+    t =    16.18s Find the Target Application 'sa.daef.app'
+    t =    16.38s Added attachment named 'ar-light-01-onboarding-1'
+    t =    16.39s Tap "onboarding.next" Button
+    t =    16.39s     Wait for sa.daef.app to idle
+    t =    16.39s     Find the "onboarding.next" Button
+    t =    16.42s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    16.47s     Synthesize event
+    t =    16.96s     Wait for sa.daef.app to idle
+    t =    17.99s Find the Target Application 'sa.daef.app'
+    t =    18.18s Added attachment named 'ar-light-01-onboarding-2'
+    t =    18.18s Tap "onboarding.next" Button
+    t =    18.18s     Wait for sa.daef.app to idle
+    t =    18.19s     Find the "onboarding.next" Button
+    t =    18.32s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    18.39s     Synthesize event
+    t =    18.72s     Wait for sa.daef.app to idle
+    t =    19.73s Find the Target Application 'sa.daef.app'
+    t =    19.90s Added attachment named 'ar-light-01-onboarding-3'
+    t =    19.90s Tap "onboarding.next" Button
+    t =    19.90s     Wait for sa.daef.app to idle
+    t =    19.90s     Find the "onboarding.next" Button
+    t =    19.93s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    19.97s     Synthesize event
+    t =    20.27s     Wait for sa.daef.app to idle
+    t =    20.29s Waiting 4.0s for "permission.primary" Button to exist
+    t =    21.30s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    21.30s         Checking existence of `"permission.primary" Button`
+    t =    21.38s Find the Target Application 'sa.daef.app'
+    t =    21.60s Added attachment named 'ar-light-02-permission'
+    t =    21.60s Waiting 4.0s for "permission.primary" Button to exist
+    t =    22.63s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    22.63s         Checking existence of `"permission.primary" Button`
+    t =    22.68s Tap "permission.primary" Button
+    t =    22.68s     Wait for sa.daef.app to idle
+    t =    22.69s     Find the "permission.primary" Button
+    t =    22.71s     Check for interrupting elements affecting "permission.primary" Button
+    t =    22.76s     Synthesize event
+    t =    23.09s     Wait for sa.daef.app to idle
+    t =    23.11s Checking existence of `"home.deleteCount" StaticText`
+    t =    23.23s Checking existence of `"Allow Full Access" Button`
+    t =    23.64s Checking existence of `"Allow Access to All Photos" Button`
+    t =    23.68s Checking existence of `"Allow" Button`
+    t =    23.73s Checking existence of `"Allow Full Access" Button`
+    t =    23.76s Checking existence of `"Allow Access to All Photos" Button`
+    t =    23.80s Checking existence of `"Allow" Button`
+    t =    23.85s Tap Target Application 'sa.daef.app'
+    t =    23.85s     Wait for sa.daef.app to idle
+    t =    23.85s     Find the Target Application 'sa.daef.app'
+    t =    23.88s     Check for interrupting elements affecting "DAEF" Application
+    t =    23.93s     Synthesize event
+    t =    24.25s     Wait for sa.daef.app to idle
+    t =    24.97s Checking existence of `"home.deleteCount" StaticText`
+    t =    24.99s Checking existence of `"Allow Full Access" Button`
+    t =    25.02s Checking existence of `"Allow Access to All Photos" Button`
+    t =    25.05s Checking existence of `"Allow" Button`
+    t =    25.07s Checking existence of `"Allow Full Access" Button`
+    t =    25.08s Checking existence of `"Allow Access to All Photos" Button`
+    t =    25.10s Checking existence of `"Allow" Button`
+    t =    25.12s Tap Target Application 'sa.daef.app'
+    t =    25.12s     Wait for sa.daef.app to idle
+    t =    25.14s     Find the Target Application 'sa.daef.app'
+    t =    25.15s     Check for interrupting elements affecting "DAEF" Application
+    t =    25.19s     Synthesize event
+    t =    25.52s     Wait for sa.daef.app to idle
+    t =    26.23s Checking existence of `"home.deleteCount" StaticText`
+    t =    26.37s Checking existence of `"Allow Full Access" Button`
+    t =    26.41s Checking existence of `"Allow Access to All Photos" Button`
+    t =    26.45s Checking existence of `"Allow" Button`
+    t =    26.49s Checking existence of `"Allow Full Access" Button`
+    t =    26.61s Checking existence of `"Allow Access to All Photos" Button`
+    t =    26.67s Checking existence of `"Allow" Button`
+    t =    26.85s Tap Target Application 'sa.daef.app'
+    t =    26.85s     Wait for sa.daef.app to idle
+    t =    26.85s     Find the Target Application 'sa.daef.app'
+    t =    27.07s     Check for interrupting elements affecting "DAEF" Application
+    t =    27.40s     Synthesize event
+    t =    27.80s     Wait for sa.daef.app to idle
+    t =    28.52s Checking existence of `"home.deleteCount" StaticText`
+    t =    28.55s Checking existence of `"Allow Full Access" Button`
+    t =    28.70s Find the "Allow Full Access" Button
+    t =    28.79s Tap "Allow Full Access" Button
+    t =    28.79s     Wait for com.apple.springboard to idle
+    t =    28.80s     Find the "Allow Full Access" Button
+    t =    28.87s     Check for interrupting elements affecting "Allow Full Access" Button
+    t =    28.95s     Synthesize event
+    t =    29.26s     Wait for com.apple.springboard to idle
+    t =    30.31s Checking existence of `"home.deleteCount" StaticText`
+    t =    30.42s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    31.45s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    31.45s         Checking existence of `"home.deleteCount" StaticText`
+    t =    32.56s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    32.56s     Find the "home.deleteCount" StaticText
+    t =    34.67s Find the "home.deleteCount" StaticText
+    t =    34.72s Find the "home.keepCount" StaticText
+    t =    34.77s Added attachment named 'ar-light-counts'
+    t =    34.77s Waiting 10.0s for "home.question" Any to exist
+    t =    35.78s     Checking `Expect predicate `existsNoRetry == 1` for object "home.question" Any`
+    t =    35.78s         Checking existence of `"home.question" Any`
+    t =    35.84s Find the Target Application 'sa.daef.app'
+    t =    36.11s Added attachment named 'ar-light-03-home'
+    t =    36.11s Waiting 10.0s for "dock.inbox" Button to exist
+    t =    37.16s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.inbox" Button`
+    t =    37.16s         Checking existence of `"dock.inbox" Button`
+    t =    37.24s Tap "dock.inbox" Button
+    t =    37.24s     Wait for sa.daef.app to idle
+    t =    37.24s     Find the "dock.inbox" Button
+    t =    37.32s     Check for interrupting elements affecting "dock.inbox" Button
+    t =    37.40s     Synthesize event
+    t =    37.73s     Wait for sa.daef.app to idle
+    t =    37.77s Waiting 15.0s for "inbox.tile.0" Button to exist
+    t =    38.79s     Checking `Expect predicate `existsNoRetry == 1` for object "inbox.tile.0" Button`
+    t =    38.79s         Checking existence of `"inbox.tile.0" Button`
+    t =    40.87s Find the Target Application 'sa.daef.app'
+    t =    41.50s Added attachment named 'ar-light-03b-inbox'
+    t =    41.50s Tap "inbox.tile.1" Button
+    t =    41.50s     Wait for sa.daef.app to idle
+    t =    41.51s     Find the "inbox.tile.1" Button
+    t =    42.35s     Check for interrupting elements affecting "inbox.tile.1" Button
+    t =    42.72s     Synthesize event
+    t =    43.39s     Wait for sa.daef.app to idle
+    t =    45.54s Find the Target Application 'sa.daef.app'
+    t =    47.27s Added attachment named 'ar-light-03c-inbox-picked'
+    t =    47.27s Waiting 10.0s for "dock.home" Button to exist
+    t =    48.38s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.home" Button`
+    t =    48.39s         Checking existence of `"dock.home" Button`
+    t =    49.15s Tap "dock.home" Button
+    t =    49.15s     Wait for sa.daef.app to idle
+    t =    49.15s     Find the "dock.home" Button
+    t =    49.56s     Check for interrupting elements affecting "dock.home" Button
+    t =    50.21s     Synthesize event
+    t =    50.92s     Wait for sa.daef.app to idle
+    t =    50.92s Waiting 10.0s for "home.clean" Button to exist
+    t =    51.96s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    51.98s         Checking existence of `"home.clean" Button`
+    t =    52.40s Tap "home.clean" Button
+    t =    52.40s     Wait for sa.daef.app to idle
+    t =    52.81s     Find the "home.clean" Button
+    t =    55.62s     Check for interrupting elements affecting "home.clean" Button
+    t =    56.60s     Synthesize event
+    t =    57.22s     Wait for sa.daef.app to idle
+    t =    57.52s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    58.63s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    58.63s         Checking existence of `"review.segment.delete" Button`
+    t =    59.23s Waiting 20.0s for "review.cell.0" Button to exist
+    t =    60.25s     Checking `Expect predicate `existsNoRetry == 1` for object "review.cell.0" Button`
+    t =    60.25s         Checking existence of `"review.cell.0" Button`
+    t =    63.85s Find the Target Application 'sa.daef.app'
+    t =    64.62s Added attachment named 'ar-light-05-review'
+    t =    64.62s Tap "review.segment.keep" Button
+    t =    64.62s     Wait for sa.daef.app to idle
+    t =    64.62s     Find the "review.segment.keep" Button
+    t =    65.41s     Check for interrupting elements affecting "review.segment.keep" Button
+    t =    65.74s     Synthesize event
+    t =    66.46s     Wait for sa.daef.app to idle
+    t =    69.48s Find the Target Application 'sa.daef.app'
+    t =    72.51s Added attachment named 'ar-light-06-review-keep'
+    t =    72.52s Tap "review.segment.delete" Button
+    t =    72.52s     Wait for sa.daef.app to idle
+    t =    72.52s     Find the "review.segment.delete" Button
+    t =    74.32s     Check for interrupting elements affecting "review.segment.delete" Button
+    t =    74.92s     Synthesize event
+    t =    77.15s     Wait for sa.daef.app to idle
+    t =    79.48s Tap "review.cell.0" Button
+    t =    79.48s     Wait for sa.daef.app to idle
+    t =    79.51s     Find the "review.cell.0" Button
+    t =    81.45s     Check for interrupting elements affecting "review.cell.0" Button
+    t =    82.28s     Synthesize event
+    t =    83.04s     Wait for sa.daef.app to idle
+    t =    83.53s Waiting 10.0s for "viewer.heart" Button to exist
+    t =    84.59s     Checking `Expect predicate `existsNoRetry == 1` for object "viewer.heart" Button`
+    t =    84.60s         Checking existence of `"viewer.heart" Button`
+    t =    89.16s Find the Target Application 'sa.daef.app'
+    t =    89.52s Added attachment named 'ar-light-07-viewer'
+    t =    89.53s Tap "viewer.close" Button
+    t =    89.53s     Wait for sa.daef.app to idle
+    t =    89.53s     Find the "viewer.close" Button
+    t =    89.69s     Check for interrupting elements affecting "viewer.close" Button
+    t =    89.83s     Synthesize event
+    t =    90.37s     Wait for sa.daef.app to idle
+    t =    91.73s Tap "review.delete" Button
+    t =    91.73s     Wait for sa.daef.app to idle
+    t =    91.74s     Find the "review.delete" Button
+    t =    91.83s     Check for interrupting elements affecting "review.delete" Button
+    t =    91.94s     Synthesize event
+    t =    92.27s     Wait for sa.daef.app to idle
+    t =    92.42s Waiting 10.0s for "confirm.delete" Button to exist
+    t =    93.43s     Checking `Expect predicate `existsNoRetry == 1` for object "confirm.delete" Button`
+    t =    93.43s         Checking existence of `"confirm.delete" Button`
+    t =    94.58s Find the Target Application 'sa.daef.app'
+    t =    94.82s Added attachment named 'ar-light-04-confirm'
+    t =    94.82s Tap "confirm.cancel" Button
+    t =    94.82s     Wait for sa.daef.app to idle
+    t =    94.82s     Find the "confirm.cancel" Button
+    t =    94.90s     Check for interrupting elements affecting "confirm.cancel" Button
+    t =    95.03s     Synthesize event
+    t =    95.34s     Wait for sa.daef.app to idle
+    t =    96.76s Waiting 5.0s for "nav.back" Button to exist
+    t =    97.78s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    97.79s         Checking existence of `"nav.back" Button`
+    t =    97.93s Tap "nav.back" Button
+    t =    97.93s     Wait for sa.daef.app to idle
+    t =    97.94s     Find the "nav.back" Button
+    t =    98.06s     Check for interrupting elements affecting "nav.back" Button
+    t =    98.15s     Synthesize event
+    t =    98.47s     Wait for sa.daef.app to idle
+    t =   100.02s Waiting 10.0s for "home.deleteCount" StaticText to exist
+    t =   101.03s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =   101.04s         Checking existence of `"home.deleteCount" StaticText`
+    t =   101.09s Waiting 10.0s for "dock.settings" Button to exist
+    t =   102.10s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.settings" Button`
+    t =   102.10s         Checking existence of `"dock.settings" Button`
+    t =   102.15s Tap "dock.settings" Button
+    t =   102.15s     Wait for sa.daef.app to idle
+    t =   102.15s     Find the "dock.settings" Button
+    t =   102.22s     Check for interrupting elements affecting "dock.settings" Button
+    t =   102.32s     Synthesize event
+    t =   102.63s     Wait for sa.daef.app to idle
+    t =   103.64s Waiting 10.0s for "settings.contact" Button to exist
+    t =   104.69s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.contact" Button`
+    t =   104.69s         Checking existence of `"settings.contact" Button`
+    t =   105.82s Find the Target Application 'sa.daef.app'
+    t =   106.09s Added attachment named 'ar-light-08-settings'
+    t =   106.09s Tap "settings.setup" Button
+    t =   106.09s     Wait for sa.daef.app to idle
+    t =   106.10s     Find the "settings.setup" Button
+    t =   106.21s     Check for interrupting elements affecting "settings.setup" Button
+    t =   106.31s     Synthesize event
+    t =   106.64s     Wait for sa.daef.app to idle
+    t =   107.10s Waiting 10.0s for "setup.open" Button to exist
+    t =   108.16s     Checking `Expect predicate `existsNoRetry == 1` for object "setup.open" Button`
+    t =   108.16s         Checking existence of `"setup.open" Button`
+    t =   109.27s Find the Target Application 'sa.daef.app'
+    t =   109.50s Added attachment named 'ar-light-08b-setup'
+    t =   109.51s Swipe up Target Application 'sa.daef.app'
+    t =   109.51s     Wait for sa.daef.app to idle
+    t =   109.51s     Find the Target Application 'sa.daef.app'
+    t =   109.58s     Check for interrupting elements affecting "DAEF" Application
+    t =   109.65s     Synthesize event
+    t =   110.08s     Wait for sa.daef.app to idle
+    t =   111.57s Find the Target Application 'sa.daef.app'
+    t =   111.76s Added attachment named 'ar-light-08c-setup-bottom'
+    t =   111.76s Waiting 5.0s for "nav.back" Button to exist
+    t =   112.76s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =   112.76s         Checking existence of `"nav.back" Button`
+    t =   112.81s Tap "nav.back" Button
+    t =   112.81s     Wait for sa.daef.app to idle
+    t =   112.82s     Find the "nav.back" Button
+    t =   112.86s     Check for interrupting elements affecting "nav.back" Button
+    t =   112.92s     Synthesize event
+    t =   113.24s     Wait for sa.daef.app to idle
+    t =   114.65s Waiting 10.0s for "settings.contact" Button to exist
+    t =   115.70s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.contact" Button`
+    t =   115.70s         Checking existence of `"settings.contact" Button`
+    t =   115.79s Swipe up Target Application 'sa.daef.app'
+    t =   115.79s     Wait for sa.daef.app to idle
+    t =   115.80s     Find the Target Application 'sa.daef.app'
+    t =   115.88s     Check for interrupting elements affecting "DAEF" Application
+    t =   115.96s     Synthesize event
+    t =   116.40s     Wait for sa.daef.app to idle
+    t =   118.05s Find the Target Application 'sa.daef.app'
+    t =   118.37s Added attachment named 'ar-light-08-settings-bottom'
+    t =   118.37s Swipe down Target Application 'sa.daef.app'
+    t =   118.37s     Wait for sa.daef.app to idle
+    t =   118.37s     Find the Target Application 'sa.daef.app'
+    t =   118.50s     Check for interrupting elements affecting "DAEF" Application
+    t =   118.55s     Synthesize event
+    t =   118.99s     Wait for sa.daef.app to idle
+    t =   119.61s Tap "settings.contact" Button
+    t =   119.61s     Wait for sa.daef.app to idle
+    t =   119.62s     Find the "settings.contact" Button
+    t =   119.77s     Check for interrupting elements affecting "settings.contact" Button
+    t =   119.84s     Synthesize event
+    t =   120.16s     Wait for sa.daef.app to idle
+    t =   120.27s Waiting 10.0s for "contact.close" Button to exist
+    t =   121.29s     Checking `Expect predicate `existsNoRetry == 1` for object "contact.close" Button`
+    t =   121.30s         Checking existence of `"contact.close" Button`
+    t =   122.53s Find the Target Application 'sa.daef.app'
+    t =   122.79s Added attachment named 'ar-light-09-contact'
+    t =   122.79s Tap "contact.close" Button
+    t =   122.79s     Wait for sa.daef.app to idle
+    t =   122.80s     Find the "contact.close" Button
+    t =   122.99s     Check for interrupting elements affecting "contact.close" Button
+    t =   123.11s     Synthesize event
+    t =   123.46s     Wait for sa.daef.app to idle
+    t =   125.06s Tap "settings.how" Button
+    t =   125.07s     Wait for sa.daef.app to idle
+    t =   125.09s     Find the "settings.how" Button
+    t =   125.34s     Check for interrupting elements affecting "settings.how" Button
+    t =   125.46s     Synthesize event
+    t =   125.79s     Wait for sa.daef.app to idle
+    t =   126.30s Waiting 10.0s for "onboarding.next" Button to exist
+    t =   127.36s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next" Button`
+    t =   127.36s         Checking existence of `"onboarding.next" Button`
+    t =   128.50s Find the Target Application 'sa.daef.app'
+    t =   128.78s Added attachment named 'ar-light-10-how-it-works'
+    t =   128.78s Tap "onboarding.close" Button
+    t =   128.78s     Wait for sa.daef.app to idle
+    t =   128.79s     Find the "onboarding.close" Button
+    t =   128.92s     Check for interrupting elements affecting "onboarding.close" Button
+    t =   129.01s     Synthesize event
+    t =   129.35s     Wait for sa.daef.app to idle
+    t =   130.75s Swipe up Target Application 'sa.daef.app'
+    t =   130.75s     Wait for sa.daef.app to idle
+    t =   130.76s     Find the Target Application 'sa.daef.app'
+    t =   130.86s     Check for interrupting elements affecting "DAEF" Application
+    t =   130.98s     Synthesize event
+    t =   131.43s     Wait for sa.daef.app to idle
+    t =   132.06s Tap "settings.privacy" Button
+    t =   132.06s     Wait for sa.daef.app to idle
+    t =   132.06s     Find the "settings.privacy" Button
+    t =   132.28s     Check for interrupting elements affecting "settings.privacy" Button
+    t =   132.49s     Synthesize event
+    t =   132.83s     Wait for sa.daef.app to idle
+    t =   133.30s Waiting 10.0s for "privacy.page" Other to exist
+    t =   134.31s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   134.31s         Checking existence of `"privacy.page" Other`
+    t =   134.39s         Capturing element debug description
+    t =   135.31s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   135.31s         Checking existence of `"privacy.page" Other`
+    t =   135.34s         Capturing element debug description
+    t =   136.36s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   136.36s         Checking existence of `"privacy.page" Other`
+    t =   136.38s         Capturing element debug description
+    t =   137.31s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   137.31s         Checking existence of `"privacy.page" Other`
+    t =   137.37s         Capturing element debug description
+    t =   138.32s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   138.32s         Checking existence of `"privacy.page" Other`
+    t =   138.35s         Capturing element debug description
+    t =   139.30s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   139.30s         Checking existence of `"privacy.page" Other`
+    t =   139.37s         Capturing element debug description
+    t =   140.31s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   140.31s         Checking existence of `"privacy.page" Other`
+    t =   140.53s         Capturing element debug description
+    t =   141.36s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   141.36s         Checking existence of `"privacy.page" Other`
+    t =   141.41s         Capturing element debug description
+    t =   142.36s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   142.36s         Checking existence of `"privacy.page" Other`
+    t =   142.39s         Capturing element debug description
+    t =   143.30s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   143.30s         Checking existence of `"privacy.page" Other`
+    t =   143.32s         Capturing element debug description
+    t =   143.33s     Checking existence of `"privacy.page" Other`
+    t =   143.37s Collecting debug information to assist test failure triage
+    t =   143.37s     Requesting snapshot of accessibility hierarchy for app with pid 22204
+    t =   143.44s Get number of matches for: Descendants matching type StaticText
+    t =   144.49s Find the Target Application 'sa.daef.app'
+    t =   144.99s Added attachment named 'ar-light-11-privacy'
+    t =   145.00s Waiting 5.0s for "nav.back" Button to exist
+    t =   146.05s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =   146.05s         Checking existence of `"nav.back" Button`
+    t =   146.14s Tap "nav.back" Button
+    t =   146.14s     Wait for sa.daef.app to idle
+    t =   146.17s     Find the "nav.back" Button
+    t =   146.23s     Check for interrupting elements affecting "nav.back" Button
+    t =   146.35s     Synthesize event
+    t =   146.68s     Wait for sa.daef.app to idle
+    t =   148.10s Tap "settings.history" Button
+    t =   148.10s     Wait for sa.daef.app to idle
+    t =   148.11s     Find the "settings.history" Button
+    t =   148.21s     Check for interrupting elements affecting "settings.history" Button
+    t =   148.34s     Synthesize event
+    t =   148.67s     Wait for sa.daef.app to idle
+    t =   151.11s Find the Target Application 'sa.daef.app'
+    t =   151.32s Added attachment named 'ar-light-12-history'
+    t =   151.32s Waiting 5.0s for "nav.back" Button to exist
+    t =   152.36s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =   152.37s         Checking existence of `"nav.back" Button`
+    t =   152.39s Tap "nav.back" Button
+    t =   152.39s     Wait for sa.daef.app to idle
+    t =   152.40s     Find the "nav.back" Button
+    t =   152.44s     Check for interrupting elements affecting "nav.back" Button
+    t =   152.47s     Synthesize event
+    t =   152.80s     Wait for sa.daef.app to idle
+    t =   154.18s Checking existence of `"debug.info" StaticText`
+    t =   154.27s Find the "debug.info" StaticText
+    t =   154.37s Added attachment named 'ar-light-debug'
+    t =   154.37s Terminate sa.daef.app:22204
+    t =   155.41s Tear Down
+Test Case '-[DAEFUITests.T1_Screens test1_ArabicLight]' passed (156.664 seconds).
+Test Case '-[DAEFUITests.T1_Screens test2_ArabicDark]' started.
+    t =     0.01s Start Test at 2026-12-07 18:42:24.458
+    t =     0.26s Set Up
+    t =     0.26s Open sa.daef.app
+    t =     0.26s     Launch sa.daef.app
+    t =     8.47s         Setting up automation session
+    t =    13.18s         Wait for sa.daef.app to idle
+    t =    15.84s Waiting 15.0s for "onboarding.next" Button to exist
+    t =    16.89s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next" Button`
+    t =    16.90s         Checking existence of `"onboarding.next" Button`
+    t =    17.05s Find the Target Application 'sa.daef.app'
+    t =    17.31s Added attachment named 'ar-dark-01-onboarding-1'
+    t =    17.31s Tap "onboarding.next" Button
+    t =    17.31s     Wait for sa.daef.app to idle
+    t =    17.31s     Find the "onboarding.next" Button
+    t =    17.35s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    17.41s     Synthesize event
+    t =    17.77s     Wait for sa.daef.app to idle
+    t =    18.79s Find the Target Application 'sa.daef.app'
+    t =    18.98s Added attachment named 'ar-dark-01-onboarding-2'
+    t =    18.98s Tap "onboarding.next" Button
+    t =    18.98s     Wait for sa.daef.app to idle
+    t =    18.98s     Find the "onboarding.next" Button
+    t =    19.12s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    19.17s     Synthesize event
+    t =    19.53s     Wait for sa.daef.app to idle
+    t =    20.55s Find the Target Application 'sa.daef.app'
+    t =    20.75s Added attachment named 'ar-dark-01-onboarding-3'
+    t =    20.75s Tap "onboarding.next" Button
+    t =    20.75s     Wait for sa.daef.app to idle
+    t =    20.76s     Find the "onboarding.next" Button
+    t =    20.80s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    20.85s     Synthesize event
+    t =    21.18s     Wait for sa.daef.app to idle
+    t =    21.61s Waiting 4.0s for "permission.primary" Button to exist
+    t =    22.63s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    22.63s         Checking existence of `"permission.primary" Button`
+    t =    22.70s         Capturing element debug description
+    t =    23.64s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    23.65s         Checking existence of `"permission.primary" Button`
+    t =    23.71s         Capturing element debug description
+    t =    24.63s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    24.63s         Checking existence of `"permission.primary" Button`
+    t =    24.77s         Capturing element debug description
+    t =    25.62s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    25.62s         Checking existence of `"permission.primary" Button`
+    t =    25.70s         Capturing element debug description
+    t =    25.70s     Checking existence of `"permission.primary" Button`
+    t =    25.75s Collecting debug information to assist test failure triage
+    t =    25.75s     Requesting snapshot of accessibility hierarchy for app with pid 26588
+    t =    25.85s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    26.87s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    26.87s         Checking existence of `"home.deleteCount" StaticText`
+    t =    27.96s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    27.96s     Find the "home.deleteCount" StaticText
+    t =    30.05s Find the "home.deleteCount" StaticText
+    t =    30.11s Find the "home.keepCount" StaticText
+    t =    30.16s Added attachment named 'ar-dark-counts'
+    t =    30.16s Waiting 10.0s for "home.question" Any to exist
+    t =    31.20s     Checking `Expect predicate `existsNoRetry == 1` for object "home.question" Any`
+    t =    31.20s         Checking existence of `"home.question" Any`
+    t =    31.28s Find the Target Application 'sa.daef.app'
+    t =    31.55s Added attachment named 'ar-dark-03-home'
+    t =    31.55s Waiting 10.0s for "dock.inbox" Button to exist
+    t =    32.58s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.inbox" Button`
+    t =    32.58s         Checking existence of `"dock.inbox" Button`
+    t =    32.65s Tap "dock.inbox" Button
+    t =    32.65s     Wait for sa.daef.app to idle
+    t =    32.65s     Find the "dock.inbox" Button
+    t =    32.71s     Check for interrupting elements affecting "dock.inbox" Button
+    t =    32.77s     Synthesize event
+    t =    33.10s     Wait for sa.daef.app to idle
+    t =    33.21s Waiting 15.0s for "inbox.tile.0" Button to exist
+    t =    34.23s     Checking `Expect predicate `existsNoRetry == 1` for object "inbox.tile.0" Button`
+    t =    34.23s         Checking existence of `"inbox.tile.0" Button`
+    t =    36.30s Find the Target Application 'sa.daef.app'
+    t =    36.64s Added attachment named 'ar-dark-03b-inbox'
+    t =    36.64s Tap "inbox.tile.1" Button
+    t =    36.64s     Wait for sa.daef.app to idle
+    t =    36.65s     Find the "inbox.tile.1" Button
+    t =    36.68s     Check for interrupting elements affecting "inbox.tile.1" Button
+    t =    36.73s     Synthesize event
+    t =    37.05s     Wait for sa.daef.app to idle
+    t =    38.24s Find the Target Application 'sa.daef.app'
+    t =    38.64s Added attachment named 'ar-dark-03c-inbox-picked'
+    t =    38.65s Waiting 10.0s for "dock.home" Button to exist
+    t =    39.70s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.home" Button`
+    t =    39.70s         Checking existence of `"dock.home" Button`
+    t =    39.76s Tap "dock.home" Button
+    t =    39.76s     Wait for sa.daef.app to idle
+    t =    39.78s     Find the "dock.home" Button
+    t =    39.94s     Check for interrupting elements affecting "dock.home" Button
+    t =    40.02s     Synthesize event
+    t =    40.37s     Wait for sa.daef.app to idle
+    t =    40.39s Waiting 10.0s for "home.clean" Button to exist
+    t =    41.46s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    41.46s         Checking existence of `"home.clean" Button`
+    t =    41.73s Tap "home.clean" Button
+    t =    41.73s     Wait for sa.daef.app to idle
+    t =    41.79s     Find the "home.clean" Button
+    t =    41.86s     Check for interrupting elements affecting "home.clean" Button
+    t =    41.92s     Synthesize event
+    t =    42.25s     Wait for sa.daef.app to idle
+    t =    42.49s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    43.50s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    43.50s         Checking existence of `"review.segment.delete" Button`
+    t =    43.62s Waiting 20.0s for "review.cell.0" Button to exist
+    t =    44.68s     Checking `Expect predicate `existsNoRetry == 1` for object "review.cell.0" Button`
+    t =    44.68s         Checking existence of `"review.cell.0" Button`
+    t =    47.80s Find the Target Application 'sa.daef.app'
+    t =    48.24s Added attachment named 'ar-dark-05-review'
+    t =    48.25s Tap "review.segment.keep" Button
+    t =    48.25s     Wait for sa.daef.app to idle
+    t =    48.25s     Find the "review.segment.keep" Button
+    t =    48.35s     Check for interrupting elements affecting "review.segment.keep" Button
+    t =    48.47s     Synthesize event
+    t =    48.81s     Wait for sa.daef.app to idle
+    t =    51.83s Find the Target Application 'sa.daef.app'
+    t =    52.09s Added attachment named 'ar-dark-06-review-keep'
+    t =    52.09s Tap "review.segment.delete" Button
+    t =    52.09s     Wait for sa.daef.app to idle
+    t =    52.10s     Find the "review.segment.delete" Button
+    t =    52.15s     Check for interrupting elements affecting "review.segment.delete" Button
+    t =    52.21s     Synthesize event
+    t =    52.64s     Wait for sa.daef.app to idle
+    t =    54.68s Tap "review.cell.0" Button
+    t =    54.68s     Wait for sa.daef.app to idle
+    t =    54.68s     Find the "review.cell.0" Button
+    t =    54.81s     Check for interrupting elements affecting "review.cell.0" Button
+    t =    54.87s     Synthesize event
+    t =    55.23s     Wait for sa.daef.app to idle
+    t =    55.67s Waiting 10.0s for "viewer.heart" Button to exist
+    t =    56.69s     Checking `Expect predicate `existsNoRetry == 1` for object "viewer.heart" Button`
+    t =    56.69s         Checking existence of `"viewer.heart" Button`
+    t =    58.82s Find the Target Application 'sa.daef.app'
+    t =    59.18s Added attachment named 'ar-dark-07-viewer'
+    t =    59.19s Tap "viewer.close" Button
+    t =    59.19s     Wait for sa.daef.app to idle
+    t =    59.19s     Find the "viewer.close" Button
+    t =    59.38s     Check for interrupting elements affecting "viewer.close" Button
+    t =    59.57s     Synthesize event
+    t =    59.92s     Wait for sa.daef.app to idle
+    t =    61.32s Tap "review.delete" Button
+    t =    61.33s     Wait for sa.daef.app to idle
+    t =    61.33s     Find the "review.delete" Button
+    t =    61.41s     Check for interrupting elements affecting "review.delete" Button
+    t =    61.50s     Synthesize event
+    t =    61.85s     Wait for sa.daef.app to idle
+    t =    61.89s Waiting 10.0s for "confirm.delete" Button to exist
+    t =    62.93s     Checking `Expect predicate `existsNoRetry == 1` for object "confirm.delete" Button`
+    t =    62.94s         Checking existence of `"confirm.delete" Button`
+    t =    64.09s Find the Target Application 'sa.daef.app'
+    t =    64.40s Added attachment named 'ar-dark-04-confirm'
+    t =    64.40s Tap "confirm.cancel" Button
+    t =    64.40s     Wait for sa.daef.app to idle
+    t =    64.41s     Find the "confirm.cancel" Button
+    t =    64.51s     Check for interrupting elements affecting "confirm.cancel" Button
+    t =    64.59s     Synthesize event
+    t =    64.92s     Wait for sa.daef.app to idle
+    t =    66.40s Waiting 5.0s for "nav.back" Button to exist
+    t =    67.43s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    67.43s         Checking existence of `"nav.back" Button`
+    t =    67.54s Tap "nav.back" Button
+    t =    67.54s     Wait for sa.daef.app to idle
+    t =    67.54s     Find the "nav.back" Button
+    t =    67.64s     Check for interrupting elements affecting "nav.back" Button
+    t =    67.70s     Synthesize event
+    t =    68.03s     Wait for sa.daef.app to idle
+    t =    69.45s Waiting 10.0s for "home.deleteCount" StaticText to exist
+    t =    70.46s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    70.46s         Checking existence of `"home.deleteCount" StaticText`
+    t =    70.55s Waiting 10.0s for "dock.settings" Button to exist
+    t =    71.58s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.settings" Button`
+    t =    71.58s         Checking existence of `"dock.settings" Button`
+    t =    71.69s Tap "dock.settings" Button
+    t =    71.69s     Wait for sa.daef.app to idle
+    t =    71.69s     Find the "dock.settings" Button
+    t =    71.77s     Check for interrupting elements affecting "dock.settings" Button
+    t =    71.84s     Synthesize event
+    t =    72.23s     Wait for sa.daef.app to idle
+    t =    72.45s Waiting 10.0s for "settings.contact" Button to exist
+    t =    73.50s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.contact" Button`
+    t =    73.50s         Checking existence of `"settings.contact" Button`
+    t =    74.71s Find the Target Application 'sa.daef.app'
+    t =    75.06s Added attachment named 'ar-dark-08-settings'
+    t =    75.06s Tap "settings.setup" Button
+    t =    75.06s     Wait for sa.daef.app to idle
+    t =    75.07s     Find the "settings.setup" Button
+    t =    75.15s     Check for interrupting elements affecting "settings.setup" Button
+    t =    75.23s     Synthesize event
+    t =    75.55s     Wait for sa.daef.app to idle
+    t =    76.12s Waiting 10.0s for "setup.open" Button to exist
+    t =    77.16s     Checking `Expect predicate `existsNoRetry == 1` for object "setup.open" Button`
+    t =    77.16s         Checking existence of `"setup.open" Button`
+    t =    78.29s Find the Target Application 'sa.daef.app'
+    t =    78.53s Added attachment named 'ar-dark-08b-setup'
+    t =    78.53s Swipe up Target Application 'sa.daef.app'
+    t =    78.53s     Wait for sa.daef.app to idle
+    t =    78.53s     Find the Target Application 'sa.daef.app'
+    t =    78.58s     Check for interrupting elements affecting "DAEF" Application
+    t =    78.67s     Synthesize event
+    t =    79.10s     Wait for sa.daef.app to idle
+    t =    80.61s Find the Target Application 'sa.daef.app'
+    t =    80.97s Added attachment named 'ar-dark-08c-setup-bottom'
+    t =    80.98s Waiting 5.0s for "nav.back" Button to exist
+    t =    82.03s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    82.03s         Checking existence of `"nav.back" Button`
+    t =    82.08s Tap "nav.back" Button
+    t =    82.08s     Wait for sa.daef.app to idle
+    t =    82.08s     Find the "nav.back" Button
+    t =    82.16s     Check for interrupting elements affecting "nav.back" Button
+    t =    82.24s     Synthesize event
+    t =    82.58s     Wait for sa.daef.app to idle
+    t =    84.00s Waiting 10.0s for "settings.contact" Button to exist
+    t =    85.31s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.contact" Button`
+    t =    85.31s         Checking existence of `"settings.contact" Button`
+    t =    85.46s Swipe up Target Application 'sa.daef.app'
+    t =    85.46s     Wait for sa.daef.app to idle
+    t =    85.47s     Find the Target Application 'sa.daef.app'
+    t =    85.52s     Check for interrupting elements affecting "DAEF" Application
+    t =    85.84s     Synthesize event
+    t =    86.37s     Wait for sa.daef.app to idle
+    t =    88.03s Find the Target Application 'sa.daef.app'
+    t =    88.55s Added attachment named 'ar-dark-08-settings-bottom'
+    t =    88.56s Swipe down Target Application 'sa.daef.app'
+    t =    88.56s     Wait for sa.daef.app to idle
+    t =    88.56s     Find the Target Application 'sa.daef.app'
+    t =    88.85s     Check for interrupting elements affecting "DAEF" Application
+    t =    88.94s     Synthesize event
+    t =    89.62s     Wait for sa.daef.app to idle
+    t =    90.23s Tap "settings.contact" Button
+    t =    90.23s     Wait for sa.daef.app to idle
+    t =    90.24s     Find the "settings.contact" Button
+    t =    90.44s     Check for interrupting elements affecting "settings.contact" Button
+    t =    91.23s     Synthesize event
+    t =    91.70s     Wait for sa.daef.app to idle
+    t =    92.28s Waiting 10.0s for "contact.close" Button to exist
+    t =    93.29s     Checking `Expect predicate `existsNoRetry == 1` for object "contact.close" Button`
+    t =    93.29s         Checking existence of `"contact.close" Button`
+    t =    94.69s Find the Target Application 'sa.daef.app'
+    t =    95.06s Added attachment named 'ar-dark-09-contact'
+    t =    95.06s Tap "contact.close" Button
+    t =    95.06s     Wait for sa.daef.app to idle
+    t =    95.06s     Find the "contact.close" Button
+    t =    95.27s     Check for interrupting elements affecting "contact.close" Button
+    t =    95.40s     Synthesize event
+    t =    95.98s     Wait for sa.daef.app to idle
+    t =    97.41s Tap "settings.how" Button
+    t =    97.41s     Wait for sa.daef.app to idle
+    t =    97.42s     Find the "settings.how" Button
+    t =    97.53s     Check for interrupting elements affecting "settings.how" Button
+    t =    97.63s     Synthesize event
+    t =    97.96s     Wait for sa.daef.app to idle
+    t =    98.42s Waiting 10.0s for "onboarding.next" Button to exist
+    t =    99.49s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next" Button`
+    t =    99.50s         Checking existence of `"onboarding.next" Button`
+    t =   100.63s Find the Target Application 'sa.daef.app'
+    t =   100.97s Added attachment named 'ar-dark-10-how-it-works'
+    t =   100.97s Tap "onboarding.close" Button
+    t =   100.97s     Wait for sa.daef.app to idle
+    t =   100.98s     Find the "onboarding.close" Button
+    t =   101.30s     Check for interrupting elements affecting "onboarding.close" Button
+    t =   101.50s     Synthesize event
+    t =   101.89s     Wait for sa.daef.app to idle
+    t =   103.31s Swipe up Target Application 'sa.daef.app'
+    t =   103.31s     Wait for sa.daef.app to idle
+    t =   103.32s     Find the Target Application 'sa.daef.app'
+    t =   103.37s     Check for interrupting elements affecting "DAEF" Application
+    t =   103.48s     Synthesize event
+    t =   103.93s     Wait for sa.daef.app to idle
+    t =   104.53s Tap "settings.privacy" Button
+    t =   104.53s     Wait for sa.daef.app to idle
+    t =   104.54s     Find the "settings.privacy" Button
+    t =   104.77s     Check for interrupting elements affecting "settings.privacy" Button
+    t =   104.95s     Synthesize event
+    t =   105.63s     Wait for sa.daef.app to idle
+    t =   105.74s Waiting 10.0s for "privacy.page" Other to exist
+    t =   106.78s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   106.78s         Checking existence of `"privacy.page" Other`
+    t =   106.86s         Capturing element debug description
+    t =   107.79s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   107.79s         Checking existence of `"privacy.page" Other`
+    t =   107.86s         Capturing element debug description
+    t =   108.76s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   108.76s         Checking existence of `"privacy.page" Other`
+    t =   108.80s         Capturing element debug description
+    t =   109.74s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   109.74s         Checking existence of `"privacy.page" Other`
+    t =   109.78s         Capturing element debug description
+    t =   110.74s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   110.74s         Checking existence of `"privacy.page" Other`
+    t =   110.78s         Capturing element debug description
+    t =   111.76s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   111.77s         Checking existence of `"privacy.page" Other`
+    t =   111.82s         Capturing element debug description
+    t =   112.77s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   112.77s         Checking existence of `"privacy.page" Other`
+    t =   112.79s         Capturing element debug description
+    t =   113.76s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   113.76s         Checking existence of `"privacy.page" Other`
+    t =   113.90s         Capturing element debug description
+    t =   114.74s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   114.74s         Checking existence of `"privacy.page" Other`
+    t =   114.85s         Capturing element debug description
+    t =   115.74s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   115.74s         Checking existence of `"privacy.page" Other`
+    t =   115.78s         Capturing element debug description
+    t =   115.78s     Checking existence of `"privacy.page" Other`
+    t =   115.81s Collecting debug information to assist test failure triage
+    t =   115.81s     Requesting snapshot of accessibility hierarchy for app with pid 26588
+    t =   115.85s Get number of matches for: Descendants matching type StaticText
+    t =   116.88s Find the Target Application 'sa.daef.app'
+    t =   117.10s Added attachment named 'ar-dark-11-privacy'
+    t =   117.10s Waiting 5.0s for "nav.back" Button to exist
+    t =   118.16s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =   118.16s         Checking existence of `"nav.back" Button`
+    t =   118.20s Tap "nav.back" Button
+    t =   118.21s     Wait for sa.daef.app to idle
+    t =   118.21s     Find the "nav.back" Button
+    t =   118.24s     Check for interrupting elements affecting "nav.back" Button
+    t =   118.31s     Synthesize event
+    t =   118.62s     Wait for sa.daef.app to idle
+    t =   120.06s Tap "settings.history" Button
+    t =   120.06s     Wait for sa.daef.app to idle
+    t =   120.07s     Find the "settings.history" Button
+    t =   120.29s     Check for interrupting elements affecting "settings.history" Button
+    t =   120.37s     Synthesize event
+    t =   120.73s     Wait for sa.daef.app to idle
+    t =   123.12s Find the Target Application 'sa.daef.app'
+    t =   123.33s Added attachment named 'ar-dark-12-history'
+    t =   123.34s Waiting 5.0s for "nav.back" Button to exist
+    t =   124.36s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =   124.36s         Checking existence of `"nav.back" Button`
+    t =   124.42s Tap "nav.back" Button
+    t =   124.42s     Wait for sa.daef.app to idle
+    t =   124.43s     Find the "nav.back" Button
+    t =   124.46s     Check for interrupting elements affecting "nav.back" Button
+    t =   124.50s     Synthesize event
+    t =   124.82s     Wait for sa.daef.app to idle
+    t =   126.22s Checking existence of `"debug.info" StaticText`
+    t =   126.40s Find the "debug.info" StaticText
+    t =   126.47s Added attachment named 'ar-dark-debug'
+    t =   126.47s Terminate sa.daef.app:26588
+    t =   127.55s Tear Down
+Test Case '-[DAEFUITests.T1_Screens test2_ArabicDark]' passed (128.233 seconds).
+Test Case '-[DAEFUITests.T1_Screens test3_EnglishLight]' started.
+    t =     0.00s Start Test at 2026-12-07 18:44:32.689
+    t =     0.24s Set Up
+    t =     0.25s Open sa.daef.app
+    t =     0.25s     Launch sa.daef.app
+    t =     2.34s         Setting up automation session
+    t =     6.34s         Wait for sa.daef.app to idle
+    t =     9.44s Waiting 15.0s for "onboarding.next" Button to exist
+    t =    10.46s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next" Button`
+    t =    10.46s         Checking existence of `"onboarding.next" Button`
+    t =    10.57s Find the Target Application 'sa.daef.app'
+    t =    10.85s Added attachment named 'en-light-01-onboarding-1'
+    t =    10.85s Tap "onboarding.next" Button
+    t =    10.85s     Wait for sa.daef.app to idle
+    t =    10.86s     Find the "onboarding.next" Button
+    t =    10.91s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    11.00s     Synthesize event
+    t =    11.36s     Wait for sa.daef.app to idle
+    t =    12.38s Find the Target Application 'sa.daef.app'
+    t =    12.56s Added attachment named 'en-light-01-onboarding-2'
+    t =    12.56s Tap "onboarding.next" Button
+    t =    12.56s     Wait for sa.daef.app to idle
+    t =    12.56s     Find the "onboarding.next" Button
+    t =    12.60s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    12.64s     Synthesize event
+    t =    12.93s     Wait for sa.daef.app to idle
+    t =    13.94s Find the Target Application 'sa.daef.app'
+    t =    14.09s Added attachment named 'en-light-01-onboarding-3'
+    t =    14.09s Tap "onboarding.next" Button
+    t =    14.09s     Wait for sa.daef.app to idle
+    t =    14.10s     Find the "onboarding.next" Button
+    t =    14.12s     Check for interrupting elements affecting "onboarding.next" Button
+    t =    14.14s     Synthesize event
+    t =    14.45s     Wait for sa.daef.app to idle
+    t =    14.73s Waiting 4.0s for "permission.primary" Button to exist
+    t =    15.79s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    15.79s         Checking existence of `"permission.primary" Button`
+    t =    15.86s         Capturing element debug description
+    t =    16.79s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    16.79s         Checking existence of `"permission.primary" Button`
+    t =    16.83s         Capturing element debug description
+    t =    17.74s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    17.74s         Checking existence of `"permission.primary" Button`
+    t =    17.77s         Capturing element debug description
+    t =    18.73s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    18.73s         Checking existence of `"permission.primary" Button`
+    t =    18.76s         Capturing element debug description
+    t =    18.76s     Checking existence of `"permission.primary" Button`
+    t =    18.79s Collecting debug information to assist test failure triage
+    t =    18.79s     Requesting snapshot of accessibility hierarchy for app with pid 31830
+    t =    18.83s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    19.86s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    19.86s         Checking existence of `"home.deleteCount" StaticText`
+    t =    20.93s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    20.93s     Find the "home.deleteCount" StaticText
+    t =    23.03s Find the "home.deleteCount" StaticText
+    t =    23.10s Find the "home.keepCount" StaticText
+    t =    23.16s Added attachment named 'en-light-counts'
+    t =    23.16s Waiting 10.0s for "home.question" Any to exist
+    t =    24.19s     Checking `Expect predicate `existsNoRetry == 1` for object "home.question" Any`
+    t =    24.20s         Checking existence of `"home.question" Any`
+    t =    24.28s Find the Target Application 'sa.daef.app'
+    t =    24.60s Added attachment named 'en-light-03-home'
+    t =    24.60s Waiting 10.0s for "dock.inbox" Button to exist
+    t =    25.66s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.inbox" Button`
+    t =    25.67s         Checking existence of `"dock.inbox" Button`
+    t =    25.91s Tap "dock.inbox" Button
+    t =    25.91s     Wait for sa.daef.app to idle
+    t =    25.96s     Find the "dock.inbox" Button
+    t =    26.08s     Check for interrupting elements affecting "dock.inbox" Button
+    t =    26.17s     Synthesize event
+    t =    26.50s     Wait for sa.daef.app to idle
+    t =    26.64s Waiting 15.0s for "inbox.tile.0" Button to exist
+    t =    27.68s     Checking `Expect predicate `existsNoRetry == 1` for object "inbox.tile.0" Button`
+    t =    27.68s         Checking existence of `"inbox.tile.0" Button`
+    t =    29.73s Find the Target Application 'sa.daef.app'
+    t =    30.07s Added attachment named 'en-light-03b-inbox'
+    t =    30.07s Tap "inbox.tile.1" Button
+    t =    30.07s     Wait for sa.daef.app to idle
+    t =    30.07s     Find the "inbox.tile.1" Button
+    t =    30.12s     Check for interrupting elements affecting "inbox.tile.1" Button
+    t =    30.18s     Synthesize event
+    t =    30.52s     Wait for sa.daef.app to idle
+    t =    31.56s Find the Target Application 'sa.daef.app'
+    t =    31.87s Added attachment named 'en-light-03c-inbox-picked'
+    t =    31.87s Waiting 10.0s for "dock.home" Button to exist
+    t =    32.88s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.home" Button`
+    t =    32.89s         Checking existence of `"dock.home" Button`
+    t =    32.97s Tap "dock.home" Button
+    t =    32.97s     Wait for sa.daef.app to idle
+    t =    32.98s     Find the "dock.home" Button
+    t =    33.01s     Check for interrupting elements affecting "dock.home" Button
+    t =    33.06s     Synthesize event
+    t =    33.40s     Wait for sa.daef.app to idle
+    t =    33.40s Waiting 10.0s for "home.clean" Button to exist
+    t =    34.42s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    34.43s         Checking existence of `"home.clean" Button`
+    t =    34.54s Tap "home.clean" Button
+    t =    34.54s     Wait for sa.daef.app to idle
+    t =    34.55s     Find the "home.clean" Button
+    t =    34.69s     Check for interrupting elements affecting "home.clean" Button
+    t =    34.76s     Synthesize event
+    t =    35.07s     Wait for sa.daef.app to idle
+    t =    35.28s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    36.29s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    36.29s         Checking existence of `"review.segment.delete" Button`
+    t =    36.47s Waiting 20.0s for "review.cell.0" Button to exist
+    t =    37.49s     Checking `Expect predicate `existsNoRetry == 1` for object "review.cell.0" Button`
+    t =    37.49s         Checking existence of `"review.cell.0" Button`
+    t =    40.59s Find the Target Application 'sa.daef.app'
+    t =    40.91s Added attachment named 'en-light-05-review'
+    t =    40.91s Tap "review.segment.keep" Button
+    t =    40.91s     Wait for sa.daef.app to idle
+    t =    40.92s     Find the "review.segment.keep" Button
+    t =    40.99s     Check for interrupting elements affecting "review.segment.keep" Button
+    t =    41.05s     Synthesize event
+    t =    41.36s     Wait for sa.daef.app to idle
+    t =    44.38s Find the Target Application 'sa.daef.app'
+    t =    44.71s Added attachment named 'en-light-06-review-keep'
+    t =    44.71s Tap "review.segment.delete" Button
+    t =    44.71s     Wait for sa.daef.app to idle
+    t =    44.72s     Find the "review.segment.delete" Button
+    t =    44.78s     Check for interrupting elements affecting "review.segment.delete" Button
+    t =    44.89s     Synthesize event
+    t =    45.41s     Wait for sa.daef.app to idle
+    t =    47.75s Tap "review.cell.0" Button
+    t =    47.75s     Wait for sa.daef.app to idle
+    t =    47.75s     Find the "review.cell.0" Button
+    t =    47.80s     Check for interrupting elements affecting "review.cell.0" Button
+    t =    47.84s     Synthesize event
+    t =    48.15s     Wait for sa.daef.app to idle
+    t =    48.62s Waiting 10.0s for "viewer.heart" Button to exist
+    t =    49.66s     Checking `Expect predicate `existsNoRetry == 1` for object "viewer.heart" Button`
+    t =    49.66s         Checking existence of `"viewer.heart" Button`
+    t =    51.76s Find the Target Application 'sa.daef.app'
+    t =    52.11s Added attachment named 'en-light-07-viewer'
+    t =    52.11s Tap "viewer.close" Button
+    t =    52.11s     Wait for sa.daef.app to idle
+    t =    52.12s     Find the "viewer.close" Button
+    t =    52.23s     Check for interrupting elements affecting "viewer.close" Button
+    t =    52.32s     Synthesize event
+    t =    52.65s     Wait for sa.daef.app to idle
+    t =    54.03s Tap "review.delete" Button
+    t =    54.04s     Wait for sa.daef.app to idle
+    t =    54.05s     Find the "review.delete" Button
+    t =    54.16s     Check for interrupting elements affecting "review.delete" Button
+    t =    54.23s     Synthesize event
+    t =    54.54s     Wait for sa.daef.app to idle
+    t =    54.66s Waiting 10.0s for "confirm.delete" Button to exist
+    t =    55.68s     Checking `Expect predicate `existsNoRetry == 1` for object "confirm.delete" Button`
+    t =    55.68s         Checking existence of `"confirm.delete" Button`
+    t =    56.79s Find the Target Application 'sa.daef.app'
+    t =    56.99s Added attachment named 'en-light-04-confirm'
+    t =    56.99s Tap "confirm.cancel" Button
+    t =    56.99s     Wait for sa.daef.app to idle
+    t =    57.00s     Find the "confirm.cancel" Button
+    t =    57.07s     Check for interrupting elements affecting "confirm.cancel" Button
+    t =    57.12s     Synthesize event
+    t =    57.44s     Wait for sa.daef.app to idle
+    t =    58.88s Waiting 5.0s for "nav.back" Button to exist
+    t =    59.96s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    59.97s         Checking existence of `"nav.back" Button`
+    t =    60.04s Tap "nav.back" Button
+    t =    60.04s     Wait for sa.daef.app to idle
+    t =    60.04s     Find the "nav.back" Button
+    t =    60.09s     Check for interrupting elements affecting "nav.back" Button
+    t =    60.14s     Synthesize event
+    t =    60.45s     Wait for sa.daef.app to idle
+    t =    61.83s Waiting 10.0s for "home.deleteCount" StaticText to exist
+    t =    62.86s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    62.86s         Checking existence of `"home.deleteCount" StaticText`
+    t =    62.89s Waiting 10.0s for "dock.settings" Button to exist
+    t =    63.93s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.settings" Button`
+    t =    63.93s         Checking existence of `"dock.settings" Button`
+    t =    63.98s Tap "dock.settings" Button
+    t =    63.98s     Wait for sa.daef.app to idle
+    t =    63.98s     Find the "dock.settings" Button
+    t =    64.01s     Check for interrupting elements affecting "dock.settings" Button
+    t =    64.06s     Synthesize event
+    t =    64.38s     Wait for sa.daef.app to idle
+    t =    64.68s Waiting 10.0s for "settings.contact" Button to exist
+    t =    65.69s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.contact" Button`
+    t =    65.69s         Checking existence of `"settings.contact" Button`
+    t =    66.76s Find the Target Application 'sa.daef.app'
+    t =    66.95s Added attachment named 'en-light-08-settings'
+    t =    66.95s Tap "settings.setup" Button
+    t =    66.95s     Wait for sa.daef.app to idle
+    t =    66.95s     Find the "settings.setup" Button
+    t =    67.03s     Check for interrupting elements affecting "settings.setup" Button
+    t =    67.11s     Synthesize event
+    t =    67.44s     Wait for sa.daef.app to idle
+    t =    67.91s Waiting 10.0s for "setup.open" Button to exist
+    t =    68.96s     Checking `Expect predicate `existsNoRetry == 1` for object "setup.open" Button`
+    t =    68.96s         Checking existence of `"setup.open" Button`
+    t =    70.01s Find the Target Application 'sa.daef.app'
+    t =    70.22s Added attachment named 'en-light-08b-setup'
+    t =    70.22s Swipe up Target Application 'sa.daef.app'
+    t =    70.22s     Wait for sa.daef.app to idle
+    t =    70.23s     Find the Target Application 'sa.daef.app'
+    t =    70.25s     Check for interrupting elements affecting "DAEF" Application
+    t =    70.28s     Synthesize event
+    t =    70.70s     Wait for sa.daef.app to idle
+    t =    72.19s Find the Target Application 'sa.daef.app'
+    t =    72.38s Added attachment named 'en-light-08c-setup-bottom'
+    t =    72.39s Waiting 5.0s for "nav.back" Button to exist
+    t =    73.39s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    73.40s         Checking existence of `"nav.back" Button`
+    t =    73.51s Tap "nav.back" Button
+    t =    73.51s     Wait for sa.daef.app to idle
+    t =    73.53s     Find the "nav.back" Button
+    t =    73.70s     Check for interrupting elements affecting "nav.back" Button
+    t =    73.77s     Synthesize event
+    t =    74.13s     Wait for sa.daef.app to idle
+    t =    75.53s Waiting 10.0s for "settings.contact" Button to exist
+    t =    76.56s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.contact" Button`
+    t =    76.56s         Checking existence of `"settings.contact" Button`
+    t =    76.68s Swipe up Target Application 'sa.daef.app'
+    t =    76.68s     Wait for sa.daef.app to idle
+    t =    76.69s     Find the Target Application 'sa.daef.app'
+    t =    76.73s     Check for interrupting elements affecting "DAEF" Application
+    t =    76.84s     Synthesize event
+    t =    77.29s     Wait for sa.daef.app to idle
+    t =    78.90s Find the Target Application 'sa.daef.app'
+    t =    79.32s Added attachment named 'en-light-08-settings-bottom'
+    t =    79.32s Swipe down Target Application 'sa.daef.app'
+    t =    79.32s     Wait for sa.daef.app to idle
+    t =    79.32s     Find the Target Application 'sa.daef.app'
+    t =    79.42s     Check for interrupting elements affecting "DAEF" Application
+    t =    79.58s     Synthesize event
+    t =    80.15s     Wait for sa.daef.app to idle
+    t =    80.77s Tap "settings.contact" Button
+    t =    80.77s     Wait for sa.daef.app to idle
+    t =    80.77s     Find the "settings.contact" Button
+    t =    80.92s     Check for interrupting elements affecting "settings.contact" Button
+    t =    81.02s     Synthesize event
+    t =    81.44s     Wait for sa.daef.app to idle
+    t =    81.63s Waiting 10.0s for "contact.close" Button to exist
+    t =    82.66s     Checking `Expect predicate `existsNoRetry == 1` for object "contact.close" Button`
+    t =    82.66s         Checking existence of `"contact.close" Button`
+    t =    83.77s Find the Target Application 'sa.daef.app'
+    t =    84.00s Added attachment named 'en-light-09-contact'
+    t =    84.00s Tap "contact.close" Button
+    t =    84.00s     Wait for sa.daef.app to idle
+    t =    84.00s     Find the "contact.close" Button
+    t =    84.10s     Check for interrupting elements affecting "contact.close" Button
+    t =    84.17s     Synthesize event
+    t =    84.48s     Wait for sa.daef.app to idle
+    t =    85.91s Tap "settings.how" Button
+    t =    85.92s     Wait for sa.daef.app to idle
+    t =    85.92s     Find the "settings.how" Button
+    t =    85.97s     Check for interrupting elements affecting "settings.how" Button
+    t =    86.07s     Synthesize event
+    t =    86.40s     Wait for sa.daef.app to idle
+    t =    86.88s Waiting 10.0s for "onboarding.next" Button to exist
+    t =    87.91s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next" Button`
+    t =    87.91s         Checking existence of `"onboarding.next" Button`
+    t =    89.03s Find the Target Application 'sa.daef.app'
+    t =    89.27s Added attachment named 'en-light-10-how-it-works'
+    t =    89.27s Tap "onboarding.close" Button
+    t =    89.27s     Wait for sa.daef.app to idle
+    t =    89.27s     Find the "onboarding.close" Button
+    t =    89.36s     Check for interrupting elements affecting "onboarding.close" Button
+    t =    89.44s     Synthesize event
+    t =    89.74s     Wait for sa.daef.app to idle
+    t =    91.14s Swipe up Target Application 'sa.daef.app'
+    t =    91.14s     Wait for sa.daef.app to idle
+    t =    91.14s     Find the Target Application 'sa.daef.app'
+    t =    91.19s     Check for interrupting elements affecting "DAEF" Application
+    t =    91.23s     Synthesize event
+    t =    91.65s     Wait for sa.daef.app to idle
+    t =    92.27s Tap "settings.privacy" Button
+    t =    92.27s     Wait for sa.daef.app to idle
+    t =    92.28s     Find the "settings.privacy" Button
+    t =    92.35s     Check for interrupting elements affecting "settings.privacy" Button
+    t =    92.43s     Synthesize event
+    t =    92.74s     Wait for sa.daef.app to idle
+    t =    93.20s Waiting 10.0s for "privacy.page" Other to exist
+    t =    94.21s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =    94.22s         Checking existence of `"privacy.page" Other`
+    t =    94.25s         Capturing element debug description
+    t =    95.28s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =    95.28s         Checking existence of `"privacy.page" Other`
+    t =    95.31s         Capturing element debug description
+    t =    96.26s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =    96.26s         Checking existence of `"privacy.page" Other`
+    t =    96.29s         Capturing element debug description
+    t =    97.22s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =    97.22s         Checking existence of `"privacy.page" Other`
+    t =    97.26s         Capturing element debug description
+    t =    98.28s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =    98.28s         Checking existence of `"privacy.page" Other`
+    t =    98.29s         Capturing element debug description
+    t =    99.22s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =    99.22s         Checking existence of `"privacy.page" Other`
+    t =    99.24s         Capturing element debug description
+    t =   100.28s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   100.28s         Checking existence of `"privacy.page" Other`
+    t =   100.30s         Capturing element debug description
+    t =   101.21s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   101.21s         Checking existence of `"privacy.page" Other`
+    t =   101.22s         Capturing element debug description
+    t =   102.26s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   102.26s         Checking existence of `"privacy.page" Other`
+    t =   102.28s         Capturing element debug description
+    t =   103.21s     Checking `Expect predicate `existsNoRetry == 1` for object "privacy.page" Other`
+    t =   103.21s         Checking existence of `"privacy.page" Other`
+    t =   103.22s         Capturing element debug description
+    t =   103.23s     Checking existence of `"privacy.page" Other`
+    t =   103.24s Collecting debug information to assist test failure triage
+    t =   103.24s     Requesting snapshot of accessibility hierarchy for app with pid 31830
+    t =   103.26s Get number of matches for: Descendants matching type StaticText
+    t =   104.27s Find the Target Application 'sa.daef.app'
+    t =   104.46s Added attachment named 'en-light-11-privacy'
+    t =   104.46s Waiting 5.0s for "nav.back" Button to exist
+    t =   105.53s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =   105.53s         Checking existence of `"nav.back" Button`
+    t =   105.55s Tap "nav.back" Button
+    t =   105.55s     Wait for sa.daef.app to idle
+    t =   105.56s     Find the "nav.back" Button
+    t =   105.59s     Check for interrupting elements affecting "nav.back" Button
+    t =   105.63s     Synthesize event
+    t =   105.95s     Wait for sa.daef.app to idle
+    t =   107.29s Tap "settings.history" Button
+    t =   107.29s     Wait for sa.daef.app to idle
+    t =   107.29s     Find the "settings.history" Button
+    t =   107.36s     Check for interrupting elements affecting "settings.history" Button
+    t =   107.41s     Synthesize event
+    t =   107.72s     Wait for sa.daef.app to idle
+    t =   110.08s Find the Target Application 'sa.daef.app'
+    t =   110.24s Added attachment named 'en-light-12-history'
+    t =   110.25s Waiting 5.0s for "nav.back" Button to exist
+    t =   111.28s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =   111.28s         Checking existence of `"nav.back" Button`
+    t =   111.31s Tap "nav.back" Button
+    t =   111.32s     Wait for sa.daef.app to idle
+    t =   111.32s     Find the "nav.back" Button
+    t =   111.37s     Check for interrupting elements affecting "nav.back" Button
+    t =   111.42s     Synthesize event
+    t =   111.73s     Wait for sa.daef.app to idle
+    t =   113.06s Checking existence of `"debug.info" StaticText`
+    t =   113.12s Find the "debug.info" StaticText
+    t =   113.18s Added attachment named 'en-light-debug'
+    t =   113.18s Terminate sa.daef.app:31830
+    t =   114.24s Tear Down
+Test Case '-[DAEFUITests.T1_Screens test3_EnglishLight]' passed (114.859 seconds).
+Test Case '-[DAEFUITests.T1_Screens test4_PermissionScreens]' started.
+    t =     0.00s Start Test at 2026-12-07 18:46:27.549
+    t =     0.09s Set Up
+    t =     0.09s Open sa.daef.app
+    t =     0.09s     Launch sa.daef.app
+    t =     1.75s         Setting up automation session
+    t =     5.10s         Wait for sa.daef.app to idle
+    t =     7.10s Waiting 15.0s for "permission.primary" Button to exist
+    t =     8.15s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.15s         Checking existence of `"permission.primary" Button`
+    t =     8.51s Find the Target Application 'sa.daef.app'
+    t =     8.96s Added attachment named 'ar-light-02-permission-notDetermined'
+    t =     8.96s Terminate sa.daef.app:36992
+    t =    10.03s Open sa.daef.app
+    t =    10.03s     Launch sa.daef.app
+    t =    11.16s         Setting up automation session
+    t =    13.77s         Wait for sa.daef.app to idle
+    t =    15.57s Waiting 15.0s for "permission.primary" Button to exist
+    t =    16.63s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    16.63s         Checking existence of `"permission.primary" Button`
+    t =    16.77s Find the Target Application 'sa.daef.app'
+    t =    16.99s Added attachment named 'ar-light-02-permission-limited'
+    t =    16.99s Terminate sa.daef.app:37218
+    t =    18.00s Open sa.daef.app
+    t =    18.01s     Launch sa.daef.app
+    t =    19.28s         Setting up automation session
+    t =    21.65s         Wait for sa.daef.app to idle
+    t =    23.29s Waiting 15.0s for "permission.primary" Button to exist
+    t =    24.33s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    24.33s         Checking existence of `"permission.primary" Button`
+    t =    24.40s Find the Target Application 'sa.daef.app'
+    t =    24.61s Added attachment named 'ar-light-02-permission-denied'
+    t =    24.61s Terminate sa.daef.app:37248
+    t =    25.62s Tear Down
+Test Case '-[DAEFUITests.T1_Screens test4_PermissionScreens]' passed (25.686 seconds).
+Test Suite 'T1_Screens' passed at 2026-12-07 18:46:53.238.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 425.441 (425.455) seconds
+Test Suite 'T2_Flow' started at 2026-12-07 18:46:53.241.
+Test Case '-[DAEFUITests.T2_Flow test0_NoAnswerFromAppleShowsHelp]' started.
+    t =     0.00s Start Test at 2026-12-07 18:46:53.243
+    t =     0.06s Set Up
+    t =     0.07s Open sa.daef.app
+    t =     0.07s     Launch sa.daef.app
+    t =     0.68s         Setting up automation session
+    t =     3.30s         Wait for sa.daef.app to idle
+    t =     5.97s Waiting 4.0s for "permission.primary" Button to exist
+    t =     6.99s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.00s         Checking existence of `"permission.primary" Button`
+    t =     7.18s         Capturing element debug description
+    t =     8.00s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.00s         Checking existence of `"permission.primary" Button`
+    t =     8.05s         Capturing element debug description
+    t =     8.99s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.99s         Checking existence of `"permission.primary" Button`
+    t =     9.05s         Capturing element debug description
+    t =     9.98s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     9.98s         Checking existence of `"permission.primary" Button`
+    t =    10.04s         Capturing element debug description
+    t =    10.04s     Checking existence of `"permission.primary" Button`
+    t =    10.08s Collecting debug information to assist test failure triage
+    t =    10.08s     Requesting snapshot of accessibility hierarchy for app with pid 37537
+    t =    10.13s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    11.17s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    11.17s         Checking existence of `"home.deleteCount" StaticText`
+    t =    12.26s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    12.26s     Find the "home.deleteCount" StaticText
+    t =    14.32s Find the "home.deleteCount" StaticText
+    t =    14.38s Find the "home.keepCount" StaticText
+    t =    14.45s Waiting 10.0s for "home.clean" Button to exist
+    t =    15.51s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    15.51s         Checking existence of `"home.clean" Button`
+    t =    15.55s Tap "home.clean" Button
+    t =    15.55s     Wait for sa.daef.app to idle
+    t =    15.56s     Find the "home.clean" Button
+    t =    15.61s     Check for interrupting elements affecting "home.clean" Button
+    t =    15.72s     Synthesize event
+    t =    16.08s     Wait for sa.daef.app to idle
+    t =    16.21s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    17.24s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    17.24s         Checking existence of `"review.segment.delete" Button`
+    t =    17.35s Tap "review.delete" Button
+    t =    17.35s     Wait for sa.daef.app to idle
+    t =    17.35s     Find the "review.delete" Button
+    t =    17.41s     Check for interrupting elements affecting "review.delete" Button
+    t =    17.53s     Synthesize event
+    t =    17.93s     Wait for sa.daef.app to idle
+    t =    17.99s Waiting 10.0s for "confirm.delete" Button to exist
+    t =    19.04s     Checking `Expect predicate `existsNoRetry == 1` for object "confirm.delete" Button`
+    t =    19.04s         Checking existence of `"confirm.delete" Button`
+    t =    19.12s Tap "confirm.delete" Button
+    t =    19.12s     Wait for sa.daef.app to idle
+    t =    19.12s     Find the "confirm.delete" Button
+    t =    19.17s     Check for interrupting elements affecting "confirm.delete" Button
+    t =    19.27s     Synthesize event
+    t =    19.60s     Wait for sa.daef.app to idle
+    t =    20.00s Waiting 10.0s for "flow.waiting" Any to exist
+    t =    21.04s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.waiting" Any`
+    t =    21.04s         Checking existence of `"flow.waiting" Any`
+    t =    22.15s Find the Target Application 'sa.daef.app'
+    t =    22.33s Added attachment named 'flow-0a-waiting'
+    t =    22.33s Waiting 30.0s for "flow.stuck" StaticText to exist
+    t =    23.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    23.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    23.46s         Capturing element debug description
+    t =    24.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    24.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    24.51s         Capturing element debug description
+    t =    25.34s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    25.34s         Checking existence of `"flow.stuck" StaticText`
+    t =    25.41s         Capturing element debug description
+    t =    26.35s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    26.35s         Checking existence of `"flow.stuck" StaticText`
+    t =    26.45s         Capturing element debug description
+    t =    27.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    27.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    27.45s         Capturing element debug description
+    t =    28.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    28.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    28.44s         Capturing element debug description
+    t =    29.38s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    29.38s         Checking existence of `"flow.stuck" StaticText`
+    t =    29.44s         Capturing element debug description
+    t =    30.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    30.38s         Checking existence of `"flow.stuck" StaticText`
+    t =    30.45s         Capturing element debug description
+    t =    31.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    31.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    31.44s         Capturing element debug description
+    t =    32.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    32.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    32.42s         Capturing element debug description
+    t =    33.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    33.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    33.41s         Capturing element debug description
+    t =    34.36s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    34.36s         Checking existence of `"flow.stuck" StaticText`
+    t =    34.42s         Capturing element debug description
+    t =    35.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    35.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    35.42s         Capturing element debug description
+    t =    36.37s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.stuck" StaticText`
+    t =    36.37s         Checking existence of `"flow.stuck" StaticText`
+    t =    37.42s Find the Target Application 'sa.daef.app'
+    t =    37.57s Added attachment named 'flow-10-stuck'
+    t =    37.57s Tap "flow.back" Button
+    t =    37.57s     Wait for sa.daef.app to idle
+    t =    37.57s     Find the "flow.back" Button
+    t =    37.62s     Check for interrupting elements affecting "flow.back" Button
+    t =    37.67s     Synthesize event
+    t =    37.96s     Wait for sa.daef.app to idle
+    t =    38.31s Waiting 5.0s for "nav.back" Button to exist
+    t =    39.32s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    39.32s         Checking existence of `"nav.back" Button`
+    t =    39.38s Tap "nav.back" Button
+    t =    39.38s     Wait for sa.daef.app to idle
+    t =    39.38s     Find the "nav.back" Button
+    t =    39.44s     Check for interrupting elements affecting "nav.back" Button
+    t =    39.48s     Synthesize event
+    t =    39.78s     Wait for sa.daef.app to idle
+    t =    42.20s Checking `Expect predicate `label == "22"` for object "home.deleteCount" StaticText`
+    t =    42.20s     Find the "home.deleteCount" StaticText
+    t =    43.24s Checking `Expect predicate `label == "2"` for object "home.keepCount" StaticText`
+    t =    43.24s     Find the "home.keepCount" StaticText
+    t =    43.27s Terminate sa.daef.app:37537
+    t =    44.29s Tear Down
+Test Case '-[DAEFUITests.T2_Flow test0_NoAnswerFromAppleShowsHelp]' passed (44.361 seconds).
+Test Case '-[DAEFUITests.T2_Flow test1_CancelInAppleDialogDeletesNothing]' started.
+    t =     0.00s Start Test at 2026-12-07 18:47:37.610
+    t =     0.04s Set Up
+    t =     0.04s Open sa.daef.app
+    t =     0.04s     Launch sa.daef.app
+    t =     0.91s         Setting up automation session
+    t =     2.57s         Wait for sa.daef.app to idle
+    t =     4.51s Waiting 4.0s for "permission.primary" Button to exist
+    t =     5.54s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     5.54s         Checking existence of `"permission.primary" Button`
+    t =     5.62s         Capturing element debug description
+    t =     6.56s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.56s         Checking existence of `"permission.primary" Button`
+    t =     6.59s         Capturing element debug description
+    t =     7.51s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.51s         Checking existence of `"permission.primary" Button`
+    t =     7.55s         Capturing element debug description
+    t =     8.51s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.51s         Checking existence of `"permission.primary" Button`
+    t =     8.56s         Capturing element debug description
+    t =     8.56s     Checking existence of `"permission.primary" Button`
+    t =     8.59s Collecting debug information to assist test failure triage
+    t =     8.59s     Requesting snapshot of accessibility hierarchy for app with pid 40042
+    t =     8.64s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =     9.64s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =     9.64s         Checking existence of `"home.deleteCount" StaticText`
+    t =    10.69s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    10.69s     Find the "home.deleteCount" StaticText
+    t =    12.75s Find the "home.deleteCount" StaticText
+    t =    12.79s Find the "home.keepCount" StaticText
+    t =    12.83s Waiting 10.0s for "home.clean" Button to exist
+    t =    13.89s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    13.89s         Checking existence of `"home.clean" Button`
+    t =    13.94s Tap "home.clean" Button
+    t =    13.94s     Wait for sa.daef.app to idle
+    t =    13.95s     Find the "home.clean" Button
+    t =    14.00s     Check for interrupting elements affecting "home.clean" Button
+    t =    14.05s     Synthesize event
+    t =    14.38s     Wait for sa.daef.app to idle
+    t =    14.42s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    15.48s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    15.48s         Checking existence of `"review.segment.delete" Button`
+    t =    15.57s Tap "review.delete" Button
+    t =    15.57s     Wait for sa.daef.app to idle
+    t =    15.58s     Find the "review.delete" Button
+    t =    15.67s     Check for interrupting elements affecting "review.delete" Button
+    t =    15.79s     Synthesize event
+    t =    16.12s     Wait for sa.daef.app to idle
+    t =    16.64s Waiting 10.0s for "confirm.delete" Button to exist
+    t =    17.67s     Checking `Expect predicate `existsNoRetry == 1` for object "confirm.delete" Button`
+    t =    17.68s         Checking existence of `"confirm.delete" Button`
+    t =    17.75s Tap "confirm.delete" Button
+    t =    17.75s     Wait for sa.daef.app to idle
+    t =    17.75s     Find the "confirm.delete" Button
+    t =    17.83s     Check for interrupting elements affecting "confirm.delete" Button
+    t =    17.87s     Synthesize event
+    t =    18.19s     Wait for sa.daef.app to idle
+    t =    18.72s Checking existence of `"Don’t Allow" Button`
+    t =    19.02s Checking existence of `"Don't Allow" Button`
+    t =    19.17s Checking existence of `"Cancel" Button`
+    t =    19.44s Checking existence of `"عدم السماح" Button`
+    t =    19.49s Checking existence of `"إلغاء" Button`
+    t =    19.53s Checking existence of `"Don’t Allow" Button`
+    t =    19.66s Checking existence of `"Don't Allow" Button`
+    t =    19.74s Checking existence of `"Cancel" Button`
+    t =    20.11s Checking existence of `"عدم السماح" Button`
+    t =    20.41s Checking existence of `"إلغاء" Button`
+    t =    21.68s Checking existence of `"Don’t Allow" Button`
+    t =    21.78s Checking existence of `"Don't Allow" Button`
+    t =    21.87s Checking existence of `"Cancel" Button`
+    t =    21.95s Checking existence of `"عدم السماح" Button`
+    t =    22.01s Checking existence of `"إلغاء" Button`
+    t =    22.09s Checking existence of `"Don’t Allow" Button`
+    t =    22.45s Checking existence of `"Don't Allow" Button`
+    t =    23.29s Checking existence of `"Cancel" Button`
+    t =    23.48s Checking existence of `"عدم السماح" Button`
+    t =    23.58s Checking existence of `"إلغاء" Button`
+    t =    24.17s Checking existence of `"Don’t Allow" Button`
+    t =    24.26s Find the "Don’t Allow" Button
+    t =    24.59s Added attachment named 'flow-00-apple-dialog-cancel'
+    t =    24.59s Tap "Don’t Allow" Button
+    t =    24.59s     Wait for com.apple.springboard to idle
+    t =    24.64s     Find the "Don’t Allow" Button
+    t =    24.79s     Check for interrupting elements affecting "Don’t Allow" Button
+    t =    24.87s     Synthesize event
+    t =    25.19s     Wait for com.apple.springboard to idle
+    t =    25.55s Waiting 20.0s for "flow.cancelled" StaticText to exist
+    t =    26.58s     Checking `Expect predicate `existsNoRetry == 1` for object "flow.cancelled" StaticText`
+    t =    26.58s         Checking existence of `"flow.cancelled" StaticText`
+    t =    26.65s Find the Target Application 'sa.daef.app'
+    t =    26.86s Added attachment named 'flow-00-cancelled'
+    t =    26.86s Checking existence of `"debug.info" StaticText`
+    t =    26.97s Find the "debug.info" StaticText
+    t =    27.04s Added attachment named 'flow-cancel-debug'
+    t =    27.04s Tap "flow.back" Button
+    t =    27.05s     Wait for sa.daef.app to idle
+    t =    27.05s     Find the "flow.back" Button
+    t =    27.13s     Check for interrupting elements affecting "flow.back" Button
+    t =    27.20s     Synthesize event
+    t =    27.60s     Wait for sa.daef.app to idle
+    t =    27.90s Waiting 10.0s for "review.delete" Button to exist
+    t =    28.91s     Checking `Expect predicate `existsNoRetry == 1` for object "review.delete" Button`
+    t =    28.91s         Checking existence of `"review.delete" Button`
+    t =    28.99s Waiting 5.0s for "nav.back" Button to exist
+    t =    30.01s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    30.01s         Checking existence of `"nav.back" Button`
+    t =    30.07s Tap "nav.back" Button
+    t =    30.07s     Wait for sa.daef.app to idle
+    t =    30.11s     Find the "nav.back" Button
+    t =    30.17s     Check for interrupting elements affecting "nav.back" Button
+    t =    30.24s     Synthesize event
+    t =    30.59s     Wait for sa.daef.app to idle
+    t =    33.07s Checking `Expect predicate `label == "22"` for object "home.deleteCount" StaticText`
+    t =    33.07s     Find the "home.deleteCount" StaticText
+    t =    34.21s Checking `Expect predicate `label == "2"` for object "home.keepCount" StaticText`
+    t =    34.21s     Find the "home.keepCount" StaticText
+    t =    34.28s Terminate sa.daef.app:40042
+    t =    35.32s Tear Down
+Test Case '-[DAEFUITests.T2_Flow test1_CancelInAppleDialogDeletesNothing]' passed (35.482 seconds).
+Test Case '-[DAEFUITests.T2_Flow test2_RescueThenDeleteKeepsFavorites]' started.
+    t =     0.00s Start Test at 2026-12-07 18:48:13.090
+    t =     0.06s Set Up
+    t =     0.06s Open sa.daef.app
+    t =     0.07s     Launch sa.daef.app
+    t =     1.28s         Setting up automation session
+    t =     3.38s         Wait for sa.daef.app to idle
+    t =     5.68s Waiting 4.0s for "permission.primary" Button to exist
+    t =     6.73s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.73s         Checking existence of `"permission.primary" Button`
+    t =     6.84s         Capturing element debug description
+    t =     7.69s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.69s         Checking existence of `"permission.primary" Button`
+    t =     7.73s         Capturing element debug description
+    t =     8.69s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.69s         Checking existence of `"permission.primary" Button`
+    t =     8.75s         Capturing element debug description
+    t =     9.68s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     9.68s         Checking existence of `"permission.primary" Button`
+    t =     9.74s         Capturing element debug description
+    t =     9.74s     Checking existence of `"permission.primary" Button`
+    t =     9.78s Collecting debug information to assist test failure triage
+    t =     9.78s     Requesting snapshot of accessibility hierarchy for app with pid 41436
+    t =     9.86s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    10.88s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    10.88s         Checking existence of `"home.deleteCount" StaticText`
+    t =    11.94s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    11.94s     Find the "home.deleteCount" StaticText
+    t =    14.02s Find the "home.deleteCount" StaticText
+    t =    14.06s Find the "home.keepCount" StaticText
+    t =    14.10s Added attachment named 'flow-before'
+    t =    14.10s Waiting 10.0s for "home.clean" Button to exist
+    t =    15.12s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    15.13s         Checking existence of `"home.clean" Button`
+    t =    15.18s Tap "home.clean" Button
+    t =    15.18s     Wait for sa.daef.app to idle
+    t =    15.19s     Find the "home.clean" Button
+    t =    15.23s     Check for interrupting elements affecting "home.clean" Button
+    t =    15.33s     Synthesize event
+    t =    15.70s     Wait for sa.daef.app to idle
+    t =    15.75s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    16.81s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    16.81s         Checking existence of `"review.segment.delete" Button`
+    t =    16.93s Waiting 20.0s for "review.heart.0" Button to exist
+    t =    17.95s     Checking `Expect predicate `existsNoRetry == 1` for object "review.heart.0" Button`
+    t =    17.95s         Checking existence of `"review.heart.0" Button`
+    t =    20.05s Tap "review.heart.0" Button
+    t =    20.05s     Wait for sa.daef.app to idle
+    t =    20.06s     Find the "review.heart.0" Button
+    t =    20.11s     Check for interrupting elements affecting "review.heart.0" Button
+    t =    20.15s     Synthesize event
+    t =    20.47s     Wait for sa.daef.app to idle
+    t =    21.56s Tap "review.heart.1" Button
+    t =    21.56s     Wait for sa.daef.app to idle
+    t =    21.57s     Find the "review.heart.1" Button
+    t =    21.64s     Check for interrupting elements affecting "review.heart.1" Button
+    t =    21.69s     Synthesize event
+    t =    22.03s     Wait for sa.daef.app to idle
+    t =    23.04s Tap "review.heart.2" Button
+    t =    23.04s     Wait for sa.daef.app to idle
+    t =    23.05s     Find the "review.heart.2" Button
+    t =    23.11s     Check for interrupting elements affecting "review.heart.2" Button
+    t =    23.16s     Synthesize event
+    t =    23.48s     Wait for sa.daef.app to idle
+    t =    25.51s Find the Target Application 'sa.daef.app'
+    t =    25.71s Added attachment named 'flow-01-review-rescued'
+    t =    25.72s Waiting 5.0s for "nav.back" Button to exist
+    t =    26.76s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    26.76s         Checking existence of `"nav.back" Button`
+    t =    26.80s Tap "nav.back" Button
+    t =    26.80s     Wait for sa.daef.app to idle
+    t =    26.80s     Find the "nav.back" Button
+    t =    26.86s     Check for interrupting elements affecting "nav.back" Button
+    t =    26.91s     Synthesize event
+    t =    27.21s     Wait for sa.daef.app to idle
+    t =    29.62s Checking `Expect predicate `label == "5"` for object "home.keepCount" StaticText`
+    t =    29.62s     Find the "home.keepCount" StaticText
+    t =    30.69s Checking `Expect predicate `label == "19"` for object "home.deleteCount" StaticText`
+    t =    30.69s     Find the "home.deleteCount" StaticText
+    t =    30.74s Find the Target Application 'sa.daef.app'
+    t =    31.01s Added attachment named 'flow-02-home-after-rescue'
+    t =    31.01s Waiting 10.0s for "home.clean" Button to exist
+    t =    32.03s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    32.03s         Checking existence of `"home.clean" Button`
+    t =    32.09s Tap "home.clean" Button
+    t =    32.09s     Wait for sa.daef.app to idle
+    t =    32.09s     Find the "home.clean" Button
+    t =    32.12s     Check for interrupting elements affecting "home.clean" Button
+    t =    32.16s     Synthesize event
+    t =    32.45s     Wait for sa.daef.app to idle
+    t =    32.64s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    33.67s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    33.68s         Checking existence of `"review.segment.delete" Button`
+    t =    33.77s Tap "review.delete" Button
+    t =    33.77s     Wait for sa.daef.app to idle
+    t =    33.77s     Find the "review.delete" Button
+    t =    33.82s     Check for interrupting elements affecting "review.delete" Button
+    t =    33.87s     Synthesize event
+    t =    34.17s     Wait for sa.daef.app to idle
+    t =    34.19s Waiting 10.0s for "confirm.delete" Button to exist
+    t =    35.21s     Checking `Expect predicate `existsNoRetry == 1` for object "confirm.delete" Button`
+    t =    35.21s         Checking existence of `"confirm.delete" Button`
+    t =    35.27s Tap "confirm.delete" Button
+    t =    35.27s     Wait for sa.daef.app to idle
+    t =    35.27s     Find the "confirm.delete" Button
+    t =    35.32s     Check for interrupting elements affecting "confirm.delete" Button
+    t =    35.38s     Synthesize event
+    t =    35.68s     Wait for sa.daef.app to idle
+    t =    36.09s Checking existence of `"Delete" Button`
+    t =    36.23s Checking existence of `"حذف" Button`
+    t =    36.31s Checking existence of `"Allow" Button`
+    t =    36.39s Checking existence of `"Delete" Button`
+    t =    36.56s Checking existence of `"حذف" Button`
+    t =    36.71s Checking existence of `"Allow" Button`
+    t =    37.34s Checking existence of `"Delete" Button`
+    t =    37.44s Find the "Delete" Button
+    t =    37.69s Added attachment named 'flow-03-apple-dialog'
+    t =    37.69s Tap "Delete" Button
+    t =    37.69s     Wait for com.apple.springboard to idle
+    t =    37.69s     Find the "Delete" Button
+    t =    37.74s     Check for interrupting elements affecting "Delete" Button
+    t =    37.81s     Synthesize event
+    t =    38.11s     Wait for com.apple.springboard to idle
+    t =    38.40s Waiting 90.0s for "result.deleted" StaticText to exist
+    t =    39.46s     Checking `Expect predicate `existsNoRetry == 1` for object "result.deleted" StaticText`
+    t =    39.46s         Checking existence of `"result.deleted" StaticText`
+    t =    39.54s Find the "result.deleted" StaticText
+    t =    40.60s Find the Target Application 'sa.daef.app'
+    t =    40.80s Added attachment named 'flow-04-result'
+    t =    40.80s Checking existence of `"debug.info" StaticText`
+    t =    40.86s Find the "debug.info" StaticText
+    t =    40.91s Added attachment named 'flow-delete-debug'
+    t =    40.91s Tap "result.openPhotos" Button
+    t =    40.91s     Wait for sa.daef.app to idle
+    t =    40.92s     Find the "result.openPhotos" Button
+    t =    40.98s     Check for interrupting elements affecting "result.openPhotos" Button
+    t =    41.03s     Synthesize event
+    t =    41.34s     Wait for sa.daef.app to idle
+    t =    41.39s Wait for com.apple.mobileslideshow to become Running Foreground
+    t =    44.45s Added attachment named 'flow-04b-photos-opened'
+    t =    44.46s Open sa.daef.app
+    t =    44.46s     Activate sa.daef.app
+    t =    48.13s         Wait for sa.daef.app to idle
+    t =    49.66s Waiting 15.0s for "result.done" Button to exist
+    t =    50.70s     Checking `Expect predicate `existsNoRetry == 1` for object "result.done" Button`
+    t =    50.72s         Checking existence of `"result.done" Button`
+    t =    51.40s Tap "result.done" Button
+    t =    51.40s     Wait for sa.daef.app to idle
+    t =    51.41s     Find the "result.done" Button
+    t =    51.73s     Check for interrupting elements affecting "result.done" Button
+    t =    51.87s     Synthesize event
+    t =    52.42s     Wait for sa.daef.app to idle
+    t =    53.81s Checking `Expect predicate `label == "0"` for object "home.deleteCount" StaticText`
+    t =    53.81s     Find the "home.deleteCount" StaticText
+    t =    54.99s Checking `Expect predicate `label == "5"` for object "home.keepCount" StaticText`
+    t =    54.99s     Find the "home.keepCount" StaticText
+    t =    55.07s Find the Target Application 'sa.daef.app'
+    t =    55.30s Added attachment named 'flow-05-home-after'
+    t =    55.30s Terminate sa.daef.app:41436
+    t =    56.33s Open sa.daef.app
+    t =    56.33s     Launch sa.daef.app
+    t =    57.28s         Setting up automation session
+    t =    59.46s         Wait for sa.daef.app to idle
+    t =    61.48s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    62.49s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    62.49s         Checking existence of `"home.deleteCount" StaticText`
+    t =    63.67s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    63.68s     Find the "home.deleteCount" StaticText
+    t =    65.75s Find the "home.deleteCount" StaticText
+    t =    65.81s Find the "home.keepCount" StaticText
+    t =    65.88s Waiting 10.0s for "home.clean" Button to exist
+    t =    66.89s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    66.89s         Checking existence of `"home.clean" Button`
+    t =    66.94s Tap "home.clean" Button
+    t =    66.94s     Wait for sa.daef.app to idle
+    t =    66.94s     Find the "home.clean" Button
+    t =    66.98s     Check for interrupting elements affecting "home.clean" Button
+    t =    67.03s     Synthesize event
+    t =    67.36s     Wait for sa.daef.app to idle
+    t =    67.45s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    68.46s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    68.46s         Checking existence of `"review.segment.delete" Button`
+    t =    68.52s Tap "review.segment.keep" Button
+    t =    68.52s     Wait for sa.daef.app to idle
+    t =    68.54s     Find the "review.segment.keep" Button
+    t =    68.58s     Check for interrupting elements affecting "review.segment.keep" Button
+    t =    68.64s     Synthesize event
+    t =    68.95s     Wait for sa.daef.app to idle
+    t =    71.95s Find the Target Application 'sa.daef.app'
+    t =    72.24s Added attachment named 'flow-06-review-keep-after'
+    t =    72.24s Terminate sa.daef.app:43963
+    t =    73.28s Tear Down
+Test Case '-[DAEFUITests.T2_Flow test2_RescueThenDeleteKeepsFavorites]' passed (73.457 seconds).
+Test Case '-[DAEFUITests.T2_Flow test3_NoFavoritesNeedsExtraConfirm]' started.
+    t =     0.00s Start Test at 2026-12-07 18:49:26.548
+    t =     0.06s Set Up
+    t =     0.06s Open sa.daef.app
+    t =     0.06s     Launch sa.daef.app
+    t =     1.22s         Setting up automation session
+    t =     2.76s         Wait for sa.daef.app to idle
+    t =     4.45s Waiting 4.0s for "permission.primary" Button to exist
+    t =     5.46s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     5.47s         Checking existence of `"permission.primary" Button`
+    t =     5.54s         Capturing element debug description
+    t =     6.47s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.47s         Checking existence of `"permission.primary" Button`
+    t =     6.51s         Capturing element debug description
+    t =     7.46s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.47s         Checking existence of `"permission.primary" Button`
+    t =     7.51s         Capturing element debug description
+    t =     8.45s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.45s         Checking existence of `"permission.primary" Button`
+    t =     8.49s         Capturing element debug description
+    t =     8.49s     Checking existence of `"permission.primary" Button`
+    t =     8.53s Collecting debug information to assist test failure triage
+    t =     8.53s     Requesting snapshot of accessibility hierarchy for app with pid 44361
+    t =     8.58s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =     9.60s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =     9.60s         Checking existence of `"home.deleteCount" StaticText`
+    t =    10.73s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    10.73s     Find the "home.deleteCount" StaticText
+    t =    12.79s Find the "home.deleteCount" StaticText
+    t =    12.84s Find the "home.keepCount" StaticText
+    t =    12.90s Waiting 10.0s for "home.clean" Button to exist
+    t =    13.93s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    13.93s         Checking existence of `"home.clean" Button`
+    t =    13.99s Tap "home.clean" Button
+    t =    13.99s     Wait for sa.daef.app to idle
+    t =    14.00s     Find the "home.clean" Button
+    t =    14.08s     Check for interrupting elements affecting "home.clean" Button
+    t =    14.13s     Synthesize event
+    t =    14.46s     Wait for sa.daef.app to idle
+    t =    14.90s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    15.93s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    15.93s         Checking existence of `"review.segment.delete" Button`
+    t =    16.02s Tap "review.segment.keep" Button
+    t =    16.02s     Wait for sa.daef.app to idle
+    t =    16.02s     Find the "review.segment.keep" Button
+    t =    16.07s     Check for interrupting elements affecting "review.segment.keep" Button
+    t =    16.13s     Synthesize event
+    t =    16.45s     Wait for sa.daef.app to idle
+    t =    19.47s Checking existence of `"review.heart.0" Button`
+    t =    19.51s Tap "review.heart.0" Button
+    t =    19.51s     Wait for sa.daef.app to idle
+    t =    19.52s     Find the "review.heart.0" Button
+    t =    19.57s     Check for interrupting elements affecting "review.heart.0" Button
+    t =    19.63s     Synthesize event
+    t =    19.96s     Wait for sa.daef.app to idle
+    t =    20.97s Checking existence of `"review.heart.1" Button`
+    t =    21.03s Tap "review.heart.1" Button
+    t =    21.03s     Wait for sa.daef.app to idle
+    t =    21.06s     Find the "review.heart.1" Button
+    t =    21.13s     Check for interrupting elements affecting "review.heart.1" Button
+    t =    21.18s     Synthesize event
+    t =    21.51s     Wait for sa.daef.app to idle
+    t =    22.63s Checking existence of `"review.heart.2" Button`
+    t =    22.69s Tap "review.heart.2" Button
+    t =    22.69s     Wait for sa.daef.app to idle
+    t =    22.69s     Find the "review.heart.2" Button
+    t =    22.73s     Check for interrupting elements affecting "review.heart.2" Button
+    t =    22.78s     Synthesize event
+    t =    23.10s     Wait for sa.daef.app to idle
+    t =    24.11s Checking existence of `"review.heart.3" Button`
+    t =    24.15s Tap "review.heart.3" Button
+    t =    24.15s     Wait for sa.daef.app to idle
+    t =    24.16s     Find the "review.heart.3" Button
+    t =    24.25s     Check for interrupting elements affecting "review.heart.3" Button
+    t =    24.34s     Synthesize event
+    t =    24.70s     Wait for sa.daef.app to idle
+    t =    25.72s Checking existence of `"review.heart.4" Button`
+    t =    25.81s Tap "review.heart.4" Button
+    t =    25.81s     Wait for sa.daef.app to idle
+    t =    25.82s     Find the "review.heart.4" Button
+    t =    25.89s     Check for interrupting elements affecting "review.heart.4" Button
+    t =    26.01s     Synthesize event
+    t =    26.39s     Wait for sa.daef.app to idle
+    t =    27.40s Checking existence of `"review.heart.5" Button`
+    t =    27.54s Added attachment named 'flow-unfavorited'
+    t =    27.54s Waiting 5.0s for "nav.back" Button to exist
+    t =    28.55s     Checking `Expect predicate `existsNoRetry == 1` for object "nav.back" Button`
+    t =    28.55s         Checking existence of `"nav.back" Button`
+    t =    28.61s Tap "nav.back" Button
+    t =    28.61s     Wait for sa.daef.app to idle
+    t =    28.62s     Find the "nav.back" Button
+    t =    28.77s     Check for interrupting elements affecting "nav.back" Button
+    t =    28.97s     Synthesize event
+    t =    29.34s     Wait for sa.daef.app to idle
+    t =    31.77s Checking `Expect predicate `label == "0"` for object "home.keepCount" StaticText`
+    t =    31.77s     Find the "home.keepCount" StaticText
+    t =    31.87s Waiting 10.0s for "home.noFavorites" Any to exist
+    t =    32.88s     Checking `Expect predicate `existsNoRetry == 1` for object "home.noFavorites" Any`
+    t =    32.88s         Checking existence of `"home.noFavorites" Any`
+    t =    32.96s Find the "home.noFavorites" Any
+    t =    33.24s Find the "home.clean" Button
+    t =    33.35s Find the Window (First Match)
+    t =    33.40s Added attachment named 'flow-warning-frames'
+    t =    33.50s Find the "home.noFavorites" StaticText
+    t =    33.79s Find the "home.noFavorites" StaticText
+    t =    34.01s Find the "home.clean" Button
+    t =    34.13s Find the Target Application 'sa.daef.app'
+    t =    34.55s Added attachment named 'flow-07-home-no-favorites'
+    t =    34.55s Waiting 10.0s for "home.clean" Button to exist
+    t =    35.60s     Checking `Expect predicate `existsNoRetry == 1` for object "home.clean" Button`
+    t =    35.60s         Checking existence of `"home.clean" Button`
+    t =    35.66s Tap "home.clean" Button
+    t =    35.66s     Wait for sa.daef.app to idle
+    t =    35.66s     Find the "home.clean" Button
+    t =    35.76s     Check for interrupting elements affecting "home.clean" Button
+    t =    35.86s     Synthesize event
+    t =    36.19s     Wait for sa.daef.app to idle
+    t =    36.61s Waiting 10.0s for "review.segment.delete" Button to exist
+    t =    37.63s     Checking `Expect predicate `existsNoRetry == 1` for object "review.segment.delete" Button`
+    t =    37.63s         Checking existence of `"review.segment.delete" Button`
+    t =    37.71s Tap "review.delete" Button
+    t =    37.71s     Wait for sa.daef.app to idle
+    t =    37.71s     Find the "review.delete" Button
+    t =    37.76s     Check for interrupting elements affecting "review.delete" Button
+    t =    37.83s     Synthesize event
+    t =    38.18s     Wait for sa.daef.app to idle
+    t =    38.32s Waiting 10.0s for "confirm.delete" Button to exist
+    t =    39.33s     Checking `Expect predicate `existsNoRetry == 1` for object "confirm.delete" Button`
+    t =    39.33s         Checking existence of `"confirm.delete" Button`
+    t =    39.42s Find the "confirm.delete" Button
+    t =    39.53s Find the Target Application 'sa.daef.app'
+    t =    39.76s Added attachment named 'flow-08-confirm-no-favorites'
+    t =    39.76s Waiting 5.0s for "confirm.ack" Switch to exist
+    t =    40.80s     Checking `Expect predicate `existsNoRetry == 1` for object "confirm.ack" Switch`
+    t =    40.80s         Checking existence of `"confirm.ack" Switch`
+    t =    40.90s Checking existence of `Switch (First Match)`
+    t =    41.00s Find the Switch (First Match)
+    t =    41.18s Tap "0" Switch
+    t =    41.18s     Wait for sa.daef.app to idle
+    t =    41.18s     Find the "0" Switch
+    t =    41.27s     Check for interrupting elements affecting "0" Switch
+    t =    41.33s     Synthesize event
+    t =    41.66s     Wait for sa.daef.app to idle
+    t =    42.99s Find the "confirm.delete" Button
+    t =    43.17s Find the "confirm.delete" Button
+    t =    43.26s Find the "confirm.delete" Button
+    t =    43.32s Find the Target Application 'sa.daef.app'
+    t =    43.54s Added attachment named 'flow-09-confirm-acknowledged'
+    t =    43.55s Tap "confirm.cancel" Button
+    t =    43.55s     Wait for sa.daef.app to idle
+    t =    43.55s     Find the "confirm.cancel" Button
+    t =    43.63s     Check for interrupting elements affecting "confirm.cancel" Button
+    t =    43.73s     Synthesize event
+    t =    44.06s     Wait for sa.daef.app to idle
+    t =    44.45s Terminate sa.daef.app:44361
+    t =    51.50s Tear Down
+Test Case '-[DAEFUITests.T2_Flow test3_NoFavoritesNeedsExtraConfirm]' passed (51.729 seconds).
+Test Suite 'T2_Flow' passed at 2026-12-07 18:50:18.277.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 205.029 (205.036) seconds
+Test Suite 'T3_Settings' started at 2026-12-07 18:50:18.277.
+Test Case '-[DAEFUITests.T3_Settings test1_LanguageAndLookSwitchInApp]' started.
+    t =     0.00s Start Test at 2026-12-07 18:50:18.278
+    t =     0.07s Set Up
+    t =     0.07s Open sa.daef.app
+    t =     0.07s     Launch sa.daef.app
+    t =     1.92s         Setting up automation session
+    t =     3.50s         Wait for sa.daef.app to idle
+    t =     5.64s Waiting 4.0s for "permission.primary" Button to exist
+    t =     6.67s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.67s         Checking existence of `"permission.primary" Button`
+    t =     6.80s         Capturing element debug description
+    t =     7.67s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.67s         Checking existence of `"permission.primary" Button`
+    t =     7.75s         Capturing element debug description
+    t =     8.69s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.69s         Checking existence of `"permission.primary" Button`
+    t =     8.77s         Capturing element debug description
+    t =     9.65s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     9.65s         Checking existence of `"permission.primary" Button`
+    t =     9.68s         Capturing element debug description
+    t =     9.68s     Checking existence of `"permission.primary" Button`
+    t =     9.74s Collecting debug information to assist test failure triage
+    t =     9.74s     Requesting snapshot of accessibility hierarchy for app with pid 46896
+    t =     9.79s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    10.82s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    10.82s         Checking existence of `"home.deleteCount" StaticText`
+    t =    11.87s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    11.87s     Find the "home.deleteCount" StaticText
+    t =    13.98s Find the "home.deleteCount" StaticText
+    t =    14.09s Find the "home.keepCount" StaticText
+    t =    14.14s Waiting 10.0s for "dock.settings" Button to exist
+    t =    15.15s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.settings" Button`
+    t =    15.15s         Checking existence of `"dock.settings" Button`
+    t =    15.21s Tap "dock.settings" Button
+    t =    15.21s     Wait for sa.daef.app to idle
+    t =    15.21s     Find the "dock.settings" Button
+    t =    15.27s     Check for interrupting elements affecting "dock.settings" Button
+    t =    15.32s     Synthesize event
+    t =    15.66s     Wait for sa.daef.app to idle
+    t =    15.93s Waiting 10.0s for "settings.language" Button to exist
+    t =    16.93s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.language" Button`
+    t =    16.94s         Checking existence of `"settings.language" Button`
+    t =    17.06s Tap "settings.language" Button
+    t =    17.07s     Wait for sa.daef.app to idle
+    t =    17.07s     Find the "settings.language" Button
+    t =    17.13s     Check for interrupting elements affecting "settings.language" Button
+    t =    17.19s     Synthesize event
+    t =    17.49s     Wait for sa.daef.app to idle
+    t =    17.97s Waiting 5.0s for "English" Button to exist
+    t =    19.00s     Checking `Expect predicate `existsNoRetry == 1` for object "English" Button`
+    t =    19.00s         Checking existence of `"English" Button`
+    t =    19.44s Tap "English" Button
+    t =    19.44s     Wait for sa.daef.app to idle
+    t =    19.45s     Find the "English" Button
+    t =    19.66s     Check for interrupting elements affecting "English" Button
+    t =    19.81s     Synthesize event
+    t =    20.15s     Wait for sa.daef.app to idle
+    t =    22.77s Checking `Expect predicate `label == "Settings"` for object "dock.settings" Button`
+    t =    22.77s     Find the "dock.settings" Button
+    t =    22.83s Waiting 10.0s for "dock.settings" Button to exist
+    t =    23.87s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.settings" Button`
+    t =    23.87s         Checking existence of `"dock.settings" Button`
+    t =    23.91s Tap "dock.settings" Button
+    t =    23.92s     Wait for sa.daef.app to idle
+    t =    23.92s     Find the "dock.settings" Button
+    t =    23.97s     Check for interrupting elements affecting "dock.settings" Button
+    t =    24.06s     Synthesize event
+    t =    24.39s     Wait for sa.daef.app to idle
+    t =    24.39s Waiting 10.0s for "Settings" StaticText to exist
+    t =    25.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" StaticText`
+    t =    25.40s         Checking existence of `"Settings" StaticText`
+    t =    25.48s Find the "Settings" StaticText
+    t =    25.52s Find the Window (First Match)
+    t =    25.54s Added attachment named 'settings-title-frame'
+    t =    25.54s Find the "Settings" StaticText
+    t =    25.59s Find the Window (First Match)
+    t =    25.60s Find the Target Application 'sa.daef.app'
+    t =    25.85s Added attachment named 'settings-01-switched-to-english'
+    t =    25.85s Tap "settings.language" Button
+    t =    25.85s     Wait for sa.daef.app to idle
+    t =    25.85s     Find the "settings.language" Button
+    t =    25.90s     Check for interrupting elements affecting "settings.language" Button
+    t =    25.96s     Synthesize event
+    t =    26.28s     Wait for sa.daef.app to idle
+    t =    27.49s Waiting 5.0s for "العربية" Button to exist
+    t =    28.50s     Checking `Expect predicate `existsNoRetry == 1` for object "العربية" Button`
+    t =    28.50s         Checking existence of `"العربية" Button`
+    t =    28.63s Tap "العربية" Button
+    t =    28.63s     Wait for sa.daef.app to idle
+    t =    28.66s     Find the "العربية" Button
+    t =    28.71s     Check for interrupting elements affecting "العربية" Button
+    t =    28.82s     Synthesize event
+    t =    29.17s     Wait for sa.daef.app to idle
+    t =    31.73s Checking `Expect predicate `label == "الإعدادات"` for object "dock.settings" Button`
+    t =    31.74s     Find the "dock.settings" Button
+    t =    31.80s Waiting 10.0s for "dock.settings" Button to exist
+    t =    32.82s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.settings" Button`
+    t =    32.82s         Checking existence of `"dock.settings" Button`
+    t =    32.87s Tap "dock.settings" Button
+    t =    32.87s     Wait for sa.daef.app to idle
+    t =    32.87s     Find the "dock.settings" Button
+    t =    32.91s     Check for interrupting elements affecting "dock.settings" Button
+    t =    32.95s     Synthesize event
+    t =    33.24s     Wait for sa.daef.app to idle
+    t =    33.25s Waiting 10.0s for "settings.appearance" Button to exist
+    t =    34.30s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.appearance" Button`
+    t =    34.30s         Checking existence of `"settings.appearance" Button`
+    t =    34.39s Find the Target Application 'sa.daef.app'
+    t =    34.74s Tap "settings.appearance" Button
+    t =    34.74s     Wait for sa.daef.app to idle
+    t =    34.75s     Find the "settings.appearance" Button
+    t =    34.81s     Check for interrupting elements affecting "settings.appearance" Button
+    t =    34.86s     Synthesize event
+    t =    35.20s     Wait for sa.daef.app to idle
+    t =    36.35s Waiting 5.0s for "غامق" Button to exist
+    t =    37.40s     Checking `Expect predicate `existsNoRetry == 1` for object "غامق" Button`
+    t =    37.40s         Checking existence of `"غامق" Button`
+    t =    37.46s Tap "غامق" Button
+    t =    37.46s     Wait for sa.daef.app to idle
+    t =    37.47s     Find the "غامق" Button
+    t =    37.51s     Check for interrupting elements affecting "غامق" Button
+    t =    37.56s     Synthesize event
+    t =    37.88s     Wait for sa.daef.app to idle
+    t =    41.42s Find the Target Application 'sa.daef.app'
+    t =    41.65s Find the Target Application 'sa.daef.app'
+    t =    41.84s Added attachment named 'settings-02-dark'
+    t =    41.84s Tap "settings.appearance" Button
+    t =    41.84s     Wait for sa.daef.app to idle
+    t =    41.85s     Find the "settings.appearance" Button
+    t =    41.92s     Check for interrupting elements affecting "settings.appearance" Button
+    t =    41.96s     Synthesize event
+    t =    42.29s     Wait for sa.daef.app to idle
+    t =    43.45s Waiting 5.0s for "فاتح" Button to exist
+    t =    44.47s     Checking `Expect predicate `existsNoRetry == 1` for object "فاتح" Button`
+    t =    44.47s         Checking existence of `"فاتح" Button`
+    t =    44.53s Tap "فاتح" Button
+    t =    44.53s     Wait for sa.daef.app to idle
+    t =    44.54s     Find the "فاتح" Button
+    t =    44.60s     Check for interrupting elements affecting "فاتح" Button
+    t =    44.67s     Synthesize event
+    t =    44.97s     Wait for sa.daef.app to idle
+    t =    48.57s Find the Target Application 'sa.daef.app'
+    t =    48.79s Added attachment named 'settings-brightness'
+    t =    48.79s Terminate sa.daef.app:46896
+    t =    49.81s Tear Down
+Test Case '-[DAEFUITests.T3_Settings test1_LanguageAndLookSwitchInApp]' passed (49.885 seconds).
+Test Case '-[DAEFUITests.T3_Settings test2_SwitchesStayAndRateAnswers]' started.
+    t =     0.00s Start Test at 2026-12-07 18:51:08.168
+    t =     0.05s Set Up
+    t =     0.05s Open sa.daef.app
+    t =     0.05s     Launch sa.daef.app
+    t =     0.88s         Setting up automation session
+    t =     2.21s         Wait for sa.daef.app to idle
+    t =     4.10s Waiting 4.0s for "permission.primary" Button to exist
+    t =     5.13s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     5.14s         Checking existence of `"permission.primary" Button`
+    t =     5.23s         Capturing element debug description
+    t =     6.13s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.13s         Checking existence of `"permission.primary" Button`
+    t =     6.19s         Capturing element debug description
+    t =     7.12s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.12s         Checking existence of `"permission.primary" Button`
+    t =     7.18s         Capturing element debug description
+    t =     8.10s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.10s         Checking existence of `"permission.primary" Button`
+    t =     8.14s         Capturing element debug description
+    t =     8.14s     Checking existence of `"permission.primary" Button`
+    t =     8.18s Collecting debug information to assist test failure triage
+    t =     8.18s     Requesting snapshot of accessibility hierarchy for app with pid 48744
+    t =     8.24s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =     9.25s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =     9.25s         Checking existence of `"home.deleteCount" StaticText`
+    t =    10.31s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    10.32s     Find the "home.deleteCount" StaticText
+    t =    12.36s Find the "home.deleteCount" StaticText
+    t =    12.40s Find the "home.keepCount" StaticText
+    t =    12.44s Waiting 10.0s for "dock.settings" Button to exist
+    t =    13.44s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.settings" Button`
+    t =    13.44s         Checking existence of `"dock.settings" Button`
+    t =    13.48s Tap "dock.settings" Button
+    t =    13.48s     Wait for sa.daef.app to idle
+    t =    13.49s     Find the "dock.settings" Button
+    t =    13.53s     Check for interrupting elements affecting "dock.settings" Button
+    t =    13.60s     Synthesize event
+    t =    13.95s     Wait for sa.daef.app to idle
+    t =    14.04s Waiting 10.0s for "settings.hidden" Switch to exist
+    t =    15.12s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.hidden" Switch`
+    t =    15.13s         Checking existence of `"settings.hidden" Switch`
+    t =    15.19s Find the "settings.hidden" Switch
+    t =    15.24s Find the "settings.faceid" Switch
+    t =    15.29s Find the "settings.hidden" Switch
+    t =    15.34s Checking existence of `Switch (First Match)`
+    t =    15.36s Find the Switch (First Match)
+    t =    15.41s Tap "0" Switch
+    t =    15.41s     Wait for sa.daef.app to idle
+    t =    15.41s     Find the "0" Switch
+    t =    15.45s     Check for interrupting elements affecting "0" Switch
+    t =    15.48s     Synthesize event
+    t =    15.80s     Wait for sa.daef.app to idle
+    t =    17.51s Find the "settings.hidden" Switch
+    t =    17.57s Find the "settings.hidden" Switch
+    t =    17.62s Find the "settings.hidden" Switch
+    t =    17.67s Find the "settings.faceid" Switch
+    t =    17.73s Checking existence of `Switch (First Match)`
+    t =    17.78s Find the Switch (First Match)
+    t =    17.85s Tap "0" Switch
+    t =    17.85s     Wait for sa.daef.app to idle
+    t =    17.85s     Find the "0" Switch
+    t =    17.93s     Check for interrupting elements affecting "0" Switch
+    t =    17.97s     Synthesize event
+    t =    18.28s     Wait for sa.daef.app to idle
+    t =    19.98s Find the "settings.faceid" Switch
+    t =    20.06s Find the "settings.faceid" Switch
+    t =    20.12s Find the "settings.faceid" Switch
+    t =    20.18s Waiting 5.0s for "تنحذف مع الباقي" StaticText to exist
+    t =    21.20s     Checking `Expect predicate `existsNoRetry == 1` for object "تنحذف مع الباقي" StaticText`
+    t =    21.20s         Checking existence of `"تنحذف مع الباقي" StaticText`
+    t =    21.27s Find the Target Application 'sa.daef.app'
+    t =    21.45s Added attachment named 'settings-03-switches-on'
+    t =    21.45s Terminate sa.daef.app:48744
+    t =    22.47s Open sa.daef.app
+    t =    22.47s     Launch sa.daef.app
+    t =    23.45s         Setting up automation session
+    t =    24.93s         Wait for sa.daef.app to idle
+    t =    26.79s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    27.81s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    27.82s         Checking existence of `"home.deleteCount" StaticText`
+    t =    28.95s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    28.95s     Find the "home.deleteCount" StaticText
+    t =    31.02s Find the "home.deleteCount" StaticText
+    t =    31.05s Find the "home.keepCount" StaticText
+    t =    31.08s Waiting 10.0s for "dock.settings" Button to exist
+    t =    32.12s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.settings" Button`
+    t =    32.12s         Checking existence of `"dock.settings" Button`
+    t =    32.15s Tap "dock.settings" Button
+    t =    32.15s     Wait for sa.daef.app to idle
+    t =    32.15s     Find the "dock.settings" Button
+    t =    32.19s     Check for interrupting elements affecting "dock.settings" Button
+    t =    32.23s     Synthesize event
+    t =    32.53s     Wait for sa.daef.app to idle
+    t =    32.60s Waiting 10.0s for "settings.hidden" Switch to exist
+    t =    33.61s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.hidden" Switch`
+    t =    33.62s         Checking existence of `"settings.hidden" Switch`
+    t =    33.71s Find the "settings.hidden" Switch
+    t =    33.78s Find the "settings.faceid" Switch
+    t =    33.84s Find the "settings.hidden" Switch
+    t =    33.90s Checking existence of `Switch (First Match)`
+    t =    33.94s Find the Switch (First Match)
+    t =    34.02s Tap "1" Switch
+    t =    34.02s     Wait for sa.daef.app to idle
+    t =    34.02s     Find the "1" Switch
+    t =    34.06s     Check for interrupting elements affecting "1" Switch
+    t =    34.11s     Synthesize event
+    t =    34.40s     Wait for sa.daef.app to idle
+    t =    36.14s Find the "settings.hidden" Switch
+    t =    36.19s Find the "settings.hidden" Switch
+    t =    36.24s Find the "settings.hidden" Switch
+    t =    36.29s Find the "settings.faceid" Switch
+    t =    36.34s Checking existence of `Switch (First Match)`
+    t =    36.39s Find the Switch (First Match)
+    t =    36.44s Tap "1" Switch
+    t =    36.44s     Wait for sa.daef.app to idle
+    t =    36.45s     Find the "1" Switch
+    t =    36.48s     Check for interrupting elements affecting "1" Switch
+    t =    36.52s     Synthesize event
+    t =    36.82s     Wait for sa.daef.app to idle
+    t =    38.52s Find the "settings.faceid" Switch
+    t =    38.61s Find the "settings.faceid" Switch
+    t =    38.68s Find the "settings.faceid" Switch
+    t =    38.74s Tap "settings.rate" Button
+    t =    38.74s     Wait for sa.daef.app to idle
+    t =    38.75s     Find the "settings.rate" Button
+    t =    38.83s     Check for interrupting elements affecting "settings.rate" Button
+    t =    38.89s     Synthesize event
+    t =    39.21s     Wait for sa.daef.app to idle
+    t =    39.23s Waiting 6.0s for "شكرًا لك! التقييم يكتمل لما ينزل التطبيق في App Store" StaticText to exist
+    t =    40.25s     Checking `Expect predicate `existsNoRetry == 1` for object "شكرًا لك! التقييم يكتمل لما ينزل التطبيق في App Store" StaticText`
+    t =    40.25s         Checking existence of `"شكرًا لك! التقييم يكتمل لما ينزل التطبيق في App Store" StaticText`
+    t =    40.73s Added attachment named 'settings-04-rate'
+    t =    40.73s Checking existence of `"Not Now" Button`
+    t =    41.47s Checking existence of `"ليس الآن" Button`
+    t =    42.36s Checking existence of `"Not Now" Button`
+    t =    42.43s Checking existence of `"ليس الآن" Button`
+    t =    42.45s Added attachment named 'settings-rate'
+    t =    42.45s Terminate sa.daef.app:49762
+    t =    44.48s Tear Down
+Test Case '-[DAEFUITests.T3_Settings test2_SwitchesStayAndRateAnswers]' passed (44.589 seconds).
+Test Suite 'T3_Settings' passed at 2026-12-07 18:51:52.756.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 94.473 (94.479) seconds
+Test Suite 'T4_Question' started at 2026-12-07 18:51:52.758.
+Test Case '-[DAEFUITests.T4_Question test1_NothingNewStaysQuiet]' started.
+    t =     0.00s Start Test at 2026-12-07 18:51:52.760
+    t =     0.06s Set Up
+    t =     0.06s Open sa.daef.app
+    t =     0.06s     Launch sa.daef.app
+    t =     1.31s         Setting up automation session
+    t =     2.74s         Wait for sa.daef.app to idle
+    t =     4.74s Waiting 4.0s for "permission.primary" Button to exist
+    t =     5.77s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     5.77s         Checking existence of `"permission.primary" Button`
+    t =     5.87s         Capturing element debug description
+    t =     6.81s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.81s         Checking existence of `"permission.primary" Button`
+    t =     6.85s         Capturing element debug description
+    t =     7.75s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.75s         Checking existence of `"permission.primary" Button`
+    t =     7.81s         Capturing element debug description
+    t =     8.74s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.74s         Checking existence of `"permission.primary" Button`
+    t =     8.78s         Capturing element debug description
+    t =     8.78s     Checking existence of `"permission.primary" Button`
+    t =     8.82s Collecting debug information to assist test failure triage
+    t =     8.82s     Requesting snapshot of accessibility hierarchy for app with pid 50995
+    t =     8.87s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =     9.92s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =     9.92s         Checking existence of `"home.deleteCount" StaticText`
+    t =    11.01s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    11.01s     Find the "home.deleteCount" StaticText
+    t =    13.08s Find the "home.deleteCount" StaticText
+    t =    13.14s Find the "home.keepCount" StaticText
+    t =    16.19s Checking existence of `"card.counter" StaticText`
+    t =    16.26s Checking existence of `"card.accept" Button`
+    t =    16.29s Checking existence of `"debug.info" StaticText`
+    t =    16.35s Find the "debug.info" StaticText
+    t =    16.41s Waiting 10.0s for "dock.inbox" Button to exist
+    t =    17.46s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.inbox" Button`
+    t =    17.46s         Checking existence of `"dock.inbox" Button`
+    t =    17.50s Tap "dock.inbox" Button
+    t =    17.50s     Wait for sa.daef.app to idle
+    t =    17.51s     Find the "dock.inbox" Button
+    t =    17.56s     Check for interrupting elements affecting "dock.inbox" Button
+    t =    17.63s     Synthesize event
+    t =    17.99s     Wait for sa.daef.app to idle
+    t =    18.00s Waiting 10.0s for "inbox.empty" StaticText to exist
+    t =    19.02s     Checking `Expect predicate `existsNoRetry == 1` for object "inbox.empty" StaticText`
+    t =    19.02s         Checking existence of `"inbox.empty" StaticText`
+    t =    20.06s Find the Target Application 'sa.daef.app'
+    t =    20.22s Added attachment named 'q-01-inbox-empty'
+    t =    20.22s Checking existence of `"debug.info" StaticText`
+    t =    20.25s Find the "debug.info" StaticText
+    t =    20.31s Added attachment named 'q-01-debug'
+    t =    20.31s Terminate sa.daef.app:50995
+    t =    21.32s Tear Down
+Test Case '-[DAEFUITests.T4_Question test1_NothingNewStaysQuiet]' passed (21.345 seconds).
+Test Case '-[DAEFUITests.T4_Question test2_SavedPhotosLandInInbox]' started.
+    t =     0.00s Start Test at 2026-12-07 18:52:14.105
+    t =     0.05s Set Up
+    t =     0.05s Open sa.daef.app
+    t =     0.05s     Launch sa.daef.app
+    t =     0.71s         Setting up automation session
+    t =     2.42s         Wait for sa.daef.app to idle
+    t =     4.21s Waiting 4.0s for "permission.primary" Button to exist
+    t =     5.26s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     5.26s         Checking existence of `"permission.primary" Button`
+    t =     5.34s         Capturing element debug description
+    t =     6.24s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.24s         Checking existence of `"permission.primary" Button`
+    t =     6.29s         Capturing element debug description
+    t =     7.23s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.23s         Checking existence of `"permission.primary" Button`
+    t =     7.31s         Capturing element debug description
+    t =     8.21s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.21s         Checking existence of `"permission.primary" Button`
+    t =     8.25s         Capturing element debug description
+    t =     8.25s     Checking existence of `"permission.primary" Button`
+    t =     8.30s Collecting debug information to assist test failure triage
+    t =     8.30s     Requesting snapshot of accessibility hierarchy for app with pid 51878
+    t =     8.36s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =     9.39s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =     9.39s         Checking existence of `"home.deleteCount" StaticText`
+    t =    10.51s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    10.51s     Find the "home.deleteCount" StaticText
+    t =    12.58s Find the "home.deleteCount" StaticText
+    t =    12.61s Find the "home.keepCount" StaticText
+    t =    12.65s Terminate sa.daef.app:51878
+    t =    13.68s Open sa.daef.app
+    t =    13.68s     Launch sa.daef.app
+    t =    14.00s         Setting up automation session
+    t =    15.41s         Wait for sa.daef.app to idle
+    t =    17.38s Waiting 4.0s for "permission.primary" Button to exist
+    t =    18.39s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    18.40s         Checking existence of `"permission.primary" Button`
+    t =    18.46s         Capturing element debug description
+    t =    19.38s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    19.38s         Checking existence of `"permission.primary" Button`
+    t =    19.42s         Capturing element debug description
+    t =    20.44s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    20.44s         Checking existence of `"permission.primary" Button`
+    t =    20.48s         Capturing element debug description
+    t =    21.38s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    21.38s         Checking existence of `"permission.primary" Button`
+    t =    21.43s         Capturing element debug description
+    t =    21.43s     Checking existence of `"permission.primary" Button`
+    t =    21.47s Collecting debug information to assist test failure triage
+    t =    21.47s     Requesting snapshot of accessibility hierarchy for app with pid 52378
+    t =    21.51s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    22.51s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    22.51s         Checking existence of `"home.deleteCount" StaticText`
+    t =    23.59s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    23.59s     Find the "home.deleteCount" StaticText
+    t =    25.67s Find the "home.deleteCount" StaticText
+    t =    25.72s Find the "home.keepCount" StaticText
+    t =    25.76s Checking existence of `"debug.info" StaticText`
+    t =    25.79s Find the "debug.info" StaticText
+    t =    25.83s Checking existence of `"debug.info" StaticText`
+    t =    25.86s Find the "debug.info" StaticText
+    t =    25.89s Added attachment named 'q-02-debug'
+    t =    25.89s Find the "dock.inbox" Button
+    t =    25.91s Find the Target Application 'sa.daef.app'
+    t =    26.11s Added attachment named 'q-02-home-waiting'
+    t =    26.12s Waiting 10.0s for "dock.inbox" Button to exist
+    t =    27.13s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.inbox" Button`
+    t =    27.13s         Checking existence of `"dock.inbox" Button`
+    t =    27.16s Tap "dock.inbox" Button
+    t =    27.16s     Wait for sa.daef.app to idle
+    t =    27.16s     Find the "dock.inbox" Button
+    t =    27.20s     Check for interrupting elements affecting "dock.inbox" Button
+    t =    27.26s     Synthesize event
+    t =    27.58s     Wait for sa.daef.app to idle
+    t =    27.64s Waiting 15.0s for "inbox.tile.4" Button to exist
+    t =    28.65s     Checking `Expect predicate `existsNoRetry == 1` for object "inbox.tile.4" Button`
+    t =    28.65s         Checking existence of `"inbox.tile.4" Button`
+    t =    28.68s Checking existence of `"inbox.tile.5" Button`
+    t =    28.71s Tap "inbox.tile.0" Button
+    t =    28.71s     Wait for sa.daef.app to idle
+    t =    28.71s     Find the "inbox.tile.0" Button
+    t =    28.75s     Check for interrupting elements affecting "inbox.tile.0" Button
+    t =    28.80s     Synthesize event
+    t =    29.11s     Wait for sa.daef.app to idle
+    t =    29.12s Tap "inbox.tile.2" Button
+    t =    29.12s     Wait for sa.daef.app to idle
+    t =    29.13s     Find the "inbox.tile.2" Button
+    t =    29.20s     Check for interrupting elements affecting "inbox.tile.2" Button
+    t =    29.23s     Synthesize event
+    t =    29.53s     Wait for sa.daef.app to idle
+    t =    30.55s Find the Target Application 'sa.daef.app'
+    t =    30.72s Added attachment named 'q-03-inbox-two-picked'
+    t =    30.72s Tap "inbox.finish" Button
+    t =    30.72s     Wait for sa.daef.app to idle
+    t =    30.72s     Find the "inbox.finish" Button
+    t =    30.76s     Check for interrupting elements affecting "inbox.finish" Button
+    t =    30.78s     Synthesize event
+    t =    31.08s     Wait for sa.daef.app to idle
+    t =    31.08s Waiting 20.0s for "inbox.empty" StaticText to exist
+    t =    32.11s     Checking `Expect predicate `existsNoRetry == 1` for object "inbox.empty" StaticText`
+    t =    32.11s         Checking existence of `"inbox.empty" StaticText`
+    t =    33.14s Find the Target Application 'sa.daef.app'
+    t =    33.32s Added attachment named 'q-04-inbox-done'
+    t =    33.32s Checking existence of `"debug.info" StaticText`
+    t =    33.36s Find the "debug.info" StaticText
+    t =    33.38s Checking existence of `"debug.info" StaticText`
+    t =    33.41s Find the "debug.info" StaticText
+    t =    33.43s Waiting 10.0s for "dock.home" Button to exist
+    t =    34.44s     Checking `Expect predicate `existsNoRetry == 1` for object "dock.home" Button`
+    t =    34.44s         Checking existence of `"dock.home" Button`
+    t =    34.49s Tap "dock.home" Button
+    t =    34.49s     Wait for sa.daef.app to idle
+    t =    34.49s     Find the "dock.home" Button
+    t =    34.55s     Check for interrupting elements affecting "dock.home" Button
+    t =    34.59s     Synthesize event
+    t =    34.89s     Wait for sa.daef.app to idle
+    t =    35.91s Checking `Expect predicate `label == "2"` for object "home.keepCount" StaticText`
+    t =    35.91s     Find the "home.keepCount" StaticText
+    t =    36.98s Checking `Expect predicate `label == "8"` for object "home.deleteCount" StaticText`
+    t =    36.98s     Find the "home.deleteCount" StaticText
+    t =    37.00s Find the Target Application 'sa.daef.app'
+    t =    37.16s Added attachment named 'q-05-home-after'
+    t =    37.16s Terminate sa.daef.app:52378
+    t =    38.18s Open sa.daef.app
+    t =    38.18s     Launch sa.daef.app
+    t =    38.98s         Setting up automation session
+    t =    40.85s         Wait for sa.daef.app to idle
+    t =    42.80s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    43.84s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    43.84s         Checking existence of `"home.deleteCount" StaticText`
+    t =    44.93s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    44.93s     Find the "home.deleteCount" StaticText
+    t =    46.98s Find the "home.deleteCount" StaticText
+    t =    47.01s Find the "home.keepCount" StaticText
+    t =    47.05s Checking existence of `"debug.info" StaticText`
+    t =    47.07s Find the "debug.info" StaticText
+    t =    47.10s Terminate sa.daef.app:53836
+    t =    48.10s Tear Down
+Test Case '-[DAEFUITests.T4_Question test2_SavedPhotosLandInInbox]' passed (48.164 seconds).
+Test Case '-[DAEFUITests.T4_Question test3_CardOneByOne]' started.
+    t =     0.00s Start Test at 2026-12-07 18:53:02.271
+    t =     0.04s Set Up
+    t =     0.04s Open sa.daef.app
+    t =     0.04s     Launch sa.daef.app
+    t =     0.50s         Setting up automation session
+    t =     2.53s         Wait for sa.daef.app to idle
+    t =     4.37s Waiting 4.0s for "permission.primary" Button to exist
+    t =     5.41s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     5.41s         Checking existence of `"permission.primary" Button`
+    t =     5.47s         Capturing element debug description
+    t =     6.41s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.41s         Checking existence of `"permission.primary" Button`
+    t =     6.44s         Capturing element debug description
+    t =     7.42s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.42s         Checking existence of `"permission.primary" Button`
+    t =     7.46s         Capturing element debug description
+    t =     8.38s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.38s         Checking existence of `"permission.primary" Button`
+    t =     8.43s         Capturing element debug description
+    t =     8.43s     Checking existence of `"permission.primary" Button`
+    t =     8.47s Collecting debug information to assist test failure triage
+    t =     8.47s     Requesting snapshot of accessibility hierarchy for app with pid 54897
+    t =     8.51s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =     9.54s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =     9.55s         Checking existence of `"home.deleteCount" StaticText`
+    t =    10.61s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    10.61s     Find the "home.deleteCount" StaticText
+    t =    12.69s Find the "home.deleteCount" StaticText
+    t =    12.73s Find the "home.keepCount" StaticText
+    t =    12.77s Terminate sa.daef.app:54897
+    t =    13.81s Open sa.daef.app
+    t =    13.82s     Launch sa.daef.app
+    t =    14.36s         Setting up automation session
+    t =    16.44s         Wait for sa.daef.app to idle
+    t =    18.66s Waiting 4.0s for "permission.primary" Button to exist
+    t =    19.68s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    19.68s         Checking existence of `"permission.primary" Button`
+    t =    19.88s         Capturing element debug description
+    t =    20.68s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    20.68s         Checking existence of `"permission.primary" Button`
+    t =    20.75s         Capturing element debug description
+    t =    21.68s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    21.68s         Checking existence of `"permission.primary" Button`
+    t =    21.77s         Capturing element debug description
+    t =    22.67s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    22.67s         Checking existence of `"permission.primary" Button`
+    t =    22.74s         Capturing element debug description
+    t =    22.75s     Checking existence of `"permission.primary" Button`
+    t =    22.80s Collecting debug information to assist test failure triage
+    t =    22.80s     Requesting snapshot of accessibility hierarchy for app with pid 55502
+    t =    22.89s Waiting 30.0s for "card.counter" StaticText to exist
+    t =    23.94s     Checking `Expect predicate `existsNoRetry == 1` for object "card.counter" StaticText`
+    t =    23.94s         Checking existence of `"card.counter" StaticText`
+    t =    25.01s Checking `Expect predicate `label == "1 من 3"` for object "card.counter" StaticText`
+    t =    25.01s     Find the "card.counter" StaticText
+    t =    27.10s Find the Target Application 'sa.daef.app'
+    t =    27.49s Added attachment named 'q-06-card-1'
+    t =    27.49s Tap "card.yes" Button
+    t =    27.49s     Wait for sa.daef.app to idle
+    t =    27.49s     Find the "card.yes" Button
+    t =    27.56s     Check for interrupting elements affecting "card.yes" Button
+    t =    27.66s     Synthesize event
+    t =    28.01s     Wait for sa.daef.app to idle
+    t =    29.24s Checking `Expect predicate `label == "2 من 3"` for object "card.counter" StaticText`
+    t =    29.24s     Find the "card.counter" StaticText
+    t =    30.30s Find the Target Application 'sa.daef.app'
+    t =    30.66s Added attachment named 'q-07-card-2'
+    t =    30.67s Tap "card.no" Button
+    t =    30.67s     Wait for sa.daef.app to idle
+    t =    30.67s     Find the "card.no" Button
+    t =    30.81s     Check for interrupting elements affecting "card.no" Button
+    t =    30.92s     Synthesize event
+    t =    31.25s     Wait for sa.daef.app to idle
+    t =    32.34s Checking `Expect predicate `label == "3 من 3"` for object "card.counter" StaticText`
+    t =    32.35s     Find the "card.counter" StaticText
+    t =    32.42s Tap "card.yes" Button
+    t =    32.42s     Wait for sa.daef.app to idle
+    t =    32.43s     Find the "card.yes" Button
+    t =    32.50s     Check for interrupting elements affecting "card.yes" Button
+    t =    32.59s     Synthesize event
+    t =    32.90s     Wait for sa.daef.app to idle
+    t =    32.91s Waiting 15.0s for "card.done" StaticText to exist
+    t =    33.94s     Checking `Expect predicate `existsNoRetry == 1` for object "card.done" StaticText`
+    t =    33.94s         Checking existence of `"card.done" StaticText`
+    t =    35.04s Find the Target Application 'sa.daef.app'
+    t =    35.34s Added attachment named 'q-08-card-done'
+    t =    35.34s Checking existence of `"debug.info" StaticText`
+    t =    35.39s Find the "debug.info" StaticText
+    t =    35.46s Added attachment named 'q-08-debug'
+    t =    35.46s Tap "card.accept" Button
+    t =    35.46s     Wait for sa.daef.app to idle
+    t =    35.47s     Find the "card.accept" Button
+    t =    35.56s     Check for interrupting elements affecting "card.accept" Button
+    t =    35.63s     Synthesize event
+    t =    35.96s     Wait for sa.daef.app to idle
+    t =    37.98s Checking existence of `"card.done" StaticText`
+    t =    38.06s Checking existence of `"debug.info" StaticText`
+    t =    38.14s Find the "debug.info" StaticText
+    t =    38.21s Checking existence of `"debug.info" StaticText`
+    t =    38.27s Find the "debug.info" StaticText
+    t =    38.35s Checking existence of `"debug.info" StaticText`
+    t =    38.47s Find the "debug.info" StaticText
+    t =    39.74s Checking `Expect predicate `label == "4"` for object "home.keepCount" StaticText`
+    t =    39.75s     Find the "home.keepCount" StaticText
+    t =    39.79s Terminate sa.daef.app:55502
+    t =    40.80s Tear Down
+Test Case '-[DAEFUITests.T4_Question test3_CardOneByOne]' passed (41.334 seconds).
+Test Case '-[DAEFUITests.T4_Question test4_CardGrid]' started.
+    t =     0.00s Start Test at 2026-12-07 18:53:43.606
+    t =     0.10s Set Up
+    t =     0.11s Open sa.daef.app
+    t =     0.11s     Launch sa.daef.app
+    t =     1.21s         Setting up automation session
+    t =     4.08s         Wait for sa.daef.app to idle
+    t =     6.59s Waiting 4.0s for "permission.primary" Button to exist
+    t =     7.63s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.63s         Checking existence of `"permission.primary" Button`
+    t =     7.73s         Capturing element debug description
+    t =     8.61s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.61s         Checking existence of `"permission.primary" Button`
+    t =     8.68s         Capturing element debug description
+    t =     9.60s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     9.60s         Checking existence of `"permission.primary" Button`
+    t =     9.65s         Capturing element debug description
+    t =    10.59s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    10.59s         Checking existence of `"permission.primary" Button`
+    t =    10.65s         Capturing element debug description
+    t =    10.65s     Checking existence of `"permission.primary" Button`
+    t =    10.70s Collecting debug information to assist test failure triage
+    t =    10.70s     Requesting snapshot of accessibility hierarchy for app with pid 56700
+    t =    10.81s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =    11.86s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =    11.86s         Checking existence of `"home.deleteCount" StaticText`
+    t =    12.97s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    12.97s     Find the "home.deleteCount" StaticText
+    t =    15.08s Find the "home.deleteCount" StaticText
+    t =    15.27s Find the "home.keepCount" StaticText
+    t =    15.42s Terminate sa.daef.app:56700
+    t =    16.52s Open sa.daef.app
+    t =    16.52s     Launch sa.daef.app
+    t =    17.81s         Setting up automation session
+    t =    20.18s         Wait for sa.daef.app to idle
+    t =    22.61s Waiting 4.0s for "permission.primary" Button to exist
+    t =    23.64s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    23.64s         Checking existence of `"permission.primary" Button`
+    t =    23.96s         Capturing element debug description
+    t =    24.68s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    24.68s         Checking existence of `"permission.primary" Button`
+    t =    24.76s         Capturing element debug description
+    t =    25.69s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    25.69s         Checking existence of `"permission.primary" Button`
+    t =    25.83s         Capturing element debug description
+    t =    26.61s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    26.62s         Checking existence of `"permission.primary" Button`
+    t =    26.69s         Capturing element debug description
+    t =    26.70s     Checking existence of `"permission.primary" Button`
+    t =    26.77s Collecting debug information to assist test failure triage
+    t =    26.77s     Requesting snapshot of accessibility hierarchy for app with pid 57433
+    t =    26.85s Waiting 30.0s for "card.counter" StaticText to exist
+    t =    27.87s     Checking `Expect predicate `existsNoRetry == 1` for object "card.counter" StaticText`
+    t =    27.88s         Checking existence of `"card.counter" StaticText`
+    t =    28.99s Checking `Expect predicate `label == "0 مختارة"` for object "card.counter" StaticText`
+    t =    28.99s     Find the "card.counter" StaticText
+    t =    29.10s Waiting 10.0s for "card.tile.5" Button to exist
+    t =    30.14s     Checking `Expect predicate `existsNoRetry == 1` for object "card.tile.5" Button`
+    t =    30.14s         Checking existence of `"card.tile.5" Button`
+    t =    32.22s Find the Target Application 'sa.daef.app'
+    t =    32.48s Added attachment named 'q-09-grid'
+    t =    32.48s Tap "card.tile.0" Button
+    t =    32.48s     Wait for sa.daef.app to idle
+    t =    32.48s     Find the "card.tile.0" Button
+    t =    32.53s     Check for interrupting elements affecting "card.tile.0" Button
+    t =    32.61s     Synthesize event
+    t =    32.93s     Wait for sa.daef.app to idle
+    t =    34.01s Checking `Expect predicate `label == "1 مختارة"` for object "card.counter" StaticText`
+    t =    34.01s     Find the "card.counter" StaticText
+    t =    34.07s Tap "card.tile.4" Button
+    t =    34.07s     Wait for sa.daef.app to idle
+    t =    34.08s     Find the "card.tile.4" Button
+    t =    34.15s     Check for interrupting elements affecting "card.tile.4" Button
+    t =    34.19s     Synthesize event
+    t =    34.50s     Wait for sa.daef.app to idle
+    t =    35.54s Checking `Expect predicate `label == "2 مختارة"` for object "card.counter" StaticText`
+    t =    35.54s     Find the "card.counter" StaticText
+    t =    36.63s Find the Target Application 'sa.daef.app'
+    t =    36.90s Added attachment named 'q-10-grid-picked'
+    t =    36.91s Tap "card.accept" Button
+    t =    36.91s     Wait for sa.daef.app to idle
+    t =    36.91s     Find the "card.accept" Button
+    t =    36.96s     Check for interrupting elements affecting "card.accept" Button
+    t =    37.02s     Synthesize event
+    t =    37.32s     Wait for sa.daef.app to idle
+    t =    39.32s Checking existence of `"debug.info" StaticText`
+    t =    39.37s Find the "debug.info" StaticText
+    t =    39.41s Checking existence of `"debug.info" StaticText`
+    t =    39.46s Find the "debug.info" StaticText
+    t =    39.50s Checking existence of `"debug.info" StaticText`
+    t =    39.53s Find the "debug.info" StaticText
+    t =    40.61s Checking `Expect predicate `label == "6"` for object "home.keepCount" StaticText`
+    t =    40.61s     Find the "home.keepCount" StaticText
+    t =    40.64s Checking existence of `"debug.info" StaticText`
+    t =    40.67s Find the "debug.info" StaticText
+    t =    40.71s Added attachment named 'q-10-debug'
+    t =    40.71s Terminate sa.daef.app:57433
+    t =    41.71s Tear Down
+Test Case '-[DAEFUITests.T4_Question test4_CardGrid]' passed (41.788 seconds).
+Test Case '-[DAEFUITests.T4_Question test5_LaterKeepsThemWaiting]' started.
+    t =     0.00s Start Test at 2026-12-07 18:54:25.396
+    t =     0.08s Set Up
+    t =     0.08s Open sa.daef.app
+    t =     0.08s     Launch sa.daef.app
+    t =     1.07s         Setting up automation session
+    t =     2.65s         Wait for sa.daef.app to idle
+    t =     4.64s Waiting 4.0s for "permission.primary" Button to exist
+    t =     5.68s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     5.69s         Checking existence of `"permission.primary" Button`
+    t =     5.77s         Capturing element debug description
+    t =     6.70s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.70s         Checking existence of `"permission.primary" Button`
+    t =     6.76s         Capturing element debug description
+    t =     7.71s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.71s         Checking existence of `"permission.primary" Button`
+    t =     7.76s         Capturing element debug description
+    t =     8.65s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.65s         Checking existence of `"permission.primary" Button`
+    t =     8.71s         Capturing element debug description
+    t =     8.71s     Checking existence of `"permission.primary" Button`
+    t =     8.74s Collecting debug information to assist test failure triage
+    t =     8.74s     Requesting snapshot of accessibility hierarchy for app with pid 59355
+    t =     8.79s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =     9.82s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =     9.82s         Checking existence of `"home.deleteCount" StaticText`
+    t =    10.89s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    10.89s     Find the "home.deleteCount" StaticText
+    t =    12.96s Find the "home.deleteCount" StaticText
+    t =    13.00s Find the "home.keepCount" StaticText
+    t =    13.03s Terminate sa.daef.app:59355
+    t =    14.05s Open sa.daef.app
+    t =    14.06s     Launch sa.daef.app
+    t =    14.48s         Setting up automation session
+    t =    16.09s         Wait for sa.daef.app to idle
+    t =    18.26s Waiting 4.0s for "permission.primary" Button to exist
+    t =    19.29s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    19.29s         Checking existence of `"permission.primary" Button`
+    t =    19.40s         Capturing element debug description
+    t =    20.29s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    20.29s         Checking existence of `"permission.primary" Button`
+    t =    20.37s         Capturing element debug description
+    t =    21.30s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    21.30s         Checking existence of `"permission.primary" Button`
+    t =    21.38s         Capturing element debug description
+    t =    22.27s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    22.27s         Checking existence of `"permission.primary" Button`
+    t =    22.35s         Capturing element debug description
+    t =    22.35s     Checking existence of `"permission.primary" Button`
+    t =    22.40s Collecting debug information to assist test failure triage
+    t =    22.40s     Requesting snapshot of accessibility hierarchy for app with pid 59742
+    t =    22.50s Waiting 30.0s for "card.counter" StaticText to exist
+    t =    23.55s     Checking `Expect predicate `existsNoRetry == 1` for object "card.counter" StaticText`
+    t =    23.55s         Checking existence of `"card.counter" StaticText`
+    t =    23.68s Tap "card.later" Button
+    t =    23.68s     Wait for sa.daef.app to idle
+    t =    23.68s     Find the "card.later" Button
+    t =    23.75s     Check for interrupting elements affecting "card.later" Button
+    t =    23.86s     Synthesize event
+    t =    24.22s     Wait for sa.daef.app to idle
+    t =    26.24s Checking existence of `"debug.info" StaticText`
+    t =    26.31s Find the "debug.info" StaticText
+    t =    26.38s Checking existence of `"debug.info" StaticText`
+    t =    26.45s Find the "debug.info" StaticText
+    t =    27.57s Checking `Expect predicate `label == "6"` for object "home.keepCount" StaticText`
+    t =    27.57s     Find the "home.keepCount" StaticText
+    t =    27.67s Find the Target Application 'sa.daef.app'
+    t =    27.88s Added attachment named 'q-11-home-later'
+    t =    27.88s Terminate sa.daef.app:59742
+    t =    28.90s Tear Down
+Test Case '-[DAEFUITests.T4_Question test5_LaterKeepsThemWaiting]' passed (28.968 seconds).
+Test Suite 'T4_Question' passed at 2026-12-07 18:54:54.365.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 181.598 (181.607) seconds
+Test Suite 'DAEFUITests.xctest' passed at 2026-12-07 18:54:54.383.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 906.542 (906.600) seconds
+Test Suite 'All tests' passed at 2026-12-07 18:54:54.385.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 906.542 (906.604) seconds
+2026-12-07 18:54:56.609 xcodebuild[11008:35237] [MT] IDETestOperationsObserverDebug: 1186.304 elapsed -- Testing started completed.
+2026-12-07 18:54:56.609 xcodebuild[11008:35237] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-07 18:54:56.609 xcodebuild[11008:35237] [MT] IDETestOperationsObserverDebug: 1186.305 sec, +1186.304 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/daef-ios/daef-ios/TestResults.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

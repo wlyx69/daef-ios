@@ -1,0 +1,1 @@
+["dialog": "false", "q.pending": "0", "q.waiting": "0", "q.session": "single", "access": "authorized", "q.error": "-", "q.normal": "1", "q.fav": "2", "fonts": "5", "stage": "idle"]

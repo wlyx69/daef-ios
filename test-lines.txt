@@ -1,0 +1,30 @@
+Test Case '-[DAEFUITests.T1_Screens test1_ArabicLight]' started.
+Test Case '-[DAEFUITests.T1_Screens test1_ArabicLight]' passed (156.664 seconds).
+Test Case '-[DAEFUITests.T1_Screens test2_ArabicDark]' started.
+Test Case '-[DAEFUITests.T1_Screens test2_ArabicDark]' passed (128.233 seconds).
+Test Case '-[DAEFUITests.T1_Screens test3_EnglishLight]' started.
+Test Case '-[DAEFUITests.T1_Screens test3_EnglishLight]' passed (114.859 seconds).
+Test Case '-[DAEFUITests.T1_Screens test4_PermissionScreens]' started.
+Test Case '-[DAEFUITests.T1_Screens test4_PermissionScreens]' passed (25.686 seconds).
+Test Case '-[DAEFUITests.T2_Flow test0_NoAnswerFromAppleShowsHelp]' started.
+Test Case '-[DAEFUITests.T2_Flow test0_NoAnswerFromAppleShowsHelp]' passed (44.361 seconds).
+Test Case '-[DAEFUITests.T2_Flow test1_CancelInAppleDialogDeletesNothing]' started.
+Test Case '-[DAEFUITests.T2_Flow test1_CancelInAppleDialogDeletesNothing]' passed (35.482 seconds).
+Test Case '-[DAEFUITests.T2_Flow test2_RescueThenDeleteKeepsFavorites]' started.
+Test Case '-[DAEFUITests.T2_Flow test2_RescueThenDeleteKeepsFavorites]' passed (73.457 seconds).
+Test Case '-[DAEFUITests.T2_Flow test3_NoFavoritesNeedsExtraConfirm]' started.
+Test Case '-[DAEFUITests.T2_Flow test3_NoFavoritesNeedsExtraConfirm]' passed (51.729 seconds).
+Test Case '-[DAEFUITests.T3_Settings test1_LanguageAndLookSwitchInApp]' started.
+Test Case '-[DAEFUITests.T3_Settings test1_LanguageAndLookSwitchInApp]' passed (49.885 seconds).
+Test Case '-[DAEFUITests.T3_Settings test2_SwitchesStayAndRateAnswers]' started.
+Test Case '-[DAEFUITests.T3_Settings test2_SwitchesStayAndRateAnswers]' passed (44.589 seconds).
+Test Case '-[DAEFUITests.T4_Question test1_NothingNewStaysQuiet]' started.
+Test Case '-[DAEFUITests.T4_Question test1_NothingNewStaysQuiet]' passed (21.345 seconds).
+Test Case '-[DAEFUITests.T4_Question test2_SavedPhotosLandInInbox]' started.
+Test Case '-[DAEFUITests.T4_Question test2_SavedPhotosLandInInbox]' passed (48.164 seconds).
+Test Case '-[DAEFUITests.T4_Question test3_CardOneByOne]' started.
+Test Case '-[DAEFUITests.T4_Question test3_CardOneByOne]' passed (41.334 seconds).
+Test Case '-[DAEFUITests.T4_Question test4_CardGrid]' started.
+Test Case '-[DAEFUITests.T4_Question test4_CardGrid]' passed (41.788 seconds).
+Test Case '-[DAEFUITests.T4_Question test5_LaterKeepsThemWaiting]' started.
+Test Case '-[DAEFUITests.T4_Question test5_LaterKeepsThemWaiting]' passed (28.968 seconds).

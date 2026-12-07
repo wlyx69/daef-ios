@@ -1,0 +1,150 @@
+    t =    23.64s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    23.64s         Checking existence of `"permission.primary" Button`
+    t =    23.96s         Capturing element debug description
+    t =    24.68s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    24.68s         Checking existence of `"permission.primary" Button`
+    t =    24.76s         Capturing element debug description
+    t =    25.69s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    25.69s         Checking existence of `"permission.primary" Button`
+    t =    25.83s         Capturing element debug description
+    t =    26.61s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    26.62s         Checking existence of `"permission.primary" Button`
+    t =    26.69s         Capturing element debug description
+    t =    26.70s     Checking existence of `"permission.primary" Button`
+    t =    26.77s Collecting debug information to assist test failure triage
+    t =    26.77s     Requesting snapshot of accessibility hierarchy for app with pid 57433
+    t =    26.85s Waiting 30.0s for "card.counter" StaticText to exist
+    t =    27.87s     Checking `Expect predicate `existsNoRetry == 1` for object "card.counter" StaticText`
+    t =    27.88s         Checking existence of `"card.counter" StaticText`
+    t =    28.99s Checking `Expect predicate `label == "0 مختارة"` for object "card.counter" StaticText`
+    t =    28.99s     Find the "card.counter" StaticText
+    t =    29.10s Waiting 10.0s for "card.tile.5" Button to exist
+    t =    30.14s     Checking `Expect predicate `existsNoRetry == 1` for object "card.tile.5" Button`
+    t =    30.14s         Checking existence of `"card.tile.5" Button`
+    t =    32.22s Find the Target Application 'sa.daef.app'
+    t =    32.48s Added attachment named 'q-09-grid'
+    t =    32.48s Tap "card.tile.0" Button
+    t =    32.48s     Wait for sa.daef.app to idle
+    t =    32.48s     Find the "card.tile.0" Button
+    t =    32.53s     Check for interrupting elements affecting "card.tile.0" Button
+    t =    32.61s     Synthesize event
+    t =    32.93s     Wait for sa.daef.app to idle
+    t =    34.01s Checking `Expect predicate `label == "1 مختارة"` for object "card.counter" StaticText`
+    t =    34.01s     Find the "card.counter" StaticText
+    t =    34.07s Tap "card.tile.4" Button
+    t =    34.07s     Wait for sa.daef.app to idle
+    t =    34.08s     Find the "card.tile.4" Button
+    t =    34.15s     Check for interrupting elements affecting "card.tile.4" Button
+    t =    34.19s     Synthesize event
+    t =    34.50s     Wait for sa.daef.app to idle
+    t =    35.54s Checking `Expect predicate `label == "2 مختارة"` for object "card.counter" StaticText`
+    t =    35.54s     Find the "card.counter" StaticText
+    t =    36.63s Find the Target Application 'sa.daef.app'
+    t =    36.90s Added attachment named 'q-10-grid-picked'
+    t =    36.91s Tap "card.accept" Button
+    t =    36.91s     Wait for sa.daef.app to idle
+    t =    36.91s     Find the "card.accept" Button
+    t =    36.96s     Check for interrupting elements affecting "card.accept" Button
+    t =    37.02s     Synthesize event
+    t =    37.32s     Wait for sa.daef.app to idle
+    t =    39.32s Checking existence of `"debug.info" StaticText`
+    t =    39.37s Find the "debug.info" StaticText
+    t =    39.41s Checking existence of `"debug.info" StaticText`
+    t =    39.46s Find the "debug.info" StaticText
+    t =    39.50s Checking existence of `"debug.info" StaticText`
+    t =    39.53s Find the "debug.info" StaticText
+    t =    40.61s Checking `Expect predicate `label == "6"` for object "home.keepCount" StaticText`
+    t =    40.61s     Find the "home.keepCount" StaticText
+    t =    40.64s Checking existence of `"debug.info" StaticText`
+    t =    40.67s Find the "debug.info" StaticText
+    t =    40.71s Added attachment named 'q-10-debug'
+    t =    40.71s Terminate sa.daef.app:57433
+    t =    41.71s Tear Down
+Test Case '-[DAEFUITests.T4_Question test4_CardGrid]' passed (41.788 seconds).
+Test Case '-[DAEFUITests.T4_Question test5_LaterKeepsThemWaiting]' started.
+    t =     0.00s Start Test at 2026-12-07 18:54:25.396
+    t =     0.08s Set Up
+    t =     0.08s Open sa.daef.app
+    t =     0.08s     Launch sa.daef.app
+    t =     1.07s         Setting up automation session
+    t =     2.65s         Wait for sa.daef.app to idle
+    t =     4.64s Waiting 4.0s for "permission.primary" Button to exist
+    t =     5.68s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     5.69s         Checking existence of `"permission.primary" Button`
+    t =     5.77s         Capturing element debug description
+    t =     6.70s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     6.70s         Checking existence of `"permission.primary" Button`
+    t =     6.76s         Capturing element debug description
+    t =     7.71s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     7.71s         Checking existence of `"permission.primary" Button`
+    t =     7.76s         Capturing element debug description
+    t =     8.65s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =     8.65s         Checking existence of `"permission.primary" Button`
+    t =     8.71s         Capturing element debug description
+    t =     8.71s     Checking existence of `"permission.primary" Button`
+    t =     8.74s Collecting debug information to assist test failure triage
+    t =     8.74s     Requesting snapshot of accessibility hierarchy for app with pid 59355
+    t =     8.79s Waiting 25.0s for "home.deleteCount" StaticText to exist
+    t =     9.82s     Checking `Expect predicate `existsNoRetry == 1` for object "home.deleteCount" StaticText`
+    t =     9.82s         Checking existence of `"home.deleteCount" StaticText`
+    t =    10.89s Checking `Expect predicate `label != "—"` for object "home.deleteCount" StaticText`
+    t =    10.89s     Find the "home.deleteCount" StaticText
+    t =    12.96s Find the "home.deleteCount" StaticText
+    t =    13.00s Find the "home.keepCount" StaticText
+    t =    13.03s Terminate sa.daef.app:59355
+    t =    14.05s Open sa.daef.app
+    t =    14.06s     Launch sa.daef.app
+    t =    14.48s         Setting up automation session
+    t =    16.09s         Wait for sa.daef.app to idle
+    t =    18.26s Waiting 4.0s for "permission.primary" Button to exist
+    t =    19.29s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    19.29s         Checking existence of `"permission.primary" Button`
+    t =    19.40s         Capturing element debug description
+    t =    20.29s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    20.29s         Checking existence of `"permission.primary" Button`
+    t =    20.37s         Capturing element debug description
+    t =    21.30s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    21.30s         Checking existence of `"permission.primary" Button`
+    t =    21.38s         Capturing element debug description
+    t =    22.27s     Checking `Expect predicate `existsNoRetry == 1` for object "permission.primary" Button`
+    t =    22.27s         Checking existence of `"permission.primary" Button`
+    t =    22.35s         Capturing element debug description
+    t =    22.35s     Checking existence of `"permission.primary" Button`
+    t =    22.40s Collecting debug information to assist test failure triage
+    t =    22.40s     Requesting snapshot of accessibility hierarchy for app with pid 59742
+    t =    22.50s Waiting 30.0s for "card.counter" StaticText to exist
+    t =    23.55s     Checking `Expect predicate `existsNoRetry == 1` for object "card.counter" StaticText`
+    t =    23.55s         Checking existence of `"card.counter" StaticText`
+    t =    23.68s Tap "card.later" Button
+    t =    23.68s     Wait for sa.daef.app to idle
+    t =    23.68s     Find the "card.later" Button
+    t =    23.75s     Check for interrupting elements affecting "card.later" Button
+    t =    23.86s     Synthesize event
+    t =    24.22s     Wait for sa.daef.app to idle
+    t =    26.24s Checking existence of `"debug.info" StaticText`
+    t =    26.31s Find the "debug.info" StaticText
+    t =    26.38s Checking existence of `"debug.info" StaticText`
+    t =    26.45s Find the "debug.info" StaticText
+    t =    27.57s Checking `Expect predicate `label == "6"` for object "home.keepCount" StaticText`
+    t =    27.57s     Find the "home.keepCount" StaticText
+    t =    27.67s Find the Target Application 'sa.daef.app'
+    t =    27.88s Added attachment named 'q-11-home-later'
+    t =    27.88s Terminate sa.daef.app:59742
+    t =    28.90s Tear Down
+Test Case '-[DAEFUITests.T4_Question test5_LaterKeepsThemWaiting]' passed (28.968 seconds).
+Test Suite 'T4_Question' passed at 2026-12-07 18:54:54.365.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 181.598 (181.607) seconds
+Test Suite 'DAEFUITests.xctest' passed at 2026-12-07 18:54:54.383.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 906.542 (906.600) seconds
+Test Suite 'All tests' passed at 2026-12-07 18:54:54.385.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 906.542 (906.604) seconds
+2026-12-07 18:54:56.609 xcodebuild[11008:35237] [MT] IDETestOperationsObserverDebug: 1186.304 elapsed -- Testing started completed.
+2026-12-07 18:54:56.609 xcodebuild[11008:35237] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-07 18:54:56.609 xcodebuild[11008:35237] [MT] IDETestOperationsObserverDebug: 1186.305 sec, +1186.304 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/daef-ios/daef-ios/TestResults.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

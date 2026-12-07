@@ -1,0 +1,33 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-07 18:40:16.842 Df DAEF[22204:f5f2] [sa.daef.app:app] access after request: authorized
+2026-12-07 18:40:17.666 Df DAEF[22204:f5f2] [sa.daef.app:app] test: seeded 6 inbox items
+2026-12-07 18:40:17.728 Df DAEF[22204:f5f2] [sa.daef.app:app] seeded 2 favorites
+2026-12-07 18:42:39.007 Df DAEF[26588:122b3] [sa.daef.app:app] test: seeded 6 inbox items
+2026-12-07 18:44:40.768 Df DAEF[31830:1550a] [sa.daef.app:app] test: seeded 6 inbox items
+2026-12-07 18:47:13.238 Df DAEF[37537:18b8d] [sa.daef.app:app] deletion requested
+2026-12-07 18:47:13.312 Df DAEF[37537:18b8d] [sa.daef.app:app] test: delete request not sent
+2026-12-07 18:47:28.696 E  DAEF[37537:18b8d] [sa.daef.app:app] no answer from Photos after 15s
+2026-12-07 18:47:56.172 Df DAEF[40042:1a28c] [sa.daef.app:app] deletion requested
+2026-12-07 18:48:00.629 Df DAEF[40042:1a28c] [sa.daef.app:app] scene phase during deletion: inactive
+2026-12-07 18:48:02.663 Df DAEF[40042:1a28c] [sa.daef.app:app] deletion cancelled in Apple's dialog
+2026-12-07 18:48:33.475 Df DAEF[41436:1b009] [sa.daef.app:app] favorite set true
+2026-12-07 18:48:34.956 Df DAEF[41436:1b009] [sa.daef.app:app] favorite set true
+2026-12-07 18:48:36.391 Df DAEF[41436:1b009] [sa.daef.app:app] favorite set true
+2026-12-07 18:48:49.177 Df DAEF[41436:1b009] [sa.daef.app:app] deletion requested
+2026-12-07 18:48:49.875 Df DAEF[41436:1b009] [sa.daef.app:app] scene phase during deletion: inactive
+2026-12-07 18:48:51.120 Df DAEF[41436:1b009] [sa.daef.app:app] deletion finished: 19 items
+2026-12-07 18:49:46.356 Df DAEF[44361:1cd34] [sa.daef.app:app] favorite set false
+2026-12-07 18:49:47.894 Df DAEF[44361:1cd34] [sa.daef.app:app] favorite set false
+2026-12-07 18:49:49.494 Df DAEF[44361:1cd34] [sa.daef.app:app] favorite set false
+2026-12-07 18:49:51.063 Df DAEF[44361:1cd34] [sa.daef.app:app] favorite set false
+2026-12-07 18:49:52.763 Df DAEF[44361:1cd34] [sa.daef.app:app] favorite set false
+2026-12-07 18:52:30.902 Df DAEF[52378:21771] [sa.daef.app:app] test: saved 5 copies
+2026-12-07 18:52:30.923 Df DAEF[52378:21771] [sa.daef.app:app] queued 5 new items
+2026-12-07 18:52:45.046 Df DAEF[52378:21771] [sa.daef.app:app] answered 5, 2 favorites
+2026-12-07 18:53:20.189 Df DAEF[55502:2339f] [sa.daef.app:app] test: saved 3 copies
+2026-12-07 18:53:20.221 Df DAEF[55502:2339f] [sa.daef.app:app] queued 3 new items
+2026-12-07 18:54:05.876 Df DAEF[57433:24601] [sa.daef.app:app] test: saved 6 copies
+2026-12-07 18:54:05.914 Df DAEF[57433:24601] [sa.daef.app:app] queued 6 new items
+2026-12-07 18:54:20.746 Df DAEF[57433:24601] [sa.daef.app:app] answered 6, 2 favorites
+2026-12-07 18:54:42.877 Df DAEF[59742:25ba3] [sa.daef.app:app] test: saved 2 copies
+2026-12-07 18:54:42.926 Df DAEF[59742:25ba3] [sa.daef.app:app] queued 2 new items
