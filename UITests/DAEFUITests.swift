@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 // MARK: - Shared helpers
 
@@ -66,6 +67,37 @@ class DAEFTestCase: XCTestCase {
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: p, object: del)], timeout: 25)
         sleep(2) // let the seeding and the change observer settle
         return (number(del.label), number(app.staticTexts["home.keepCount"].label))
+    }
+
+    /// Flips a SwiftUI toggle row and returns its new value ("0" or "1").
+    @discardableResult
+    func flip(_ toggle: XCUIElement) -> String {
+        let start = toggle.value as? String ?? ""
+        let inner = toggle.switches.firstMatch
+        if inner.exists && inner.isHittable { inner.tap() } else { toggle.tap() }
+        usleep(400_000)
+        for dx in [0.08, 0.92] where (toggle.value as? String) == start {
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: 0.5)).tap()
+            usleep(400_000)
+        }
+        return toggle.value as? String ?? ""
+    }
+
+    /// Average brightness (0 black … 1 white) of one screen point given as fractions of width and height.
+    func brightness(_ app: XCUIApplication, x: CGFloat, y: CGFloat) -> CGFloat {
+        guard let cg = app.screenshot().image.cgImage else { return -1 }
+        let px = min(cg.width - 1, Int(x * CGFloat(cg.width)))
+        let py = min(cg.height - 1, Int(y * CGFloat(cg.height)))
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let drawn: Bool = pixel.withUnsafeMutableBytes { buffer in
+            guard let ctx = CGContext(data: buffer.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            ctx.draw(cg, in: CGRect(x: -px, y: -(cg.height - 1 - py), width: cg.width, height: cg.height))
+            return true
+        }
+        guard drawn else { return -1 }
+        return (CGFloat(pixel[0]) + CGFloat(pixel[1]) + CGFloat(pixel[2])) / (3 * 255)
     }
 
     func tab(_ app: XCUIApplication, _ index: Int, labels: [String]) {
@@ -398,5 +430,109 @@ final class T2_Flow: DAEFTestCase {
         snap(app, "flow-09-confirm-acknowledged")
         app.buttons["confirm.cancel"].tap()
         app.terminate()
+    }
+}
+
+// MARK: - 3. Settings change things inside the app (runs last)
+
+final class T3_Settings: DAEFTestCase {
+    /// Language and look switched from the Settings menus take effect at once, and back again.
+    func test1_LanguageAndLookSwitchInApp() {
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
+        grantPhotos(app)
+        _ = waitForCounts(app)
+        tab(app, 2, labels: arTabs)
+
+        // Arabic → English
+        let language = app.buttons["settings.language"]
+        XCTAssertTrue(language.waitForExistence(timeout: 10), "language row")
+        language.tap()
+        let english = app.buttons["English"].firstMatch
+        XCTAssertTrue(english.waitForExistence(timeout: 5), "English in the language menu")
+        english.tap()
+        XCTAssertTrue(app.tabBars.buttons["Settings"].waitForExistence(timeout: 10), "tabs switched to English")
+        tab(app, 2, labels: enTabs)
+        let title = app.scrollViews.staticTexts["Settings"].firstMatch  // the page title, not the tab label
+        XCTAssertTrue(title.waitForExistence(timeout: 10), "Settings title in English")
+        note("settings-title-frame", "\(title.frame) window=\(app.windows.firstMatch.frame)")
+        XCTAssertLessThan(title.frame.midX, app.windows.firstMatch.frame.width / 2, "English reads left to right")
+        snap(app, "settings-01-switched-to-english")
+
+        // English → Arabic
+        app.buttons["settings.language"].tap()
+        let arabic = app.buttons["العربية"].firstMatch
+        XCTAssertTrue(arabic.waitForExistence(timeout: 5), "Arabic in the language menu")
+        arabic.tap()
+        XCTAssertTrue(app.tabBars.buttons["الإعدادات"].waitForExistence(timeout: 10), "tabs back in Arabic")
+        tab(app, 2, labels: arTabs)
+        XCTAssertTrue(app.buttons["settings.appearance"].waitForExistence(timeout: 10))
+
+        // Light → Dark → Light, read from the screen itself
+        let before = brightness(app, x: 0.02, y: 0.55)
+        app.buttons["settings.appearance"].tap()
+        let dark = app.buttons["غامق"].firstMatch
+        XCTAssertTrue(dark.waitForExistence(timeout: 5), "Dark in the look menu")
+        dark.tap()
+        sleep(2)
+        let darkValue = brightness(app, x: 0.02, y: 0.55)
+        snap(app, "settings-02-dark")
+        app.buttons["settings.appearance"].tap()
+        let light = app.buttons["فاتح"].firstMatch
+        XCTAssertTrue(light.waitForExistence(timeout: 5), "Light in the look menu")
+        light.tap()
+        sleep(2)
+        let lightValue = brightness(app, x: 0.02, y: 0.55)
+        note("settings-brightness", "before=\(before) dark=\(darkValue) light=\(lightValue)")
+        XCTAssertGreaterThan(before, 0.8, "starts light")
+        XCTAssertLessThan(darkValue, 0.2, "dark look applied")
+        XCTAssertGreaterThan(lightValue, 0.8, "light look back")
+        app.terminate()
+    }
+
+    /// The two safety switches keep their state after a restart; «قيّم التطبيق» answers.
+    func test2_SwitchesStayAndRateAnswers() {
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
+        grantPhotos(app)
+        _ = waitForCounts(app)
+        tab(app, 2, labels: arTabs)
+
+        let hidden = app.switches["settings.hidden"]
+        let faceID = app.switches["settings.faceid"]
+        XCTAssertTrue(hidden.waitForExistence(timeout: 10), "hidden-photos switch")
+        XCTAssertEqual(hidden.value as? String, "0", "hidden photos protected by default")
+        XCTAssertEqual(faceID.value as? String, "0", "Face ID off by default")
+        XCTAssertEqual(flip(hidden), "1", "hidden switch turns on")
+        XCTAssertEqual(flip(faceID), "1", "Face ID switch turns on")
+        XCTAssertTrue(app.staticTexts["تنحذف مع الباقي"].waitForExistence(timeout: 5), "hidden subtitle follows the switch")
+        snap(app, "settings-03-switches-on")
+
+        app.terminate()
+        let again = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
+        _ = waitForCounts(again)
+        tab(again, 2, labels: arTabs)
+        let hidden2 = again.switches["settings.hidden"]
+        let faceID2 = again.switches["settings.faceid"]
+        XCTAssertTrue(hidden2.waitForExistence(timeout: 10))
+        XCTAssertEqual(hidden2.value as? String, "1", "hidden switch kept after restart")
+        XCTAssertEqual(faceID2.value as? String, "1", "Face ID switch kept after restart")
+        XCTAssertEqual(flip(hidden2), "0", "hidden switch back off")
+        XCTAssertEqual(flip(faceID2), "0", "Face ID switch back off")
+
+        // «قيّم التطبيق» before the App Store: Apple's own prompt (debug builds) and a thank-you note
+        again.buttons["settings.rate"].tap()
+        let thanks = again.staticTexts["شكرًا لك! التقييم يكتمل لما ينزل التطبيق في App Store"]
+        let sawThanks = thanks.waitForExistence(timeout: 6)
+        snap(again, "settings-04-rate", fullScreen: true)
+        var prompt = false
+        for source in [again, springboard] {
+            for label in ["Not Now", "ليس الآن"] where source.buttons[label].exists {
+                prompt = true
+                source.buttons[label].tap()
+                break
+            }
+        }
+        note("settings-rate", "thanks=\(sawThanks) applePrompt=\(prompt)")
+        XCTAssertTrue(sawThanks || prompt, "rate button answers")
+        again.terminate()
     }
 }
