@@ -194,7 +194,8 @@ final class T1_Screens: DAEFTestCase {
     }
 
     private func tour(lang: String, appearance: String, tag: String) {
-        let app = launch(["-daefResetState", "-daefLang", lang, "-daefAppearance", appearance, "-daefSeedFavorites", "2"])
+        let app = launch(["-daefResetState", "-daefLang", lang, "-daefAppearance", appearance, "-daefSeedFavorites", "2",
+                          "-daefSeedInbox", "6"])
 
         // Onboarding, three pages
         let next = app.buttons["onboarding.next"]
@@ -213,7 +214,18 @@ final class T1_Screens: DAEFTestCase {
         // Home
         let counts = waitForCounts(app)
         note("\(tag)-counts", "delete=\(counts.delete) keep=\(counts.keep)")
+        XCTAssertTrue(app.descendants(matching: .any)["home.question"].waitForExistence(timeout: 10), "question card on Home")
         snap(app, "\(tag)-03-home")
+
+        // Inbox: six photos waiting, pick one (nothing is saved until «خلصت»)
+        dock(app, "dock.inbox")
+        XCTAssertTrue(app.buttons["inbox.tile.0"].waitForExistence(timeout: 15), "inbox grid")
+        sleep(2)
+        snap(app, "\(tag)-03b-inbox")
+        app.buttons["inbox.tile.1"].tap()
+        sleep(1)
+        snap(app, "\(tag)-03c-inbox-picked")
+        dock(app, "dock.home")
 
         // Review, opened from «نظّف الحين»
         openReview(app)
@@ -248,6 +260,18 @@ final class T1_Screens: DAEFTestCase {
         XCTAssertTrue(app.buttons["settings.contact"].waitForExistence(timeout: 10), "settings")
         sleep(1)
         snap(app, "\(tag)-08-settings")
+
+        // How to turn the question on
+        app.buttons["settings.setup"].tap()
+        XCTAssertTrue(app.buttons["setup.open"].waitForExistence(timeout: 10), "setup screen")
+        sleep(1)
+        snap(app, "\(tag)-08b-setup")
+        app.swipeUp()
+        sleep(1)
+        snap(app, "\(tag)-08c-setup-bottom")
+        back(app)
+        XCTAssertTrue(app.buttons["settings.contact"].waitForExistence(timeout: 10), "back on settings")
+
         app.swipeUp()
         sleep(1)
         snap(app, "\(tag)-08-settings-bottom")
@@ -555,5 +579,177 @@ final class T3_Settings: DAEFTestCase {
         note("settings-rate", "thanks=\(sawThanks) applePrompt=\(prompt)")
         XCTAssertTrue(sawThanks || prompt, "rate button answers")
         again.terminate()
+    }
+}
+
+// MARK: - 4. The question when you save (runs last: it adds photos to the library)
+
+final class T4_Question: DAEFTestCase {
+    /// The invisible debug line, split into key=value pairs.
+    func debugValues(_ app: XCUIApplication) -> [String: String] {
+        let info = app.staticTexts["debug.info"]
+        guard info.exists else { return [:] }
+        var out: [String: String] = [:]
+        for part in info.label.split(separator: ";") {
+            let kv = part.split(separator: "=", maxSplits: 1).map(String.init)
+            if kv.count == 2 { out[kv[0]] = kv[1] }
+        }
+        return out
+    }
+
+    func waitDebug(_ app: XCUIApplication, _ key: String, _ expected: String, timeout: TimeInterval = 20,
+                   file: StaticString = #filePath, line: UInt = #line) {
+        let deadline = Date().addingTimeInterval(timeout)
+        var last = "missing"
+        while Date() < deadline {
+            last = debugValues(app)[key] ?? "missing"
+            if last == expected { return }
+            usleep(500_000)
+        }
+        XCTFail("\(key) expected \(expected), got \(last)", file: file, line: line)
+    }
+
+    /// Counts on a plain launch, before a test adds photos.
+    func baseline() -> (delete: Int, keep: Int) {
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
+        grantPhotos(app)
+        let counts = waitForCounts(app)
+        app.terminate()
+        return counts
+    }
+
+    /// Nothing saved since the starting point: no card, empty Inbox.
+    func test1_NothingNewStaysQuiet() {
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light",
+                          "-daefResetQuestion", "-daefCardPreview"])
+        grantPhotos(app)
+        _ = waitForCounts(app)
+        sleep(3)
+        XCTAssertFalse(app.staticTexts["card.counter"].exists, "no card when nothing is new")
+        XCTAssertFalse(app.buttons["card.accept"].exists, "no card buttons")
+        waitDebug(app, "q.waiting", "0")
+        dock(app, "dock.inbox")
+        XCTAssertTrue(app.staticTexts["inbox.empty"].waitForExistence(timeout: 10), "empty inbox")
+        sleep(1)
+        snap(app, "q-01-inbox-empty")
+        note("q-01-debug", debugValues(app).description)
+        app.terminate()
+    }
+
+    /// Five photos saved after the starting point are found through Photos' change history,
+    /// wait in the Inbox, and two hearts + «خلصت» answer all five.
+    func test2_SavedPhotosLandInInbox() {
+        let before = baseline()
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light",
+                          "-daefResetQuestion", "-daefSimulateSaves", "5"])
+        grantPhotos(app)
+        _ = waitForCounts(app)
+        waitDebug(app, "q.waiting", "5", timeout: 30)
+        note("q-02-debug", debugValues(app).description)
+        let inboxTab = app.buttons["dock.inbox"]
+        XCTAssertEqual(inboxTab.value as? String, "5", "badge on the Inbox tab")
+        snap(app, "q-02-home-waiting")
+
+        dock(app, "dock.inbox")
+        XCTAssertTrue(app.buttons["inbox.tile.4"].waitForExistence(timeout: 15), "five tiles")
+        XCTAssertFalse(app.buttons["inbox.tile.5"].exists, "only five")
+        app.buttons["inbox.tile.0"].tap()
+        app.buttons["inbox.tile.2"].tap()
+        sleep(1)
+        snap(app, "q-03-inbox-two-picked")
+        app.buttons["inbox.finish"].tap()
+        XCTAssertTrue(app.staticTexts["inbox.empty"].waitForExistence(timeout: 20), "inbox empty after «خلصت»")
+        sleep(1)
+        snap(app, "q-04-inbox-done")
+        waitDebug(app, "q.fav", "2")
+        waitDebug(app, "q.normal", "3")
+
+        dock(app, "dock.home")
+        wait(app.staticTexts["home.keepCount"], label: fmt(before.keep + 2))
+        wait(app.staticTexts["home.deleteCount"], label: fmt(before.delete + 3))
+        snap(app, "q-05-home-after")
+
+        // Still answered after a restart: nothing comes back
+        app.terminate()
+        let again = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
+        _ = waitForCounts(again)
+        waitDebug(again, "q.waiting", "0")
+        again.terminate()
+    }
+
+    /// Three new photos: the card asks one at a time (❤️, 💔, ❤️), then «تم».
+    func test3_CardOneByOne() {
+        let before = baseline()
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light",
+                          "-daefResetQuestion", "-daefSimulateSaves", "3", "-daefCardPreview"])
+        grantPhotos(app)
+        let counter = app.staticTexts["card.counter"]
+        XCTAssertTrue(counter.waitForExistence(timeout: 30), "card with a counter")
+        wait(counter, label: "1 من 3")
+        sleep(2)
+        snap(app, "q-06-card-1")
+        app.buttons["card.yes"].tap()
+        wait(counter, label: "2 من 3")
+        sleep(1)
+        snap(app, "q-07-card-2")
+        app.buttons["card.no"].tap()
+        wait(counter, label: "3 من 3")
+        app.buttons["card.yes"].tap()
+        XCTAssertTrue(app.staticTexts["card.done"].waitForExistence(timeout: 15), "done state")
+        sleep(1)
+        snap(app, "q-08-card-done")
+        note("q-08-debug", debugValues(app).description)
+        app.buttons["card.accept"].tap()
+        sleep(2)
+        XCTAssertFalse(app.staticTexts["card.done"].exists, "card closed")
+        waitDebug(app, "q.fav", "2")
+        waitDebug(app, "q.normal", "1")
+        waitDebug(app, "q.waiting", "0")
+        wait(app.staticTexts["home.keepCount"], label: fmt(before.keep + 2))
+        app.terminate()
+    }
+
+    /// Six new photos: the grid card, two picks, «تم» saves them (dark look for the screenshots).
+    func test4_CardGrid() {
+        let before = baseline()
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "dark",
+                          "-daefResetQuestion", "-daefSimulateSaves", "6", "-daefCardPreview"])
+        grantPhotos(app)
+        let counter = app.staticTexts["card.counter"]
+        XCTAssertTrue(counter.waitForExistence(timeout: 30), "grid card")
+        wait(counter, label: "0 مختارة")
+        XCTAssertTrue(app.buttons["card.tile.5"].waitForExistence(timeout: 10), "six tiles")
+        sleep(2)
+        snap(app, "q-09-grid")
+        app.buttons["card.tile.0"].tap()
+        wait(counter, label: "1 مختارة")
+        app.buttons["card.tile.4"].tap()
+        wait(counter, label: "2 مختارة")
+        sleep(1)
+        snap(app, "q-10-grid-picked")
+        app.buttons["card.accept"].tap()
+        sleep(2)
+        waitDebug(app, "q.fav", "2")
+        waitDebug(app, "q.normal", "4")
+        waitDebug(app, "q.waiting", "0")
+        wait(app.staticTexts["home.keepCount"], label: fmt(before.keep + 2))
+        note("q-10-debug", debugValues(app).description)
+        app.terminate()
+    }
+
+    /// «بعدين» keeps everything waiting in the Inbox, and nothing gets a heart.
+    func test5_LaterKeepsThemWaiting() {
+        let before = baseline()
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light",
+                          "-daefResetQuestion", "-daefSimulateSaves", "2", "-daefCardPreview"])
+        grantPhotos(app)
+        XCTAssertTrue(app.staticTexts["card.counter"].waitForExistence(timeout: 30), "card")
+        app.buttons["card.later"].tap()
+        sleep(2)
+        waitDebug(app, "q.waiting", "2")
+        waitDebug(app, "q.fav", "0")
+        wait(app.staticTexts["home.keepCount"], label: fmt(before.keep))
+        snap(app, "q-11-home-later")
+        app.terminate()
     }
 }

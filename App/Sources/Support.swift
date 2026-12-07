@@ -73,6 +73,7 @@ enum CleanupHistory {
 
 enum Links {
     static let photosApp = URL(string: "photos-redirect://")!
+    static let shortcuts = URL(string: "shortcuts://")!
     static let systemSettings = URL(string: UIApplication.openSettingsURLString)!
 
     static func mail(subject: String, body: String = "") -> URL? {
@@ -117,7 +118,14 @@ enum DebugHooks {
     static var seedFavorites = 0
     /// UI tests only: never send the delete request, as if Apple's dialog never came.
     static var fakeStuck = false
+    /// UI tests only: queue this many old photos in the Inbox as if just saved.
+    static var seedInbox = 0
+    /// UI tests only: save this many copies into the library after the starting point is set.
+    static var simulateSaves = 0
+    /// UI tests only: open the save-time card inside the app (the one Shortcuts shows).
+    static var cardPreview = false
 
+    @MainActor
     static func applyLaunchArguments() {
         let args = ProcessInfo.processInfo.arguments
         func value(after flag: String) -> String? {
@@ -126,6 +134,9 @@ enum DebugHooks {
         }
         isUITest = args.contains("-daefUITest")
         let settings = AppSettings.shared
+        if args.contains("-daefResetState") || args.contains("-daefResetQuestion") {
+            QuestionCenter.shared.resetAll()
+        }
         if args.contains("-daefResetState") {
             settings.resetAll()
             CleanupHistory.clear()
@@ -137,6 +148,10 @@ enum DebugHooks {
         if args.contains("-daefFaceIDOn") { settings.requireFaceID = true }
         if let seed = value(after: "-daefSeedFavorites"), let n = Int(seed) { seedFavorites = n }
         fakeStuck = args.contains("-daefFakeStuck")
+        if let n = value(after: "-daefSeedInbox").flatMap({ Int($0) }) { seedInbox = n }
+        if let n = value(after: "-daefSimulateSaves").flatMap({ Int($0) }) { simulateSaves = n }
+        cardPreview = args.contains("-daefCardPreview")
+        if args.contains("-daefNoVideoQuestion") { settings.askVideos = false }
     }
     #else
     static let isUITest = false

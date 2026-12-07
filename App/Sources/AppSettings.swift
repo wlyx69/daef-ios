@@ -43,6 +43,8 @@ final class AppSettings {
     var includeVideos: Bool { didSet { defaults.set(includeVideos, forKey: Keys.includeVideos) } }
     var includeHidden: Bool { didSet { defaults.set(includeHidden, forKey: Keys.includeHidden) } }
     var requireFaceID: Bool { didSet { defaults.set(requireFaceID, forKey: Keys.requireFaceID) } }
+    /// The save-time question also asks about videos.
+    var askVideos: Bool { didSet { defaults.set(askVideos, forKey: Keys.askVideos) } }
     var onboarded: Bool { didSet { defaults.set(onboarded, forKey: Keys.onboarded) } }
     var reviewAskedVersion: String { didSet { defaults.set(reviewAskedVersion, forKey: Keys.reviewAskedVersion) } }
 
@@ -57,9 +59,10 @@ final class AppSettings {
         static let includeVideos = "settings.includeVideos"
         static let includeHidden = "settings.includeHidden"
         static let requireFaceID = "settings.requireFaceID"
+        static let askVideos = "settings.askVideos"
         static let onboarded = "settings.onboarded"
         static let reviewAskedVersion = "settings.reviewAskedVersion"
-        static let all = [language, appearance, includePhotos, includeVideos, includeHidden, requireFaceID, onboarded, reviewAskedVersion]
+        static let all = [language, appearance, includePhotos, includeVideos, includeHidden, requireFaceID, askVideos, onboarded, reviewAskedVersion]
     }
 
     init() {
@@ -70,6 +73,7 @@ final class AppSettings {
         includeVideos = d.object(forKey: Keys.includeVideos) as? Bool ?? true
         includeHidden = d.object(forKey: Keys.includeHidden) as? Bool ?? false
         requireFaceID = d.object(forKey: Keys.requireFaceID) as? Bool ?? false
+        askVideos = d.object(forKey: Keys.askVideos) as? Bool ?? true
         onboarded = d.bool(forKey: Keys.onboarded)
         reviewAskedVersion = d.string(forKey: Keys.reviewAskedVersion) ?? ""
     }
@@ -83,6 +87,7 @@ final class AppSettings {
         includeVideos = true
         includeHidden = false
         requireFaceID = false
+        askVideos = true
         onboarded = false
         reviewAskedVersion = ""
     }

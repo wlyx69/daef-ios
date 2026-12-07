@@ -221,6 +221,21 @@ struct MascotView: View {
     }
 }
 
+/// Small round heart drawn over a thumbnail.
+struct HeartBadge: View {
+    let isOn: Bool
+    var size: CGFloat = 32
+
+    var body: some View {
+        Image(systemName: isOn ? "heart.fill" : "heart")
+            .font(.system(size: size * 0.47, weight: .semibold))
+            .foregroundStyle(isOn ? Color.coral : Color.fixedInk)
+            .frame(width: size, height: size)
+            .background(Circle().fill(Color(uiColor: UIColor(hex: 0xFFFDF9)).opacity(0.94)))
+            .accessibilityHidden(true)
+    }
+}
+
 /// Peach circle behind art on the big screens.
 struct Halo<Content: View>: View {
     var size: CGFloat = 260
@@ -236,7 +251,7 @@ struct Halo<Content: View>: View {
 // MARK: - Floating dock (replaces the system tab bar)
 
 enum AppTab: Hashable {
-    case home, settings
+    case home, inbox, settings
 }
 
 struct FloatingDock: View {
@@ -245,6 +260,8 @@ struct FloatingDock: View {
         let title: String
         let systemImage: String
         let testID: String
+        /// Coral count on the item (0 hides it).
+        var badge: Int = 0
         var id: AppTab { tab }
     }
 
@@ -269,10 +286,24 @@ struct FloatingDock: View {
                     .foregroundStyle(on ? Color.dockOnInk : Color.dockInk)
                     .frame(maxWidth: .infinity, minHeight: 52)
                     .background(Capsule().fill(on ? Color.dockOn : Color.clear))
+                    .overlay(alignment: .topTrailing) {
+                        if item.badge > 0 {
+                            Text(verbatim: item.badge > 99 ? "99+" : "\(item.badge)")
+                                .font(.plexFixed(11, .semibold))
+                                .foregroundStyle(Color.fixedInk)
+                                .padding(.horizontal, 5)
+                                .frame(minWidth: 19, minHeight: 19)
+                                .background(Capsule().fill(Color.coral))
+                                .padding(.top, 2)
+                                .padding(.trailing, 6)
+                                .accessibilityHidden(true)
+                        }
+                    }
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(item.title)
+                .accessibilityValue(item.badge > 0 ? Text(verbatim: "\(item.badge)") : Text(verbatim: ""))
                 .accessibilityAddTraits(on ? .isSelected : [])
                 .accessibilityIdentifier(item.testID)
             }
@@ -315,9 +346,11 @@ struct ScreenHeader: View {
 // MARK: - Carry the app environment into sheets and covers
 
 extension View {
+    @MainActor
     func appEnvironment(_ settings: AppSettings, _ library: PhotoLibraryModel) -> some View {
         self.environment(settings)
             .environment(library)
+            .environment(QuestionCenter.shared)
             .environment(\.layoutDirection, settings.language.layoutDirection)
             .environment(\.locale, settings.language.locale)
             .preferredColorScheme(settings.appearance.colorScheme)

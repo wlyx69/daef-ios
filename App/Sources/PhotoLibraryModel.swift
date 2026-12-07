@@ -121,6 +121,8 @@ final class PhotoLibraryModel {
     private(set) var appleDialogSeen = false
     private(set) var looksStuck = false
     private(set) var phaseLog: [String] = []
+    /// Bumps whenever Photos reports a change (the question store tidies its queue on it).
+    private(set) var changeCount = 0
 
     @ObservationIgnored private let observer = LibraryObserver()
     @ObservationIgnored private var observing = false
@@ -233,6 +235,7 @@ final class PhotoLibraryModel {
     }
 
     private func libraryChanged() {
+        changeCount += 1
         refresh()
     }
 

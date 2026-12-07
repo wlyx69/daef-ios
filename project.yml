@@ -16,8 +16,8 @@ settings:
     CODE_SIGNING_ALLOWED: "NO"
     DEVELOPMENT_TEAM: ""
     ENABLE_BITCODE: "NO"
-    MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "1.1.1"
+    CURRENT_PROJECT_VERSION: "6"
 targets:
   DAEF:
     type: application

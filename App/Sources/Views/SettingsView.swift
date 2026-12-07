@@ -4,6 +4,7 @@ import StoreKit
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(PhotoLibraryModel.self) private var library
+    @Environment(QuestionCenter.self) private var questions
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
 
@@ -21,6 +22,18 @@ struct SettingsView: View {
                         .font(.plex(26, .semibold, relativeTo: .largeTitle))
                         .padding(.top, 8)
                         .padding(.horizontal, 4)
+
+                    group(L("settings.section.question")) {
+                        NavigationLink(value: Route.setup) {
+                            ValueRow(title: L("settings.setup"),
+                                     value: questions.lastAskRun == nil ? L("settings.setup.off") : L("settings.setup.on"))
+                        }
+                        .accessibilityIdentifier("settings.setup")
+                        Hairline().padding(.leading, 16)
+                        ToggleRow(title: L("settings.askVideos"),
+                                  subtitle: L("settings.askVideos.sub"),
+                                  isOn: $settings.askVideos, id: "settings.askVideos")
+                    }
 
                     group(L("settings.section.deletion")) {
                         ToggleRow(title: L("settings.hidden"),

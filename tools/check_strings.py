@@ -50,6 +50,11 @@ for f in swift:
         used.add(m.group(1))
     for m in re.finditer(r'L\([^)]*\? "([a-z0-9_.]+)" : "([a-z0-9_.]+)"', src):
         used.add(m.group(1)); used.add(m.group(2))
+    # Shortcuts titles and labels are LocalizedStringResource keys, not L(...) calls
+    for m in re.finditer(r'"(intent\.[a-zA-Z0-9_.]+)"', src):
+        used.add(m.group(1))
+    for m in re.finditer(r'(?:acceptLabel|denyLabel): "([a-zA-Z0-9_.]+)"', src):
+        used.add(m.group(1))
 # dynamic keys
 used |= {f"privacy.point{i}" for i in range(1, 5)}
 used |= {f"appearance.{x}" for x in ("system", "light", "dark")}

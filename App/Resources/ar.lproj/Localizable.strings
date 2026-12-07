@@ -152,3 +152,85 @@
 "history.empty" = "ما فيه تنظيف للحين";
 "history.kept" = "بقى %@";
 "history.deleted" = "انحذف %@";
+
+/* 1.1 — the question when you save */
+"tab.inbox" = "الوارد";
+"home.question.waiting" = "الوارد: %@ تنتظر جوابك";
+"home.question.waiting.sub" = "صور حفظتها وما جاوبت عليها، اضغط تشوفها";
+"home.question.on" = "السؤال شغّال";
+"home.question.off" = "فعّل سؤال المفضّلة";
+"home.question.off.sub" = "يسألك ❤️ أو 💔 بعد ما تحفظ أي صورة";
+"home.question.today" = "اليوم: %@ مفضّلة و%@ عادية";
+"home.question.last" = "آخر مرة اشتغل: %@";
+
+"inbox.title" = "الوارد";
+"inbox.subtitle" = "صور حفظتها وما سألتك عنها";
+"inbox.hint" = "اضغط القلب على اللي تبيها مفضّلة، والباقي يبقى عادي";
+"inbox.finish" = "خلصت، %@ مفضّلة";
+"inbox.finishNone" = "خلصت، كلها عادية";
+"inbox.toast.done" = "تم، %@ مفضّلة";
+"inbox.tile.on" = "مفضّلة، اضغط للإلغاء";
+"inbox.tile.off" = "حطها مفضّلة";
+"inbox.empty.title" = "ما فيه شي جديد";
+"inbox.empty.body" = "أي صورة تحفظها وما تجاوب على سؤالها، تنتظرك هنا.";
+"inbox.empty.setup" = "فعّل السؤال";
+
+"setup.title" = "فعّل السؤال";
+"setup.subtitle" = "مرة وحدة، وبعدها يشتغل لحاله";
+"setup.after" = "يطلع لك السؤال بعد";
+"setup.app.screenshot" = "السكرينشوت";
+"setup.app.camera" = "الكاميرا";
+"setup.app.whatsapp" = "واتساب";
+"setup.app.tiktok" = "تيك توك";
+"setup.app.snapchat" = "سناب";
+"setup.app.instagram" = "انستقرام";
+"setup.app.x" = "X";
+"setup.app.pinterest" = "بنترست";
+"setup.app.safari" = "سفاري";
+"setup.step1" = "افتح الاختصارات، ومن «الأتمتة» اضغط + عشان تسوي أتمتة جديدة";
+"setup.step2" = "اختر «تطبيق»، وحدد التطبيقات اللي تحفظ منها، وخل خيار الإغلاق بس";
+"setup.step3" = "اختر «تشغيل فورًا»، وطفّ «التنبيه عند التشغيل» لو موجود";
+"setup.step4" = "أضف إجراء «اسأل عن الصور الجديدة» من DAEF، واحفظ";
+"setup.step5" = "للسكرينشوت: سوّ أتمتة ثانية بمحفّز «لقطة شاشة» وبنفس الإجراء (iOS 27)";
+"setup.note" = "تقدر تجربه الحين بدون أتمتة: احفظ صورة، وبعدها افتح الاختصارات وشغّل «اسأل عن الصور الجديدة» من قسم DAEF.";
+"setup.open" = "افتح الاختصارات";
+"setup.status.never" = "ما اشتغل للحين";
+"setup.status.last" = "آخر مرة اشتغل: %@";
+
+"settings.section.question" = "السؤال وقت الحفظ";
+"settings.setup" = "فعّل السؤال";
+"settings.setup.off" = "ما انفعّل";
+"settings.setup.on" = "شغّال";
+"settings.askVideos" = "اسأل عن الفيديو بعد";
+"settings.askVideos.sub" = "حفظ تيك توك وسناب أغلبه فيديو";
+
+"card.single.photo" = "صورة جديدة بمكتبتك";
+"card.single.video" = "فيديو جديد بمكتبتك";
+"card.counter" = "%@ من %@";
+"card.question" = "تبيها مفضّلة؟";
+"card.yes" = "مفضّلة";
+"card.no" = "لا، عادية";
+"card.grid.subtitle" = "جديدة بمكتبتك: %@";
+"card.grid.title" = "اختر اللي تبيها مفضّلة";
+"card.grid.picked" = "%@ مختارة";
+"card.grid.rest" = "اللي ما تختاره يبقى عادي";
+"card.grid.extra" = "الباقي %@ في الوارد";
+"card.done.subtitle" = "سؤال المفضّلة";
+"card.done.title" = "تمام، خلصت";
+"card.done.summary" = "%@ مفضّلة و%@ عادية";
+"card.empty" = "ما فيه صور جديدة";
+"card.error" = "ما قدرت أحط القلب. افتح التطبيق وجرّب من «الوارد».";
+"card.accept" = "تم";
+"card.later" = "بعدين";
+"card.tile.on" = "مفضّلة، اضغط للإلغاء";
+"card.tile.off" = "حطها مفضّلة";
+
+"intent.ask.title" = "اسأل عن الصور الجديدة";
+"intent.ask.short" = "سؤال المفضّلة";
+"intent.ask.description" = "يسألك عن الصور والفيديو اللي حفظتها من آخر مرة: مفضّلة أو عادية. لو ما فيه شي جديد يخلص بدون ما يطلع شي.";
+"intent.card.title" = "كرت سؤال المفضّلة";
+"intent.answer.title" = "جاوب عن صورة";
+"intent.toggle.title" = "اختر صورة";
+"intent.param.photo" = "الصورة";
+"intent.param.favorite" = "مفضّلة";
+"intent.error.noAccess" = "افتح التطبيق واسمح له بكل الصور أول.";

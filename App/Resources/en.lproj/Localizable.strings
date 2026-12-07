@@ -152,3 +152,85 @@
 "history.empty" = "No cleanups yet";
 "history.kept" = "%@ kept";
 "history.deleted" = "%@ deleted";
+
+/* 1.1 — the question when you save */
+"tab.inbox" = "Inbox";
+"home.question.waiting" = "Inbox: %@ waiting";
+"home.question.waiting.sub" = "Saved but not answered yet, tap to see them";
+"home.question.on" = "The question is on";
+"home.question.off" = "Turn on the favorite question";
+"home.question.off.sub" = "Asks ❤️ or 💔 after you save a photo";
+"home.question.today" = "Today: %@ favorites, %@ normal";
+"home.question.last" = "Last run: %@";
+
+"inbox.title" = "Inbox";
+"inbox.subtitle" = "Things you saved that weren't asked about";
+"inbox.hint" = "Tap the heart on the ones to keep as favorites, the rest stay normal";
+"inbox.finish" = "Done, %@ favorites";
+"inbox.finishNone" = "Done, all normal";
+"inbox.toast.done" = "Done, %@ favorites";
+"inbox.tile.on" = "Favorite, tap to undo";
+"inbox.tile.off" = "Make it a favorite";
+"inbox.empty.title" = "Nothing new";
+"inbox.empty.body" = "Anything you save and don't answer waits here.";
+"inbox.empty.setup" = "Turn on the question";
+
+"setup.title" = "Turn on the question";
+"setup.subtitle" = "Once, then it runs on its own";
+"setup.after" = "The question shows up after";
+"setup.app.screenshot" = "Screenshots";
+"setup.app.camera" = "Camera";
+"setup.app.whatsapp" = "WhatsApp";
+"setup.app.tiktok" = "TikTok";
+"setup.app.snapchat" = "Snapchat";
+"setup.app.instagram" = "Instagram";
+"setup.app.x" = "X";
+"setup.app.pinterest" = "Pinterest";
+"setup.app.safari" = "Safari";
+"setup.step1" = "Open Shortcuts, go to Automation and tap + for a new automation";
+"setup.step2" = "Choose App, pick the apps you save from, and keep only the closed option on";
+"setup.step3" = "Choose Run Immediately, and turn off Notify When Run if it's there";
+"setup.step4" = "Add the Ask About New Photos action from DAEF and save";
+"setup.step5" = "For screenshots: a second automation with the Screenshot trigger and the same action (iOS 27)";
+"setup.note" = "Try it now without an automation: save a photo, then open Shortcuts and run Ask About New Photos from DAEF.";
+"setup.open" = "Open Shortcuts";
+"setup.status.never" = "Hasn't run yet";
+"setup.status.last" = "Last run: %@";
+
+"settings.section.question" = "The question when you save";
+"settings.setup" = "Turn on the question";
+"settings.setup.off" = "Off";
+"settings.setup.on" = "On";
+"settings.askVideos" = "Ask about videos too";
+"settings.askVideos.sub" = "Most TikTok and Snapchat saves are videos";
+
+"card.single.photo" = "New in your library";
+"card.single.video" = "New video in your library";
+"card.counter" = "%@ of %@";
+"card.question" = "Keep it as a favorite?";
+"card.yes" = "Favorite";
+"card.no" = "No, normal";
+"card.grid.subtitle" = "New in your library: %@";
+"card.grid.title" = "Pick the ones to keep as favorites";
+"card.grid.picked" = "%@ picked";
+"card.grid.rest" = "The rest stay normal";
+"card.grid.extra" = "%@ more in the Inbox";
+"card.done.subtitle" = "Favorite question";
+"card.done.title" = "All done";
+"card.done.summary" = "%@ favorites, %@ normal";
+"card.empty" = "No new photos";
+"card.error" = "Couldn't add the heart. Open the app and try from the Inbox.";
+"card.accept" = "Done";
+"card.later" = "Later";
+"card.tile.on" = "Favorite, tap to undo";
+"card.tile.off" = "Make it a favorite";
+
+"intent.ask.title" = "Ask About New Photos";
+"intent.ask.short" = "Favorite question";
+"intent.ask.description" = "Asks about the photos and videos you saved since last time: favorite or normal. When nothing is new it ends without showing anything.";
+"intent.card.title" = "Favorite question card";
+"intent.answer.title" = "Answer for a photo";
+"intent.toggle.title" = "Pick a photo";
+"intent.param.photo" = "Photo";
+"intent.param.favorite" = "Favorite";
+"intent.error.noAccess" = "Open DAEF and allow access to all photos first.";

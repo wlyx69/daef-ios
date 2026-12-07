@@ -4,6 +4,7 @@ struct HomeView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(PhotoLibraryModel.self) private var library
     @Environment(Router.self) private var router
+    @Environment(QuestionCenter.self) private var questions
 
     @State private var showHowItWorks = false
     @State private var lastTypeWarning = 0
@@ -26,6 +27,7 @@ struct HomeView: View {
                         keepTile
                         lastRunTile
                     }
+                    questionCard
                     typeBar
                     if counts.hiddenProtected > 0 {
                         Label(L("home.hiddenProtected", Fmt.n(counts.hiddenProtected)), systemImage: "eye.slash")
@@ -130,6 +132,69 @@ struct HomeView: View {
         } caption: {
             Text(L("home.lastRun"))
         }
+    }
+
+    /// The save-time question: what waits in the Inbox, or how to turn it on.
+    private var questionCard: some View {
+        let waiting = questions.waitingCount
+        return Button {
+            if waiting > 0 { router.tab = .inbox } else { router.path.append(.setup) }
+        } label: {
+            HStack(spacing: 12) {
+                ZStack {
+                    Circle().fill(waiting > 0 ? Color.coral : Color.hero)
+                    if waiting > 0 {
+                        Text(verbatim: waiting > 99 ? "99+" : "\(waiting)")
+                            .font(.plexFixed(15, .semibold))
+                            .foregroundStyle(Color.fixedInk)
+                    } else {
+                        Image(systemName: "heart.fill")
+                            .font(.system(size: 16))
+                            .foregroundStyle(Color.coral)
+                    }
+                }
+                .frame(width: 42, height: 42)
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(questionTitle)
+                        .font(.plex(15, .semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Text(questionSubtitle)
+                        .font(.plex(13))
+                        .foregroundStyle(Color.ink2)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.forward")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.ink2)
+            }
+            .foregroundStyle(Color.ink)
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.surface))
+            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Color.line, lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("home.question")
+    }
+
+    private var questionTitle: String {
+        if questions.waitingCount > 0 { return L("home.question.waiting", Fmt.n(questions.waitingCount)) }
+        return questions.lastAskRun == nil ? L("home.question.off") : L("home.question.on")
+    }
+
+    private var questionSubtitle: String {
+        if questions.waitingCount > 0 { return L("home.question.waiting.sub") }
+        if questions.todayFavorites + questions.todayNormals > 0 {
+            return L("home.question.today", Fmt.n(questions.todayFavorites), Fmt.n(questions.todayNormals))
+        }
+        if let last = questions.lastAskRun { return L("home.question.last", Fmt.date(last)) }
+        return L("home.question.off.sub")
     }
 
     private var typeBar: some View {
