@@ -9,6 +9,11 @@ enum LibraryAccess: String, Equatable {
     case notDetermined, limited, denied, authorized
 }
 
+/// PhotoKit results are safe to read from any thread but are not marked Sendable.
+struct Unchecked<T>: @unchecked Sendable {
+    let value: T
+}
+
 // MARK: - Queries
 
 enum PhotoQueries {
@@ -127,8 +132,9 @@ final class PhotoLibraryModel {
     @ObservationIgnored private var keptAtStart = 0
 
     init() {
-        observer.onChange = { [weak self] in
-            Task { @MainActor in self?.libraryChanged() }
+        // The model lives as long as the app, so strong references are fine here.
+        observer.onChange = { [unowned self] in
+            Task { @MainActor in self.libraryChanged() }
         }
     }
 
@@ -192,11 +198,12 @@ final class PhotoLibraryModel {
         guard existing < count else { return }
         let photosOnly = CleanupFilter(photos: true, videos: false, hidden: false)
         let candidates = PHAsset.fetchAssets(with: PhotoQueries.deleteOptions(photosOnly, includeHidden: false))
-        var picked: [PHAsset] = []
+        var collected: [PHAsset] = []
         let needed = count - existing
         candidates.enumerateObjects { asset, _, stop in
-            if picked.count < needed { picked.append(asset) } else { stop.pointee = true }
+            if collected.count < needed { collected.append(asset) } else { stop.pointee = true }
         }
+        let picked = collected
         do {
             try await PHPhotoLibrary.shared().performChanges {
                 for asset in picked { PHAssetChangeRequest(for: asset).isFavorite = true }
@@ -215,13 +222,13 @@ final class PhotoLibraryModel {
         guard access == .authorized else { return }
         refreshTask?.cancel()
         let filter = AppSettings.shared.filter
-        refreshTask = Task { [weak self] in
+        refreshTask = Task {
             if !immediately { try? await Task.sleep(nanoseconds: 250_000_000) }
             if Task.isCancelled { return }
             let counts = await Task.detached(priority: .userInitiated) { LibraryCounts.load(filter) }.value
             if Task.isCancelled { return }
-            self?.counts = counts
-            self?.hasLoaded = true
+            self.counts = counts
+            self.hasLoaded = true
         }
     }
 
@@ -236,17 +243,17 @@ final class PhotoLibraryModel {
         listsTask?.cancel()
         listsLoading = true
         let filter = AppSettings.shared.filter
-        listsTask = Task { [weak self] in
-            let lists = await Task.detached(priority: .userInitiated) { () -> (AssetList, AssetList) in
+        listsTask = Task {
+            let lists = await Task.detached(priority: .userInitiated) { () -> Unchecked<(AssetList, AssetList)> in
                 let del = PHAsset.fetchAssets(with: PhotoQueries.deleteOptions(filter, includeHidden: filter.hidden))
                 let keep = PHAsset.fetchAssets(with: PhotoQueries.keepOptions())
-                return (AssetList(result: del), AssetList(result: keep))
-            }.value
+                return Unchecked(value: (AssetList(result: del), AssetList(result: keep)))
+            }.value.value
             if Task.isCancelled { return }
-            self?.deleteList = lists.0
-            self?.keepList = lists.1
-            self?.favoriteOverrides = [:]
-            self?.listsLoading = false
+            self.deleteList = lists.0
+            self.keepList = lists.1
+            self.favoriteOverrides = [:]
+            self.listsLoading = false
         }
     }
 
@@ -283,22 +290,24 @@ final class PhotoLibraryModel {
         looksStuck = false
         phaseLog = []
         appLog.info("deletion requested")
-        Task.detached(priority: .userInitiated) { [weak self] in
-            let toDelete = PHAsset.fetchAssets(with: PhotoQueries.deleteOptions(filter, includeHidden: filter.hidden))
-            let kept = PHAsset.fetchAssets(with: PhotoQueries.keepOptions()).count
-            let count = toDelete.count
-            await MainActor.run {
-                self?.requested = count
-                self?.keptAtStart = kept
-            }
-            guard count > 0 else {
-                await MainActor.run { self?.finish(success: true, error: nil) }
+        Task {
+            let fetched = await Task.detached(priority: .userInitiated) { () -> Unchecked<(PHFetchResult<PHAsset>, Int)> in
+                let toDelete = PHAsset.fetchAssets(with: PhotoQueries.deleteOptions(filter, includeHidden: filter.hidden))
+                let kept = PHAsset.fetchAssets(with: PhotoQueries.keepOptions()).count
+                return Unchecked(value: (toDelete, kept))
+            }.value
+            let toDelete = fetched.value.0
+            self.requested = toDelete.count
+            self.keptAtStart = fetched.value.1
+            guard toDelete.count > 0 else {
+                self.finish(success: true, error: nil)
                 return
             }
+            let request = Unchecked(value: toDelete)
             PHPhotoLibrary.shared().performChanges({
-                PHAssetChangeRequest.deleteAssets(toDelete)
+                PHAssetChangeRequest.deleteAssets(request.value)
             }, completionHandler: { success, error in
-                Task { @MainActor in self?.finish(success: success, error: error) }
+                Task { @MainActor in self.finish(success: success, error: error) }
             })
         }
         startWatchdog()
@@ -322,9 +331,9 @@ final class PhotoLibraryModel {
 
     private func startWatchdog() {
         watchdog?.cancel()
-        watchdog = Task { [weak self] in
+        watchdog = Task {
             try? await Task.sleep(nanoseconds: 15_000_000_000)
-            guard !Task.isCancelled, let self else { return }
+            guard !Task.isCancelled else { return }
             if self.stage == .waitingForApple && !self.appleDialogSeen {
                 self.looksStuck = true
                 appLog.error("no answer from Photos after 15s")

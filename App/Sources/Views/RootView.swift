@@ -66,7 +66,7 @@ struct DebugInfoView: View {
     var body: some View {
         #if DEBUG
         if DebugHooks.isUITest {
-            Text("fonts=\(FontRegistry.availableCount);access=\(library.access.rawValue);stage=\(stageName);dialog=\(library.appleDialogSeen);phases=\(library.phaseLog.joined(separator: ","))")
+            Text(verbatim: "fonts=\(FontRegistry.availableCount);access=\(library.access.rawValue);stage=\(stageName);dialog=\(library.appleDialogSeen);phases=\(library.phaseLog.joined(separator: ","))")
                 .font(.system(size: 1))
                 .opacity(0.01)
                 .accessibilityIdentifier("debug.info")
