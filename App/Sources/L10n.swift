@@ -52,6 +52,7 @@ enum Fmt {
     /// Date with month names in the app language and Western digits.
     static func date(_ date: Date) -> String {
         let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
         f.locale = AppSettings.shared.language.locale
         f.setLocalizedDateFormatFromTemplate("d MMM y, h:mm a")
         return f.string(from: date)

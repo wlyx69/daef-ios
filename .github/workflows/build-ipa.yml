@@ -190,6 +190,7 @@ jobs:
           xcrun simctl spawn "$UDID" log show --last 90m --style compact --predicate 'subsystem == "sa.daef.app"' > qa/app-log.txt 2>/dev/null || true
           grep -E "Test Case|error|XCTAssert|failed" test.log | head -300 > qa/test-lines.txt || true
           tail -150 test.log > qa/test-tail.txt || true
+          cp test.log qa/test-full.log || true
           echo "commit=${{ github.sha }} run=${{ github.run_number }} result=${{ steps.tests.outcome }}" > qa/RUN.txt
           ls -la qa qa/shots | head -80
 

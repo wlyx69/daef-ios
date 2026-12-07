@@ -18,6 +18,7 @@
 "home.noFavorites.body" = "يعني كل الصور والفيديو بتنحذف. حط قلب على اللي تبيه من «مراجعة» أو من تطبيق الصور.";
 "home.deleteButton" = "احذف %@";
 "home.reviewFirst" = "راجع قبل الحذف";
+"home.allClean" = "مكتبتك نظيفة";
 "home.recoverNote" = "تروح «المحذوفة مؤخرًا» 30 يوم وتقدر ترجعها";
 
 "confirm.title" = "متأكد؟";
@@ -96,7 +97,7 @@
 "permission.limited.title" = "الوصول محدود";
 "permission.limited.body" = "اخترت صور معيّنة بس، فالتطبيق ما يشوف الباقي. غيّر الوصول إلى «كل الصور» من الإعدادات.";
 "permission.denied.title" = "الوصول مقفول";
-"permission.denied.body" = "DAEF يحتاج يشوف صورك عشان يعدّها ويحذف اللي مو مفضّلة. فعّل الوصول من الإعدادات.";
+"permission.denied.body" = "التطبيق يحتاج يشوف صورك عشان يعدّها ويحذف اللي مو مفضّلة. فعّل الوصول من الإعدادات.";
 "permission.openSettings" = "افتح الإعدادات";
 "permission.tip.full" = "اختر الوصول الكامل. لو اخترت «محدود» التطبيق يشوف بس الصور اللي تحددها.";
 "permission.tip.private" = "ما فيه حساب ولا إنترنت ولا جمع بيانات.";
@@ -109,7 +110,7 @@
 "settings.hidden" = "الصور المخفية";
 "settings.hidden.on" = "تنحذف مع الباقي";
 "settings.hidden.off" = "محمية، ما تنحذف";
-"settings.faceid" = "%@ قبل الحذف";
+"settings.faceid" = "التأكيد بـ %@ قبل الحذف";
 "settings.faceid.sub" = "طبقة أمان زيادة";
 "settings.section.display" = "العرض";
 "settings.appearance" = "المظهر";
@@ -120,13 +121,13 @@
 "settings.rate" = "قيّم التطبيق";
 "settings.rate.later" = "شكرًا لك! التقييم يكتمل لما ينزل التطبيق في App Store";
 "settings.share" = "شارك التطبيق";
-"settings.share.message" = "DAEF يحذف كل صورك إلا المفضّلة";
+"settings.share.message" = "جرّب DAEF: يحذف كل صورك إلا المفضّلة";
 "settings.section.about" = "عن التطبيق";
 "settings.privacy" = "الخصوصية";
 "settings.history" = "سجل التنظيف";
 "settings.history.none" = "ما فيه للحين";
 "settings.version" = "الإصدار";
-"settings.footer" = "DAEF · صُمّم في الرياض";
+"settings.footer" = "صُمّم في الرياض · DAEF";
 
 "contact.title" = "تواصل معنا";
 "contact.subtitle" = "نقرأ كل رسالة ونرد عليك.";

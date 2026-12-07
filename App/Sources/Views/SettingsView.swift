@@ -94,6 +94,9 @@ struct SettingsView: View {
             }
             .scrollIndicators(.hidden)
             .background(Color.paper)
+            .overlay(alignment: .top) {
+                Color.paper.ignoresSafeArea(edges: .top).frame(height: 0)
+            }
             .toolbar(.hidden, for: .navigationBar)
             .overlay(alignment: .bottom) {
                 if let toast {

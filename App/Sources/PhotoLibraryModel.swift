@@ -166,7 +166,7 @@ final class PhotoLibraryModel {
     func requestAccess() async {
         let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
         access = Self.map(status)
-        appLog.info("access after request: \(self.access.rawValue, privacy: .public)")
+        appLog.notice("access after request: \(self.access.rawValue, privacy: .public)")
         if access == .authorized { beginObserving() }
     }
 
@@ -208,7 +208,7 @@ final class PhotoLibraryModel {
             try await PHPhotoLibrary.shared().performChanges {
                 for asset in picked { PHAssetChangeRequest(for: asset).isFavorite = true }
             }
-            appLog.info("seeded \(picked.count, privacy: .public) favorites")
+            appLog.notice("seeded \(picked.count, privacy: .public) favorites")
         } catch {
             appLog.error("seeding favorites failed: \(error.localizedDescription, privacy: .public)")
         }
@@ -270,7 +270,7 @@ final class PhotoLibraryModel {
             try await PHPhotoLibrary.shared().performChanges {
                 PHAssetChangeRequest(for: asset).isFavorite = value
             }
-            appLog.info("favorite set \(value, privacy: .public)")
+            appLog.notice("favorite set \(value, privacy: .public)")
             refresh(immediately: true)
             return true
         } catch {
@@ -289,7 +289,7 @@ final class PhotoLibraryModel {
         appleDialogSeen = false
         looksStuck = false
         phaseLog = []
-        appLog.info("deletion requested")
+        appLog.notice("deletion requested")
         Task {
             let fetched = await Task.detached(priority: .userInitiated) { () -> Unchecked<(PHFetchResult<PHAsset>, Int)> in
                 let toDelete = PHAsset.fetchAssets(with: PhotoQueries.deleteOptions(filter, includeHidden: filter.hidden))
@@ -317,7 +317,7 @@ final class PhotoLibraryModel {
     func scenePhaseChanged(_ phase: ScenePhase) {
         guard stage == .waitingForApple || stage == .deleting else { return }
         phaseLog.append(String(describing: phase))
-        appLog.info("scene phase during deletion: \(String(describing: phase), privacy: .public)")
+        appLog.notice("scene phase during deletion: \(String(describing: phase), privacy: .public)")
         switch phase {
         case .inactive, .background:
             appleDialogSeen = true
@@ -345,11 +345,11 @@ final class PhotoLibraryModel {
         watchdog?.cancel()
         looksStuck = false
         if success {
-            appLog.info("deletion finished: \(self.requested, privacy: .public) items")
+            appLog.notice("deletion finished: \(self.requested, privacy: .public) items")
             if requested > 0 { CleanupHistory.add(deleted: requested, kept: keptAtStart) }
             stage = .done(deleted: requested, kept: keptAtStart)
         } else if let error, Self.isUserCancel(error) {
-            appLog.info("deletion cancelled in Apple's dialog")
+            appLog.notice("deletion cancelled in Apple's dialog")
             stage = .cancelled
         } else {
             let text = error?.localizedDescription ?? "—"

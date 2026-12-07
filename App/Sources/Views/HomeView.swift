@@ -18,9 +18,9 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     deleteBlock
-                    Hairline().padding(.vertical, 24)
+                    Hairline().padding(.vertical, 20)
                     keepBlock
-                    Hairline().padding(.vertical, 24)
+                    Hairline().padding(.vertical, 20)
                     typeBlock
                     if library.hasLoaded && counts.keep == 0 && counts.deleteTotal > 0 {
                         noFavoritesWarning.padding(.top, 24)
@@ -173,10 +173,14 @@ struct HomeView: View {
             Button {
                 showConfirm = true
             } label: {
-                Label {
-                    Text(L("home.deleteButton", Fmt.n(counts.deleteTotal)))
-                } icon: {
-                    Image(systemName: "trash")
+                if library.hasLoaded && counts.deleteTotal == 0 {
+                    Label(L("home.allClean"), systemImage: "checkmark")
+                } else {
+                    Label {
+                        Text(L("home.deleteButton", Fmt.n(counts.deleteTotal)))
+                    } icon: {
+                        Image(systemName: "trash")
+                    }
                 }
             }
             .buttonStyle(PrimaryButtonStyle())

@@ -78,6 +78,35 @@ class DAEFTestCase: XCTestCase {
         app.buttons[labels[index]].firstMatch.tap()
     }
 
+    /// Taps «allow» on the app's permission screen and answers Apple's photos prompt until Home shows.
+    func grantPhotos(_ app: XCUIApplication) {
+        let primary = app.buttons["permission.primary"]
+        guard primary.waitForExistence(timeout: 4) else { return }
+        primary.tap()
+        let labels = ["Allow Full Access", "Allow Access to All Photos", "Allow"]
+        let deadline = Date().addingTimeInterval(30)
+        var described = false
+        let started = Date()
+        while Date() < deadline {
+            if app.staticTexts["home.deleteCount"].exists { return }
+            var tapped = false
+            for source in [springboard, app] where !tapped {
+                for label in labels where !tapped {
+                    let b = source.buttons[label]
+                    if b.exists && b.isHittable { b.tap(); tapped = true }
+                }
+            }
+            if !tapped {
+                if !described && Date().timeIntervalSince(started) > 4 {
+                    note("permission-springboard", springboard.debugDescription)
+                    described = true
+                }
+                app.tap()
+            }
+            usleep(700_000)
+        }
+    }
+
     /// Finds Apple's delete dialog (it can belong to SpringBoard or to the app) and answers it.
     func answerAppleDeleteDialog(_ app: XCUIApplication, allow: Bool, shotName: String) -> Bool {
         let yes = ["Delete", "حذف", "Allow"]
@@ -134,11 +163,10 @@ final class T1_Screens: DAEFTestCase {
         next.tap(); sleep(1); snap(app, "\(tag)-01-onboarding-3")
         next.tap()
 
-        // Permission (only if the simulator did not pre-grant it)
-        if app.buttons["permission.primary"].waitForExistence(timeout: 3) {
+        // Permission (the real prompt, when the simulator did not pre-grant it)
+        if app.buttons["permission.primary"].waitForExistence(timeout: 4) {
             snap(app, "\(tag)-02-permission")
-            app.buttons["permission.primary"].tap()
-            sleep(2); app.tap()
+            grantPhotos(app)
         }
 
         // Home
@@ -218,6 +246,7 @@ final class T1_Screens: DAEFTestCase {
 final class T2_Flow: DAEFTestCase {
     func test1_CancelInAppleDialogDeletesNothing() {
         let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light", "-daefSeedFavorites", "2"])
+        grantPhotos(app)
         let before = waitForCounts(app)
         XCTAssertGreaterThan(before.delete, 0, "library has items to delete")
 
@@ -239,6 +268,7 @@ final class T2_Flow: DAEFTestCase {
 
     func test2_RescueThenDeleteKeepsFavorites() {
         let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light", "-daefSeedFavorites", "2"])
+        grantPhotos(app)
         let before = waitForCounts(app)
         note("flow-before", "delete=\(before.delete) keep=\(before.keep)")
         XCTAssertGreaterThan(before.delete, 3)
@@ -289,5 +319,46 @@ final class T2_Flow: DAEFTestCase {
         sleep(3)
         snap(again, "flow-06-review-keep-after")
         again.terminate()
+    }
+
+    func test3_NoFavoritesNeedsExtraConfirm() {
+        let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
+        grantPhotos(app)
+        _ = waitForCounts(app)
+
+        // Take the heart off every favorite
+        tab(app, 1, labels: arTabs)
+        app.buttons["review.segment.keep"].tap()
+        sleep(3)
+        var removed = 0
+        while removed < 12 && app.buttons["review.heart.\(removed)"].exists {
+            app.buttons["review.heart.\(removed)"].tap()
+            sleep(1)
+            removed += 1
+        }
+        note("flow-unfavorited", "\(removed)")
+        XCTAssertGreaterThan(removed, 0, "there were favorites to remove")
+
+        tab(app, 0, labels: arTabs)
+        wait(app.staticTexts["home.keepCount"], label: "0")
+        XCTAssertTrue(app.descendants(matching: .any)["home.noFavorites"].waitForExistence(timeout: 10), "no-favorites warning on Home")
+        snap(app, "flow-07-home-no-favorites")
+
+        app.buttons["home.delete"].tap()
+        let delete = app.buttons["confirm.delete"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 10))
+        XCTAssertFalse(delete.isEnabled, "delete stays locked until the acknowledgement")
+        snap(app, "flow-08-confirm-no-favorites")
+
+        let ack = app.switches["confirm.ack"]
+        XCTAssertTrue(ack.waitForExistence(timeout: 5), "acknowledgement switch")
+        let inner = ack.switches.firstMatch
+        if inner.exists && inner.isHittable { inner.tap() } else { ack.tap() }
+        if !delete.isEnabled { ack.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.5)).tap() }
+        if !delete.isEnabled { ack.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap() }
+        XCTAssertTrue(delete.isEnabled, "delete unlocked after the acknowledgement")
+        snap(app, "flow-09-confirm-acknowledged")
+        app.buttons["confirm.cancel"].tap()
+        app.terminate()
     }
 }

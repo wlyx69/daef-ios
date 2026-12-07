@@ -18,6 +18,7 @@
 "home.noFavorites.body" = "That means every photo and video will be deleted. Add a heart to what you want to keep, in Review or in the Photos app.";
 "home.deleteButton" = "Delete %@";
 "home.reviewFirst" = "Review before deleting";
+"home.allClean" = "Your library is clean";
 "home.recoverNote" = "Items go to Recently Deleted for 30 days, so you can bring them back";
 
 "confirm.title" = "Are you sure?";
