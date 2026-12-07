@@ -60,7 +60,7 @@ struct ContactSheet: View {
                 Image(systemName: icon)
                     .font(.system(size: 16))
                     .frame(width: 38, height: 38)
-                    .overlay(Circle().strokeBorder(Color.ink, lineWidth: 1))
+                    .background(Circle().fill(Color.fill))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.plex(16, .medium))
                     Text(verbatim: value).font(.plex(13)).foregroundStyle(Color.ink2)
@@ -101,7 +101,19 @@ struct ContactSheet: View {
 }
 
 struct PrivacyView: View {
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
+        VStack(spacing: 0) {
+            ScreenHeader(title: L("settings.privacy")) { dismiss() }
+            content
+        }
+        .foregroundStyle(Color.ink)
+        .background(Color.paper)
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text(L("privacy.lead"))
@@ -110,6 +122,7 @@ struct PrivacyView: View {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: ["iphone", "wifi.slash", "eye.slash", "trash"][i - 1])
                             .font(.system(size: 16))
+                            .foregroundStyle(Color.ink2)
                             .frame(width: 24)
                             .padding(.top, 2)
                         Text(L("privacy.point\(i)"))
@@ -125,24 +138,33 @@ struct PrivacyView: View {
             .padding(24)
             .accessibilityIdentifier("privacy.page")
         }
-        .foregroundStyle(Color.ink)
-        .background(Color.paper)
-        .navigationTitle(L("settings.privacy"))
-        .toolbarTitleDisplayMode(.inline)
+        .scrollIndicators(.hidden)
     }
 }
 
 struct HistoryView: View {
+    @Environment(\.dismiss) private var dismiss
     @State private var runs: [CleanupRun] = []
 
     var body: some View {
+        VStack(spacing: 0) {
+            ScreenHeader(title: L("settings.history")) { dismiss() }
+            list
+        }
+        .foregroundStyle(Color.ink)
+        .background(Color.paper)
+        .toolbar(.hidden, for: .navigationBar)
+        .onAppear { runs = CleanupHistory.all() }
+    }
+
+    private var list: some View {
         Group {
             if runs.isEmpty {
                 VStack(spacing: 12) {
                     Image(systemName: "clock")
-                        .font(.system(size: 24, weight: .light))
-                        .frame(width: 60, height: 60)
-                        .overlay(Circle().strokeBorder(Color.ink, lineWidth: 1.2))
+                        .font(.system(size: 24, weight: .medium))
+                        .frame(width: 64, height: 64)
+                        .background(Circle().fill(Color.fill))
                     Text(L("history.empty")).font(.plex(16, .medium))
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -166,11 +188,6 @@ struct HistoryView: View {
                 }
             }
         }
-        .foregroundStyle(Color.ink)
-        .background(Color.paper)
-        .navigationTitle(L("settings.history"))
-        .toolbarTitleDisplayMode(.inline)
-        .onAppear { runs = CleanupHistory.all() }
         .accessibilityIdentifier("history.page")
     }
 }

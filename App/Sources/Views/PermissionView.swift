@@ -9,11 +9,18 @@ struct PermissionView: View {
         VStack(alignment: .leading, spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Image(systemName: icon)
-                        .font(.system(size: 30, weight: .light))
-                        .frame(width: 72, height: 72)
-                        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Color.ink, lineWidth: 1))
-                        .padding(.top, 52)
+                    Group {
+                        if library.access == .notDetermined {
+                            Halo(size: 150) { MascotView().frame(width: 116, height: 116) }
+                        } else {
+                            Halo(size: 120) {
+                                Image(systemName: icon)
+                                    .font(.system(size: 40, weight: .medium))
+                                    .foregroundStyle(Color.heroInk)
+                            }
+                        }
+                    }
+                    .padding(.top, 44)
                     Text(L(titleKey))
                         .font(.plex(28, .semibold, relativeTo: .title))
                         .accessibilityIdentifier("permission.title")
@@ -35,7 +42,7 @@ struct PermissionView: View {
             Button {
                 primaryAction()
             } label: {
-                if asking { ProgressView().tint(Color.paper) } else { Text(L(buttonKey)) }
+                if asking { ProgressView().tint(Color.inv) } else { Text(L(buttonKey)) }
             }
             .buttonStyle(PrimaryButtonStyle())
             .disabled(asking)
@@ -86,7 +93,7 @@ struct PermissionView: View {
 
     private func tip(icon: String, text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: icon).font(.system(size: 15)).frame(width: 20).padding(.top, 2)
+            Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.ink2).frame(width: 20).padding(.top, 2)
             Text(text).font(.plex(14)).fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)

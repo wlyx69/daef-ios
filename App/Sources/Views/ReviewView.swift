@@ -1,39 +1,62 @@
 import SwiftUI
 import Photos
 
+/// Opened from «نظّف الحين»: what goes, what stays, hearts to rescue, and the delete button.
 struct ReviewView: View {
     enum Segment: Hashable { case delete, keep }
 
     @Environment(PhotoLibraryModel.self) private var library
     @Environment(AppSettings.self) private var settings
+    @Environment(\.dismiss) private var dismiss
     @State private var segment: Segment = .delete
+    @State private var didPickStart = false
     @State private var toast: ToastData?
     @State private var lastChanged: PHAsset?
     @State private var lastValue = false
     @State private var viewerItem: ViewerItem?
     @State private var toastTask: Task<Void, Never>?
     @State private var heartTaps = 0
+    @State private var showConfirm = false
+    @State private var confirmed = false
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 2), count: 4)
-
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 4)
+    private var counts: LibraryCounts { library.counts }
     private var list: AssetList? { segment == .delete ? library.deleteList : library.keepList }
 
     var body: some View {
         VStack(spacing: 0) {
-            header
+            ScreenHeader(title: L("review.title"), subtitle: L("review.subtitle")) { dismiss() }
+            controls
             content
         }
         .background(Color.paper)
+        .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
         .overlay(alignment: .bottom) {
             if let toast {
                 ToastView(toast: toast) { undo() }
-                    .padding(.bottom, 12)
+                    .padding(.bottom, 150)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.snappy, value: toast)
-        .onAppear { library.loadLists() }
+        .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            if !didPickStart {
+                didPickStart = true
+                if library.hasLoaded && counts.deleteTotal == 0 && counts.keep > 0 { segment = .keep }
+            }
+            library.loadLists()
+        }
         .onChange(of: segment) { library.loadLists() }
+        .sheet(isPresented: $showConfirm, onDismiss: {
+            if confirmed {
+                confirmed = false
+                library.startDeletion()
+            }
+        }) {
+            ConfirmSheet { confirmed = true }
+                .appEnvironment(settings, library)
+        }
         .fullScreenCover(item: $viewerItem) { item in
             AssetViewer(item: item) { asset, value in
                 Task { await setFavorite(asset, value) }
@@ -43,30 +66,23 @@ struct ReviewView: View {
         .sensoryFeedback(.impact(weight: .light), trigger: heartTaps)
     }
 
-    private var header: some View {
+    private var controls: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(L("tab.review")).font(.plex(22, .semibold, relativeTo: .title2))
-                Spacer()
-                Text(L("review.newestFirst")).font(.plex(13)).foregroundStyle(Color.ink2)
+            HStack(spacing: 4) {
+                segmentButton(.delete, title: L("review.segment.delete", Fmt.n(counts.deleteTotal)), id: "review.segment.delete")
+                segmentButton(.keep, title: L("review.segment.keep", Fmt.n(counts.keep)), id: "review.segment.keep")
             }
-            .frame(height: 44)
+            .padding(4)
+            .background(Capsule().fill(Color.fill))
 
-            HStack(spacing: 3) {
-                segmentButton(.delete, title: L("review.segment.delete", Fmt.n(library.counts.deleteTotal)), id: "review.segment.delete")
-                segmentButton(.keep, title: L("review.segment.keep", Fmt.n(library.counts.keep)), id: "review.segment.keep")
-            }
-            .padding(3)
-            .overlay(Capsule().strokeBorder(Color.line, lineWidth: 1))
-
-            Label(segment == .delete ? L("review.hint.delete") : L("review.hint.keep"),
-                  systemImage: "heart")
+            Text(segment == .delete ? L("review.hint.delete") : L("review.hint.keep"))
                 .font(.plex(13))
                 .foregroundStyle(Color.ink2)
-                .padding(.bottom, 4)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 20)
-        .padding(.bottom, 8)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
     }
 
     private func segmentButton(_ value: Segment, title: String, id: String) -> some View {
@@ -75,7 +91,7 @@ struct ReviewView: View {
         } label: {
             Text(title)
                 .font(.plex(14, segment == value ? .semibold : .medium))
-                .foregroundStyle(segment == value ? Color.paper : Color.ink)
+                .foregroundStyle(segment == value ? Color.inv : Color.ink)
                 .frame(maxWidth: .infinity, minHeight: 36)
                 .background(Capsule().fill(segment == value ? Color.ink : Color.clear))
                 .contentShape(Capsule())
@@ -92,16 +108,19 @@ struct ReviewView: View {
                 emptyState
             } else {
                 ScrollView {
-                    LazyVGrid(columns: columns, spacing: 2) {
+                    LazyVGrid(columns: columns, spacing: 4) {
                         ForEach(list.refs) { ref in
                             cell(ref, in: list)
                         }
                     }
-                    .padding(.bottom, 80)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 16)
                 }
+                .scrollIndicators(.hidden)
             }
         } else {
             VStack { Spacer(); ProgressView().tint(Color.ink); Spacer() }
+                .frame(maxWidth: .infinity)
         }
     }
 
@@ -118,12 +137,13 @@ struct ReviewView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 14) {
             Spacer()
-            Image(systemName: segment == .delete ? "checkmark" : "heart")
-                .font(.system(size: 26, weight: .light))
-                .frame(width: 64, height: 64)
-                .overlay(Circle().strokeBorder(Color.ink, lineWidth: 1.2))
+            Halo(size: 120) {
+                Image(systemName: segment == .delete ? "checkmark" : "heart")
+                    .font(.system(size: 34, weight: .medium))
+                    .foregroundStyle(Color.heroInk)
+            }
             Text(segment == .delete ? L("review.empty.delete") : L("review.empty.keep"))
                 .font(.plex(16, .medium))
                 .multilineTextAlignment(.center)
@@ -131,7 +151,38 @@ struct ReviewView: View {
             Spacer()
         }
         .foregroundStyle(Color.ink)
+        .frame(maxWidth: .infinity)
         .padding(32)
+    }
+
+    private var bottomBar: some View {
+        VStack(spacing: 8) {
+            Button {
+                showConfirm = true
+            } label: {
+                if library.hasLoaded && counts.deleteTotal == 0 {
+                    Text(L("home.nothingToDelete"))
+                } else {
+                    Label {
+                        Text(L("home.deleteButton", Fmt.n(counts.deleteTotal)))
+                    } icon: {
+                        Image(systemName: "trash")
+                    }
+                }
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .disabled(!library.hasLoaded || counts.deleteTotal == 0)
+            .accessibilityIdentifier("review.delete")
+
+            Text(L("home.recoverNote"))
+                .font(.plex(12, relativeTo: .caption))
+                .foregroundStyle(Color.ink2)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        .background(Color.paper)
     }
 
     private func setFavorite(_ asset: PHAsset, _ value: Bool) async {
@@ -176,17 +227,22 @@ struct AssetCell: View {
     let onOpen: () -> Void
     let onHeart: () -> Void
 
+    private let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+
     var body: some View {
         Button(action: onOpen) {
-            Color.line
+            Color.fill
                 .aspectRatio(1, contentMode: .fit)
                 .overlay {
                     if let asset {
                         ThumbnailView(asset: asset, grayscale: !isFavorite)
                     }
                 }
-                .clipped()
-                .contentShape(Rectangle())
+                .clipShape(shape)
+                .overlay {
+                    if isFavorite { shape.strokeBorder(Color.coral, lineWidth: 3) }
+                }
+                .contentShape(shape)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L(asset?.mediaType == .video ? "review.cell.video" : "review.cell.photo"))
@@ -199,7 +255,7 @@ struct AssetCell: View {
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(Capsule().fill(.black.opacity(0.55)))
-                    .padding(5)
+                    .padding(6)
                     .environment(\.layoutDirection, .leftToRight)
             }
         }
@@ -207,10 +263,10 @@ struct AssetCell: View {
             Button(action: onHeart) {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Color(uiColor: UIColor(hex: 0x0A0A0A)))
+                    .foregroundStyle(isFavorite ? Color.coral : Color.fixedInk)
                     .frame(width: 30, height: 30)
-                    .background(Circle().fill(.white.opacity(0.92)))
-                    .padding(5)
+                    .background(Circle().fill(Color(uiColor: UIColor(hex: 0xFFFDF9)).opacity(0.94)))
+                    .padding(4)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

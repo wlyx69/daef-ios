@@ -26,7 +26,7 @@ struct ConfirmSheet: View {
                         subtitle: L("home.breakdown", Fmt.n(counts.deletePhotos), Fmt.n(counts.deleteVideos)),
                         value: Fmt.n(counts.deleteTotal), icon: nil, id: "confirm.deleteCount")
                     Hairline()
-                    row(title: L("confirm.keep"), subtitle: nil, value: Fmt.n(counts.keep), icon: "heart.fill", id: "confirm.keepCount")
+                    row(title: L("confirm.keep"), subtitle: nil, value: Fmt.n(counts.keep), icon: "heart.fill", id: "confirm.keepCount", iconColor: .coral)
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
@@ -40,16 +40,20 @@ struct ConfirmSheet: View {
 
                 if noFavorites {
                     VStack(alignment: .leading, spacing: 10) {
-                        Label(L("home.noFavorites.title"), systemImage: "exclamationmark.triangle")
-                            .font(.plex(15, .semibold))
+                        Label {
+                            Text(L("home.noFavorites.title")).font(.plex(15, .semibold))
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Color.coral)
+                        }
                         Toggle(isOn: $understoodNoFavorites) {
                             Text(L("confirm.noFavorites.ack")).font(.plex(14))
                         }
-                        .tint(Color.ink)
+                        .tint(Color.toggleOn)
                         .accessibilityIdentifier("confirm.ack")
                     }
                     .padding(16)
-                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.ink, lineWidth: 1))
+                    .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.surface))
+                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Color.coral, lineWidth: 1.5))
                 }
 
                 if authFailed {
@@ -63,7 +67,7 @@ struct ConfirmSheet: View {
                         Task { await confirm() }
                     } label: {
                         if working {
-                            ProgressView().tint(Color.paper)
+                            ProgressView().tint(Color.inv)
                         } else {
                             Text(L("home.deleteButton", Fmt.n(counts.deleteTotal)))
                         }
@@ -88,11 +92,11 @@ struct ConfirmSheet: View {
         .presentationCornerRadius(28)
     }
 
-    private func row(title: String, subtitle: String?, value: String, icon: String?, id: String) -> some View {
+    private func row(title: String, subtitle: String?, value: String, icon: String?, id: String, iconColor: Color = .ink) -> some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 8) {
-                    if let icon { Image(systemName: icon).font(.system(size: 14)) }
+                    if let icon { Image(systemName: icon).font(.system(size: 14)).foregroundStyle(iconColor) }
                     Text(title).font(.plex(16, .medium))
                 }
                 if let subtitle {
@@ -113,6 +117,7 @@ struct ConfirmSheet: View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: icon)
                 .font(.system(size: 15))
+                .foregroundStyle(Color.ink2)
                 .frame(width: 22)
                 .padding(.top, 2)
             Text(text)

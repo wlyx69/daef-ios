@@ -14,11 +14,11 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var settings = settings
-        NavigationStack {
+        VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     Text(L("tab.settings"))
-                        .font(.plex(30, .semibold, relativeTo: .largeTitle))
+                        .font(.plex(26, .semibold, relativeTo: .largeTitle))
                         .padding(.top, 8)
                         .padding(.horizontal, 4)
 
@@ -71,10 +71,10 @@ struct SettingsView: View {
                     }
 
                     group(L("settings.section.about")) {
-                        NavigationLink { PrivacyView() } label: { ValueRow(title: L("settings.privacy"), value: nil) }
+                        NavigationLink(value: Route.privacy) { ValueRow(title: L("settings.privacy"), value: nil) }
                             .accessibilityIdentifier("settings.privacy")
                         Hairline().padding(.leading, 16)
-                        NavigationLink { HistoryView() } label: { ValueRow(title: L("settings.history"), value: lastRunText) }
+                        NavigationLink(value: Route.history) { ValueRow(title: L("settings.history"), value: lastRunText) }
                             .accessibilityIdentifier("settings.history")
                         Hairline().padding(.leading, 16)
                         ValueRow(title: L("settings.version"), value: AppInfo.versionLine, showsChevron: false)
@@ -83,7 +83,7 @@ struct SettingsView: View {
                     }
 
                     VStack(spacing: 6) {
-                        MarkView().frame(height: 20)
+                        BrandIconView(size: 30)
                         Text(L("settings.footer")).font(.plex(12)).foregroundStyle(Color.ink2)
                     }
                     .frame(maxWidth: .infinity)
@@ -118,9 +118,9 @@ struct SettingsView: View {
     private func group<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.plex(13, .medium, relativeTo: .footnote))
+                .font(.plex(13, .semibold, relativeTo: .footnote))
                 .foregroundStyle(Color.ink2)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, 6)
             Card { content() }
         }
     }
@@ -154,7 +154,7 @@ struct ToggleRow: View {
                 }
             }
         }
-        .tint(Color.ink)
+        .tint(Color.toggleOn)
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .frame(minHeight: 58)

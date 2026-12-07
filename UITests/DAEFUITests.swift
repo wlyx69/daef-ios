@@ -100,14 +100,26 @@ class DAEFTestCase: XCTestCase {
         return (CGFloat(pixel[0]) + CGFloat(pixel[1]) + CGFloat(pixel[2])) / (3 * 255)
     }
 
-    func tab(_ app: XCUIApplication, _ index: Int, labels: [String]) {
-        let bar = app.tabBars.firstMatch
-        if bar.exists, bar.buttons.count > index {
-            let b = bar.buttons[labels[index]]
-            if b.exists { b.tap() } else { bar.buttons.element(boundBy: index).tap() }
-            return
-        }
-        app.buttons[labels[index]].firstMatch.tap()
+    /// Taps a dock button ("dock.home" or "dock.settings").
+    func dock(_ app: XCUIApplication, _ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let b = app.buttons[id]
+        XCTAssertTrue(b.waitForExistence(timeout: 10), "\(id) in the dock", file: file, line: line)
+        b.tap()
+    }
+
+    /// Home → «نظّف الحين» → Review.
+    func openReview(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        let clean = app.buttons["home.clean"]
+        XCTAssertTrue(clean.waitForExistence(timeout: 10), "clean button on Home", file: file, line: line)
+        clean.tap()
+        XCTAssertTrue(app.buttons["review.segment.delete"].waitForExistence(timeout: 10), "review screen", file: file, line: line)
+    }
+
+    /// The round back button on pushed screens.
+    func back(_ app: XCUIApplication) {
+        let b = app.buttons["nav.back"]
+        if b.waitForExistence(timeout: 5) { b.tap() }
+        sleep(1)
     }
 
     /// Taps «allow» on the app's permission screen and answers Apple's photos prompt until Home shows.
@@ -165,15 +177,12 @@ class DAEFTestCase: XCTestCase {
     }
 }
 
-let arTabs = ["الرئيسية", "مراجعة", "الإعدادات"]
-let enTabs = ["Home", "Review", "Settings"]
-
 // MARK: - 1. Screens for the design review (no deletion)
 
 final class T1_Screens: DAEFTestCase {
-    func test1_ArabicLight() { tour(lang: "ar", appearance: "light", tag: "ar-light", tabs: arTabs) }
-    func test2_ArabicDark() { tour(lang: "ar", appearance: "dark", tag: "ar-dark", tabs: arTabs) }
-    func test3_EnglishLight() { tour(lang: "en", appearance: "light", tag: "en-light", tabs: enTabs) }
+    func test1_ArabicLight() { tour(lang: "ar", appearance: "light", tag: "ar-light") }
+    func test2_ArabicDark() { tour(lang: "ar", appearance: "dark", tag: "ar-dark") }
+    func test3_EnglishLight() { tour(lang: "en", appearance: "light", tag: "en-light") }
 
     func test4_PermissionScreens() {
         for state in ["notDetermined", "limited", "denied"] {
@@ -184,7 +193,7 @@ final class T1_Screens: DAEFTestCase {
         }
     }
 
-    private func tour(lang: String, appearance: String, tag: String, tabs: [String]) {
+    private func tour(lang: String, appearance: String, tag: String) {
         let app = launch(["-daefResetState", "-daefLang", lang, "-daefAppearance", appearance, "-daefSeedFavorites", "2"])
 
         // Onboarding, three pages
@@ -206,16 +215,8 @@ final class T1_Screens: DAEFTestCase {
         note("\(tag)-counts", "delete=\(counts.delete) keep=\(counts.keep)")
         snap(app, "\(tag)-03-home")
 
-        // Confirm sheet, then cancel
-        app.buttons["home.delete"].tap()
-        XCTAssertTrue(app.buttons["confirm.delete"].waitForExistence(timeout: 10), "confirm sheet")
-        sleep(1)
-        snap(app, "\(tag)-04-confirm")
-        app.buttons["confirm.cancel"].tap()
-        sleep(1)
-
-        // Review
-        tab(app, 1, labels: tabs)
+        // Review, opened from «نظّف الحين»
+        openReview(app)
         XCTAssertTrue(app.buttons["review.cell.0"].waitForExistence(timeout: 20), "review grid")
         sleep(3)
         snap(app, "\(tag)-05-review")
@@ -232,8 +233,18 @@ final class T1_Screens: DAEFTestCase {
             sleep(1)
         }
 
+        // Confirm sheet from Review's delete button, then cancel
+        app.buttons["review.delete"].tap()
+        XCTAssertTrue(app.buttons["confirm.delete"].waitForExistence(timeout: 10), "confirm sheet")
+        sleep(1)
+        snap(app, "\(tag)-04-confirm")
+        app.buttons["confirm.cancel"].tap()
+        sleep(1)
+        back(app)
+        XCTAssertTrue(app.staticTexts["home.deleteCount"].waitForExistence(timeout: 10), "back on Home")
+
         // Settings and its pages
-        tab(app, 2, labels: tabs)
+        dock(app, "dock.settings")
         XCTAssertTrue(app.buttons["settings.contact"].waitForExistence(timeout: 10), "settings")
         sleep(1)
         snap(app, "\(tag)-08-settings")
@@ -262,12 +273,12 @@ final class T1_Screens: DAEFTestCase {
         if app.otherElements["privacy.page"].waitForExistence(timeout: 10) || app.staticTexts.count > 3 {
             sleep(1)
             snap(app, "\(tag)-11-privacy")
-            app.navigationBars.buttons.element(boundBy: 0).tap()
-            sleep(1)
+            back(app)
         }
         app.buttons["settings.history"].tap()
         sleep(2)
         snap(app, "\(tag)-12-history")
+        back(app)
         note("\(tag)-debug", app.staticTexts["debug.info"].exists ? app.staticTexts["debug.info"].label : "no debug info")
         app.terminate()
     }
@@ -283,10 +294,13 @@ final class T2_Flow: DAEFTestCase {
         let before = waitForCounts(app)
         XCTAssertGreaterThan(before.delete, 0, "library has items to delete")
 
-        app.buttons["home.delete"].tap()
+        openReview(app)
+        app.buttons["review.delete"].tap()
         XCTAssertTrue(app.buttons["confirm.delete"].waitForExistence(timeout: 10))
         app.buttons["confirm.delete"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["flow.waiting"].waitForExistence(timeout: 10), "waiting screen")
+        sleep(1)
+        snap(app, "flow-0a-waiting")
 
         let stuck = app.staticTexts["flow.stuck"]
         XCTAssertTrue(stuck.waitForExistence(timeout: 30), "help screen when Apple never answers")
@@ -294,6 +308,7 @@ final class T2_Flow: DAEFTestCase {
         snap(app, "flow-10-stuck")
         app.buttons["flow.back"].tap()
 
+        back(app)
         wait(app.staticTexts["home.deleteCount"], label: fmt(before.delete))
         wait(app.staticTexts["home.keepCount"], label: fmt(before.keep))
         app.terminate()
@@ -305,7 +320,8 @@ final class T2_Flow: DAEFTestCase {
         let before = waitForCounts(app)
         XCTAssertGreaterThan(before.delete, 0, "library has items to delete")
 
-        app.buttons["home.delete"].tap()
+        openReview(app)
+        app.buttons["review.delete"].tap()
         XCTAssertTrue(app.buttons["confirm.delete"].waitForExistence(timeout: 10))
         app.buttons["confirm.delete"].tap()
         XCTAssertTrue(answerAppleDeleteDialog(app, allow: false, shotName: "flow-00-apple-dialog-cancel"), "Apple dialog (cancel)")
@@ -316,6 +332,9 @@ final class T2_Flow: DAEFTestCase {
         note("flow-cancel-debug", app.staticTexts["debug.info"].exists ? app.staticTexts["debug.info"].label : "-")
         app.buttons["flow.back"].tap()
 
+        // A cancel leaves you on Review; nothing changed
+        XCTAssertTrue(app.buttons["review.delete"].waitForExistence(timeout: 10), "still on Review after a cancel")
+        back(app)
         wait(app.staticTexts["home.deleteCount"], label: fmt(before.delete))
         wait(app.staticTexts["home.keepCount"], label: fmt(before.keep))
         app.terminate()
@@ -329,7 +348,7 @@ final class T2_Flow: DAEFTestCase {
         XCTAssertGreaterThan(before.delete, 3)
 
         // Rescue three items with the heart
-        tab(app, 1, labels: arTabs)
+        openReview(app)
         XCTAssertTrue(app.buttons["review.heart.0"].waitForExistence(timeout: 20))
         sleep(2)
         for i in 0..<3 {
@@ -339,13 +358,14 @@ final class T2_Flow: DAEFTestCase {
         sleep(1)
         snap(app, "flow-01-review-rescued")
 
-        tab(app, 0, labels: arTabs)
+        back(app)
         wait(app.staticTexts["home.keepCount"], label: fmt(before.keep + 3))
         wait(app.staticTexts["home.deleteCount"], label: fmt(before.delete - 3))
         snap(app, "flow-02-home-after-rescue")
 
         // Delete the rest
-        app.buttons["home.delete"].tap()
+        openReview(app)
+        app.buttons["review.delete"].tap()
         XCTAssertTrue(app.buttons["confirm.delete"].waitForExistence(timeout: 10))
         app.buttons["confirm.delete"].tap()
         XCTAssertTrue(answerAppleDeleteDialog(app, allow: true, shotName: "flow-03-apple-dialog"), "Apple dialog (delete)")
@@ -367,7 +387,7 @@ final class T2_Flow: DAEFTestCase {
         XCTAssertTrue(app.buttons["result.done"].waitForExistence(timeout: 15), "back on the result screen")
         app.buttons["result.done"].tap()
 
-        // Only the favorites are left
+        // Back on Home by itself, only the favorites are left
         wait(app.staticTexts["home.deleteCount"], label: "0")
         wait(app.staticTexts["home.keepCount"], label: fmt(before.keep + 3))
         snap(app, "flow-05-home-after")
@@ -378,7 +398,7 @@ final class T2_Flow: DAEFTestCase {
         let after = waitForCounts(again)
         XCTAssertEqual(after.delete, 0, "nothing left to delete after relaunch")
         XCTAssertEqual(after.keep, before.keep + 3, "favorites survived")
-        tab(again, 1, labels: arTabs)
+        openReview(again)
         again.buttons["review.segment.keep"].tap()
         sleep(3)
         snap(again, "flow-06-review-keep-after")
@@ -391,7 +411,7 @@ final class T2_Flow: DAEFTestCase {
         _ = waitForCounts(app)
 
         // Take the heart off every favorite
-        tab(app, 1, labels: arTabs)
+        openReview(app)
         app.buttons["review.segment.keep"].tap()
         sleep(3)
         var removed = 0
@@ -403,18 +423,19 @@ final class T2_Flow: DAEFTestCase {
         note("flow-unfavorited", "\(removed)")
         XCTAssertGreaterThan(removed, 0, "there were favorites to remove")
 
-        tab(app, 0, labels: arTabs)
+        back(app)
         wait(app.staticTexts["home.keepCount"], label: "0")
         let warning = app.descendants(matching: .any)["home.noFavorites"]
         XCTAssertTrue(warning.waitForExistence(timeout: 10), "no-favorites warning on Home")
-        // It has to be seen without scrolling: fully on screen and above the delete button.
-        let deleteButton = app.buttons["home.delete"]
-        note("flow-warning-frames", "warning=\(warning.frame) deleteButton=\(deleteButton.frame) window=\(app.windows.firstMatch.frame)")
+        // It has to be seen without scrolling: fully on screen and above the clean button.
+        let cleanButton = app.buttons["home.clean"]
+        note("flow-warning-frames", "warning=\(warning.frame) cleanButton=\(cleanButton.frame) window=\(app.windows.firstMatch.frame)")
         XCTAssertGreaterThanOrEqual(warning.frame.minY, 0, "warning starts on screen")
-        XCTAssertLessThanOrEqual(warning.frame.maxY, deleteButton.frame.minY, "warning visible above the delete button without scrolling")
+        XCTAssertLessThanOrEqual(warning.frame.maxY, cleanButton.frame.minY, "warning visible above the clean button without scrolling")
         snap(app, "flow-07-home-no-favorites")
 
-        app.buttons["home.delete"].tap()
+        openReview(app)
+        app.buttons["review.delete"].tap()
         let delete = app.buttons["confirm.delete"]
         XCTAssertTrue(delete.waitForExistence(timeout: 10))
         XCTAssertFalse(delete.isEnabled, "delete stays locked until the acknowledgement")
@@ -441,7 +462,7 @@ final class T3_Settings: DAEFTestCase {
         let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
         grantPhotos(app)
         _ = waitForCounts(app)
-        tab(app, 2, labels: arTabs)
+        dock(app, "dock.settings")
 
         // Arabic → English
         let language = app.buttons["settings.language"]
@@ -450,9 +471,9 @@ final class T3_Settings: DAEFTestCase {
         let english = app.buttons["English"].firstMatch
         XCTAssertTrue(english.waitForExistence(timeout: 5), "English in the language menu")
         english.tap()
-        XCTAssertTrue(app.tabBars.buttons["Settings"].waitForExistence(timeout: 10), "tabs switched to English")
-        tab(app, 2, labels: enTabs)
-        let title = app.scrollViews.staticTexts["Settings"].firstMatch  // the page title, not the tab label
+        wait(app.buttons["dock.settings"], label: "Settings", timeout: 10)
+        dock(app, "dock.settings")
+        let title = app.scrollViews.staticTexts["Settings"].firstMatch  // the page title, not the dock label
         XCTAssertTrue(title.waitForExistence(timeout: 10), "Settings title in English")
         note("settings-title-frame", "\(title.frame) window=\(app.windows.firstMatch.frame)")
         XCTAssertLessThan(title.frame.midX, app.windows.firstMatch.frame.width / 2, "English reads left to right")
@@ -463,8 +484,8 @@ final class T3_Settings: DAEFTestCase {
         let arabic = app.buttons["العربية"].firstMatch
         XCTAssertTrue(arabic.waitForExistence(timeout: 5), "Arabic in the language menu")
         arabic.tap()
-        XCTAssertTrue(app.tabBars.buttons["الإعدادات"].waitForExistence(timeout: 10), "tabs back in Arabic")
-        tab(app, 2, labels: arTabs)
+        wait(app.buttons["dock.settings"], label: "الإعدادات", timeout: 10)
+        dock(app, "dock.settings")
         XCTAssertTrue(app.buttons["settings.appearance"].waitForExistence(timeout: 10))
 
         // Light → Dark → Light, read from the screen itself
@@ -494,7 +515,7 @@ final class T3_Settings: DAEFTestCase {
         let app = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
         grantPhotos(app)
         _ = waitForCounts(app)
-        tab(app, 2, labels: arTabs)
+        dock(app, "dock.settings")
 
         let hidden = app.switches["settings.hidden"]
         let faceID = app.switches["settings.faceid"]
@@ -509,7 +530,7 @@ final class T3_Settings: DAEFTestCase {
         app.terminate()
         let again = launch(["-daefSkipOnboarding", "-daefLang", "ar", "-daefAppearance", "light"])
         _ = waitForCounts(again)
-        tab(again, 2, labels: arTabs)
+        dock(again, "dock.settings")
         let hidden2 = again.switches["settings.hidden"]
         let faceID2 = again.switches["settings.faceid"]
         XCTAssertTrue(hidden2.waitForExistence(timeout: 10))

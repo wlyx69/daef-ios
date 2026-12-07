@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import CoreText
 
-// MARK: - Colors (black and white only)
+// MARK: - Colors (DAEF 1.1: warm off-white, ink, one coral)
 
 extension UIColor {
     convenience init(hex: UInt32) {
@@ -17,12 +17,35 @@ extension UIColor {
     }
 }
 
+private func dyn(_ light: UInt32, _ dark: UInt32) -> Color {
+    Color(uiColor: .dynamic(light: light, dark: dark))
+}
+
 extension Color {
-    static let ink = Color(uiColor: .dynamic(light: 0x0A0A0A, dark: 0xF5F5F5))
-    static let ink2 = Color(uiColor: .dynamic(light: 0x6B6B6B, dark: 0xA3A3A3))
-    static let paper = Color(uiColor: .dynamic(light: 0xFFFFFF, dark: 0x000000))
-    static let line = Color(uiColor: .dynamic(light: 0xE6E6E6, dark: 0x262626))
-    static let fill = Color(uiColor: .dynamic(light: 0xF4F4F4, dark: 0x141414))
+    /// Page background.
+    static let paper = dyn(0xF6F1EA, 0x121110)
+    /// Cards and rows.
+    static let surface = dyn(0xFFFDF9, 0x1C1A18)
+    static let line = dyn(0xE9E1D6, 0x2E2A26)
+    static let ink = dyn(0x151413, 0xF6F1EA)
+    static let ink2 = dyn(0x6E645C, 0xA39A91)
+    /// Text on ink.
+    static let inv = dyn(0xFFFDF9, 0x151413)
+    /// Chips, segmented controls, empty tiles.
+    static let fill = dyn(0xEFE7DC, 0x26231F)
+    /// Hearts and badges only; text on coral is ink.
+    static let coral = dyn(0xFF4A2E, 0xFF5A3F)
+    static let hero = dyn(0xF7C9A8, 0x3A2B22)
+    static let heroInk = dyn(0x151413, 0xF6F1EA)
+    static let dock = dyn(0x151413, 0x26231F)
+    static let dockOn = dyn(0xF6F1EA, 0xF6F1EA)
+    static let dockOnInk = dyn(0x151413, 0x151413)
+    static let dockInk = dyn(0xE9E1D6, 0xCFC6BC)
+    static let toggleOn = dyn(0x151413, 0xFF5A3F)
+    /// Inactive page dots.
+    static let dot = dyn(0xD9CFC3, 0x3A3530)
+    /// Fixed near-black for icons drawn on the light heart buttons.
+    static let fixedInk = Color(uiColor: UIColor(hex: 0x151413))
 }
 
 // MARK: - Type (IBM Plex Sans Arabic, bundled)
@@ -70,11 +93,6 @@ enum FontRegistry {
 
 enum Theme {
     static func applyUIKitAppearance() {
-        let item = UITabBarItem.appearance()
-        if let font = UIFont(name: PlexWeight.medium.postScriptName, size: 11) {
-            item.setTitleTextAttributes([.font: font], for: .normal)
-            item.setTitleTextAttributes([.font: font], for: .selected)
-        }
         let nav = UINavigationBar.appearance()
         if let title = UIFont(name: PlexWeight.semibold.postScriptName, size: 17),
            let large = UIFont(name: PlexWeight.semibold.postScriptName, size: 32) {
@@ -92,7 +110,7 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.plex(17, .semibold, relativeTo: .headline))
-            .foregroundStyle(isEnabled ? Color.paper : Color.ink2)
+            .foregroundStyle(isEnabled ? Color.inv : Color.ink2)
             .frame(maxWidth: .infinity, minHeight: 56)
             .padding(.horizontal, 20)
             .background(Capsule().fill(isEnabled ? Color.ink : Color.fill))
@@ -110,7 +128,8 @@ struct SecondaryButtonStyle: ButtonStyle {
             .foregroundStyle(Color.ink)
             .frame(maxWidth: .infinity, minHeight: 56)
             .padding(.horizontal, 20)
-            .background(Capsule().strokeBorder(Color.ink, lineWidth: 1))
+            .background(Capsule().fill(Color.surface))
+            .overlay(Capsule().strokeBorder(Color.line, lineWidth: 1))
             .contentShape(Capsule())
             .opacity(configuration.isPressed ? 0.6 : 1)
     }
@@ -128,6 +147,29 @@ struct QuietButtonStyle: ButtonStyle {
     }
 }
 
+/// Round 44 pt button with a thin border (back, info).
+struct CircleIconButton: View {
+    let systemImage: String
+    let label: String
+    let id: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Color.ink)
+                .frame(width: 44, height: 44)
+                .background(Circle().fill(Color.surface))
+                .overlay(Circle().strokeBorder(Color.line, lineWidth: 1))
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityIdentifier(id)
+    }
+}
+
 // MARK: - Small building blocks
 
 struct Hairline: View {
@@ -138,90 +180,135 @@ struct SectionLabel: View {
     let text: String
     var body: some View {
         Text(text)
-            .font(.plex(14, .medium, relativeTo: .subheadline))
+            .font(.plex(13, .semibold, relativeTo: .footnote))
             .foregroundStyle(Color.ink2)
     }
 }
 
-/// White card with a thin border, the house container.
+/// Warm white card with a thin border, the house container.
 struct Card<Content: View>: View {
+    var radius: CGFloat = 22
     @ViewBuilder var content: Content
     var body: some View {
         VStack(spacing: 0) { content }
-            .background(Color.paper)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.line, lineWidth: 1))
+            .background(Color.surface)
+            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Color.line, lineWidth: 1))
     }
 }
 
-/// The DAEF mark: a bin whose lid handle is a heart.
-struct DAEFMark: Shape {
-    func path(in rect: CGRect) -> Path {
-        // Drawn in a 580 x 724 box (the logo's own grid), then scaled to fit.
-        let w: CGFloat = 580, h: CGFloat = 724
-        let s = min(rect.width / w, rect.height / h)
-        let ox = rect.minX + (rect.width - w * s) / 2 - 222 * s
-        let oy = rect.minY + (rect.height - h * s) / 2 - 150 * s
-        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: ox + x * s, y: oy + y * s) }
-
-        var path = Path()
-        // Heart
-        path.move(to: p(512, 374.7))
-        path.addCurve(to: p(394.1, 230.9), control1: p(512, 374.7), control2: p(394.1, 298.2))
-        path.addCurve(to: p(472.7, 161.3), control1: p(394.1, 189.1), control2: p(433.4, 161.3))
-        path.addCurve(to: p(512, 184.5), control1: p(493.7, 161.3), control2: p(506.8, 170.6))
-        path.addCurve(to: p(551.3, 161.3), control1: p(517.2, 170.6), control2: p(530.3, 161.3))
-        path.addCurve(to: p(629.9, 230.9), control1: p(590.6, 161.3), control2: p(629.9, 189.1))
-        path.addCurve(to: p(512, 374.7), control1: p(629.9, 298.2), control2: p(512, 374.7))
-        path.closeSubpath()
-        // Lid
-        path.addRoundedRect(in: CGRect(origin: p(232, 378.7), size: CGSize(width: 560 * s, height: 58 * s)),
-                            cornerSize: CGSize(width: 29 * s, height: 29 * s))
-        // Bin
-        path.move(to: p(296, 470.7))
-        path.addLine(to: p(728, 470.7))
-        path.addQuadCurve(to: p(749, 492.7), control: p(750, 470.7))
-        path.addLine(to: p(710, 806.7))
-        path.addQuadCurve(to: p(652, 862.7), control: p(708, 862.7))
-        path.addLine(to: p(372, 862.7))
-        path.addQuadCurve(to: p(314, 806.7), control: p(316, 862.7))
-        path.addLine(to: p(275, 492.7))
-        path.addQuadCurve(to: p(296, 470.7), control: p(274, 470.7))
-        path.closeSubpath()
-        // Three slits, cut out with even-odd filling
-        for cx in [394.0, 512.0, 630.0] as [CGFloat] {
-            path.addRoundedRect(in: CGRect(origin: p(cx - 19, 549), size: CGSize(width: 38 * s, height: 219.5 * s)),
-                                cornerSize: CGSize(width: 19 * s, height: 19 * s))
-        }
-        return path
-    }
-}
-
-struct MarkView: View {
-    var color: Color = .ink
+/// The app icon as a small tile (the guardian on its peach gradient).
+struct BrandIconView: View {
+    var size: CGFloat = 34
     var body: some View {
-        DAEFMark().fill(color, style: FillStyle(eoFill: true))
-            .aspectRatio(580.0 / 724.0, contentMode: .fit)
+        Image("BrandIcon")
+            .resizable()
+            .interpolation(.high)
+            .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.29, style: .continuous))
             .accessibilityHidden(true)
     }
 }
 
-/// The app icon, drawn (black tile, white mark).
-struct AppIconView: View {
-    var size: CGFloat = 120
+/// The guardian: a photo card hugging a heart.
+struct MascotView: View {
     var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous)
-            .fill(Color(uiColor: UIColor(hex: 0x000000)))
+        Image("Mascot")
+            .resizable()
+            .interpolation(.high)
+            .scaledToFit()
+            .accessibilityHidden(true)
+    }
+}
+
+/// Peach circle behind art on the big screens.
+struct Halo<Content: View>: View {
+    var size: CGFloat = 260
+    @ViewBuilder var content: Content
+    var body: some View {
+        Circle()
+            .fill(Color.hero)
             .frame(width: size, height: size)
-            .overlay {
-                MarkView(color: .white).frame(height: size * 0.686)
+            .overlay { content }
+    }
+}
+
+// MARK: - Floating dock (replaces the system tab bar)
+
+enum AppTab: Hashable {
+    case home, settings
+}
+
+struct FloatingDock: View {
+    struct Item: Identifiable {
+        let tab: AppTab
+        let title: String
+        let systemImage: String
+        let testID: String
+        var id: AppTab { tab }
+    }
+
+    @Binding var selection: AppTab
+    let items: [Item]
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(items) { item in
+                let on = item.tab == selection
+                Button {
+                    selection = item.tab
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: item.systemImage)
+                            .font(.system(size: 17, weight: .medium))
+                            .accessibilityHidden(true)
+                        Text(item.title)
+                            .font(.plex(13, on ? .semibold : .medium))
+                            .lineLimit(1)
+                    }
+                    .foregroundStyle(on ? Color.dockOnInk : Color.dockInk)
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .background(Capsule().fill(on ? Color.dockOn : Color.clear))
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(item.title)
+                .accessibilityAddTraits(on ? .isSelected : [])
+                .accessibilityIdentifier(item.testID)
             }
-            .overlay {
-                RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous)
-                    .strokeBorder(Color.line, lineWidth: 1)
+        }
+        .padding(6)
+        .background(Capsule().fill(Color.dock))
+        .shadow(color: .black.opacity(0.14), radius: 18, y: 8)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 6)
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+}
+
+// MARK: - Header for pushed screens
+
+struct ScreenHeader: View {
+    let title: String
+    var subtitle: String? = nil
+    let onBack: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            CircleIconButton(systemImage: "chevron.backward", label: L("common.back"), id: "nav.back", action: onBack)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title)
+                    .font(.plex(20, .semibold, relativeTo: .title3))
+                    .accessibilityAddTraits(.isHeader)
+                if let subtitle {
+                    Text(subtitle).font(.plex(13)).foregroundStyle(Color.ink2)
+                }
             }
-            .accessibilityElement()
-            .accessibilityLabel("DAEF")
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(Color.ink)
+        .padding(.horizontal, 20)
+        .frame(minHeight: 56)
     }
 }
 
@@ -264,7 +351,7 @@ struct ToastView: View {
                 .accessibilityIdentifier("toast.action")
             }
         }
-        .foregroundStyle(Color.paper)
+        .foregroundStyle(Color.inv)
         .padding(.horizontal, 20)
         .frame(minHeight: 48)
         .background(Capsule().fill(Color.ink))

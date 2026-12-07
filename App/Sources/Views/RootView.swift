@@ -1,14 +1,20 @@
 import SwiftUI
 
-enum AppTab: Hashable {
-    case home, review, settings
+/// Screens pushed over the main shell (they cover the dock).
+enum Route: Hashable {
+    case review, privacy, history
+}
+
+@MainActor @Observable
+final class Router {
+    var path: [Route] = []
 }
 
 struct RootView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(PhotoLibraryModel.self) private var library
     @Environment(\.scenePhase) private var scenePhase
-    @State private var tab: AppTab = .home
+    @State private var router = Router()
 
     var body: some View {
         ZStack {
@@ -22,10 +28,11 @@ struct RootView: View {
                 PermissionView()
                     .transition(.opacity)
             } else {
-                MainTabs(tab: $tab)
+                MainNavigation(router: router)
                     .transition(.opacity)
             }
         }
+        .environment(router)
         .animation(.easeInOut(duration: 0.25), value: settings.onboarded)
         .animation(.easeInOut(duration: 0.25), value: library.access)
         .task { library.start() }
@@ -40,22 +47,56 @@ struct RootView: View {
     }
 }
 
-struct MainTabs: View {
-    @Binding var tab: AppTab
+struct MainNavigation: View {
+    @Bindable var router: Router
+    @Environment(AppSettings.self) private var settings
+    @Environment(PhotoLibraryModel.self) private var library
 
     var body: some View {
-        TabView(selection: $tab) {
-            HomeView(tab: $tab)
-                .tabItem { Label(L("tab.home"), systemImage: "house") }
-                .tag(AppTab.home)
-            ReviewView()
-                .tabItem { Label(L("tab.review"), systemImage: "square.grid.2x2") }
-                .tag(AppTab.review)
-            SettingsView()
-                .tabItem { Label(L("tab.settings"), systemImage: "slider.horizontal.3") }
-                .tag(AppTab.settings)
+        NavigationStack(path: $router.path) {
+            MainShell()
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .review: ReviewView()
+                    case .privacy: PrivacyView()
+                    case .history: HistoryView()
+                    }
+                }
         }
-        .tint(Color.ink)
+        .fullScreenCover(isPresented: Binding(
+            get: { library.stage != .idle },
+            set: { if !$0 { library.closeDeletion() } }
+        )) {
+            DeletionFlowView()
+                .appEnvironment(settings, library)
+        }
+        .onChange(of: library.stage) { old, new in
+            // A finished cleanup goes back to Home; a cancel stays on Review.
+            if case .done = old, new == .idle { router.path.removeAll() }
+        }
+    }
+}
+
+/// Home and Settings with the floating dock.
+struct MainShell: View {
+    @State private var tab: AppTab = .home
+
+    var body: some View {
+        Group {
+            switch tab {
+            case .home: HomeView()
+            case .settings: SettingsView()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.paper)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            FloatingDock(selection: $tab, items: [
+                .init(tab: .home, title: L("tab.home"), systemImage: "house", testID: "dock.home"),
+                .init(tab: .settings, title: L("tab.settings"), systemImage: "slider.horizontal.3", testID: "dock.settings"),
+            ])
+        }
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 

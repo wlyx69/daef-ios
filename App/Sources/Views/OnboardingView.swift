@@ -29,33 +29,29 @@ struct OnboardingView: View {
 
             TabView(selection: $page) {
                 pageView(index: 0) {
-                    AppIconView(size: 132)
-                } title: {
-                    VStack(spacing: 8) {
-                        Text(verbatim: "DAEF")
-                            .font(.plex(34, .semibold, relativeTo: .largeTitle))
-                            .tracking(2)
-                        Text(L("onboarding.1.title"))
-                            .font(.plex(25, .semibold, relativeTo: .title))
+                    Halo(size: 270) {
+                        MascotView().frame(width: 216, height: 216)
                     }
+                } title: {
+                    Text(L("onboarding.1.title")).font(.plex(30, .semibold, relativeTo: .largeTitle))
                 } copy: {
                     Text(L("onboarding.1.body"))
                 }
                 .tag(0)
 
                 pageView(index: 1) {
-                    bigSymbol("heart.fill")
+                    bigSymbol("heart.fill", color: .coral)
                 } title: {
-                    Text(L("onboarding.2.title")).font(.plex(25, .semibold, relativeTo: .title))
+                    Text(L("onboarding.2.title")).font(.plex(30, .semibold, relativeTo: .largeTitle))
                 } copy: {
                     Text(L("onboarding.2.body"))
                 }
                 .tag(1)
 
                 pageView(index: 2) {
-                    bigSymbol("arrow.uturn.backward")
+                    bigSymbol("arrow.uturn.backward", color: .heroInk)
                 } title: {
-                    Text(L("onboarding.3.title")).font(.plex(25, .semibold, relativeTo: .title))
+                    Text(L("onboarding.3.title")).font(.plex(30, .semibold, relativeTo: .largeTitle))
                 } copy: {
                     Text(L("onboarding.3.body"))
                 }
@@ -68,7 +64,7 @@ struct OnboardingView: View {
                 HStack(spacing: 6) {
                     ForEach(0..<pageCount, id: \.self) { i in
                         Capsule()
-                            .fill(i == page ? Color.ink : Color.line)
+                            .fill(i == page ? Color.ink : Color.dot)
                             .frame(width: i == page ? 22 : 6, height: 6)
                     }
                 }
@@ -115,11 +111,11 @@ struct OnboardingView: View {
         .accessibilityIdentifier("onboarding.page.\(index)")
     }
 
-    private func bigSymbol(_ name: String) -> some View {
-        Image(systemName: name)
-            .font(.system(size: 46, weight: .light))
-            .foregroundStyle(Color.ink)
-            .frame(width: 132, height: 132)
-            .overlay(Circle().strokeBorder(Color.ink, lineWidth: 1.5))
+    private func bigSymbol(_ name: String, color: Color) -> some View {
+        Halo(size: 220) {
+            Image(systemName: name)
+                .font(.system(size: 72, weight: .medium))
+                .foregroundStyle(color)
+        }
     }
 }

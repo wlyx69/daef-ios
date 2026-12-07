@@ -1,15 +1,18 @@
 /* DAEF — English */
 "tab.home" = "Home";
-"tab.review" = "Review";
 "tab.settings" = "Settings";
 
 "home.how" = "How it works";
-"home.toDelete" = "To delete";
+"home.hero.label" = "Goes if you clean now";
+"home.keepTile" = "favorites stay";
+"home.lastRun" = "Last cleanup";
+"home.lastRun.none" = "Not yet";
+"home.clean" = "Clean now";
+"home.seeFavorites" = "See favorites (%@)";
+"review.title" = "Review";
+"review.subtitle" = "Before anything is deleted";
 "home.nothingToDelete" = "Nothing to delete";
 "home.breakdown" = "Photos %@  ·  Videos %@";
-"home.toKeep" = "To keep";
-"home.favorites" = "favorites";
-"home.keptShare" = "%@ of your library stays";
 "home.hiddenProtected" = "Hidden, protected: %@";
 "home.includes" = "Includes";
 "home.photos" = "Photos";
@@ -17,7 +20,6 @@
 "home.noFavorites.title" = "You have no favorites";
 "home.noFavorites.body" = "That means every photo and video will be deleted. Add a heart to what you want to keep, in Review or in the Photos app.";
 "home.deleteButton" = "Delete %@";
-"home.reviewFirst" = "Review before deleting";
 "home.allClean" = "Your library is clean";
 "home.recoverNote" = "Items go to Recently Deleted for 30 days, so you can bring them back";
 
@@ -62,10 +64,9 @@
 "result.freeSpace.step3" = "Tap Select, then Delete All";
 "result.openPhotos" = "Open Photos";
 
-"review.newestFirst" = "Newest first";
 "review.segment.delete" = "To delete %@";
 "review.segment.keep" = "To keep %@";
-"review.hint.delete" = "Tap the heart on anything you want to keep";
+"review.hint.delete" = "Grey goes. Tap the heart on anything you want to keep";
 "review.hint.keep" = "Remove the heart to let it be deleted";
 "review.empty.delete" = "Nothing to delete";
 "review.empty.keep" = "No favorites yet.\nAdd a heart from To delete.";

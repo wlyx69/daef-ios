@@ -1,23 +1,25 @@
 /* DAEF — Arabic (default) */
 "tab.home" = "الرئيسية";
-"tab.review" = "مراجعة";
 "tab.settings" = "الإعدادات";
 
 "home.how" = "كيف يشتغل";
-"home.toDelete" = "بينحذف";
+"home.hero.label" = "بينحذف لو نظّفت الحين";
+"home.keepTile" = "مفضّلة باقية";
+"home.lastRun" = "آخر تنظيف";
+"home.lastRun.none" = "ما نظّفت للحين";
+"home.clean" = "نظّف الحين";
+"home.seeFavorites" = "شوف المفضّلة (%@)";
+"review.title" = "المراجعة";
+"review.subtitle" = "قبل ما ينحذف أي شي";
 "home.nothingToDelete" = "ما فيه شي ينحذف";
 "home.breakdown" = "صور %@  ·  فيديو %@";
-"home.toKeep" = "بيبقى";
-"home.favorites" = "مفضّلة";
-"home.keptShare" = "%@ من مكتبتك بيبقى";
 "home.hiddenProtected" = "المخفية محمية: %@";
 "home.includes" = "يشمل";
 "home.photos" = "الصور";
 "home.videos" = "الفيديو";
 "home.noFavorites.title" = "ما عندك ولا مفضّلة";
-"home.noFavorites.body" = "يعني كل الصور والفيديو بتنحذف. حط قلب على اللي تبيه من «مراجعة» أو من تطبيق الصور.";
+"home.noFavorites.body" = "يعني كل الصور والفيديو بتنحذف. حط قلب على اللي تبيه في المراجعة أو في تطبيق الصور.";
 "home.deleteButton" = "احذف %@";
-"home.reviewFirst" = "راجع قبل الحذف";
 "home.allClean" = "مكتبتك نظيفة";
 "home.recoverNote" = "تروح «المحذوفة مؤخرًا» 30 يوم وتقدر ترجعها";
 
@@ -62,10 +64,9 @@
 "result.freeSpace.step3" = "«اختيار» وبعدها «حذف الكل»";
 "result.openPhotos" = "افتح الصور";
 
-"review.newestFirst" = "الأحدث أولًا";
 "review.segment.delete" = "بينحذف %@";
 "review.segment.keep" = "بيبقى %@";
-"review.hint.delete" = "اضغط القلب على أي صورة تبيها تبقى";
+"review.hint.delete" = "اللي بالرمادي بينحذف، واضغط القلب على أي صورة تنقذها";
 "review.hint.keep" = "شيل القلب من أي صورة عشان تنحذف";
 "review.empty.delete" = "ما فيه شي ينحذف";
 "review.empty.keep" = "ما عندك مفضّلة للحين.\nحط قلب من «بينحذف».";

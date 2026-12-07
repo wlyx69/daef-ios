@@ -58,6 +58,15 @@ enum Fmt {
         return f.string(from: date)
     }
 
+    /// "7 ديسمبر" / "December 7" (no year, Western digits).
+    static func dayMonth(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = AppSettings.shared.language.locale
+        f.setLocalizedDateFormatFromTemplate("d MMMM")
+        return f.string(from: date)
+    }
+
     /// 42 → "0:42", 3725 → "1:02:05".
     static func duration(_ seconds: TimeInterval) -> String {
         let s = Int(seconds.rounded())

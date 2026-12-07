@@ -3,159 +3,158 @@ import SwiftUI
 struct HomeView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(PhotoLibraryModel.self) private var library
-    @Binding var tab: AppTab
+    @Environment(Router.self) private var router
 
-    @State private var showConfirm = false
-    @State private var confirmed = false
     @State private var showHowItWorks = false
     @State private var lastTypeWarning = 0
+    @State private var lastRun: CleanupRun?
 
     private var counts: LibraryCounts { library.counts }
+    private var nothingToDelete: Bool { library.hasLoaded && counts.deleteTotal == 0 }
 
     var body: some View {
         VStack(spacing: 0) {
             topBar
             ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    deleteBlock
-                    // Shown right under the big number so it is seen without scrolling.
+                VStack(alignment: .leading, spacing: 12) {
+                    hero
+                    // Right under the big number so it is seen without scrolling.
                     if library.hasLoaded && counts.keep == 0 && counts.deleteTotal > 0 {
-                        noFavoritesWarning.padding(.top, 18)
+                        noFavoritesWarning
                     }
-                    Hairline().padding(.vertical, 20)
-                    keepBlock
-                    Hairline().padding(.vertical, 20)
-                    typeBlock
+                    HStack(spacing: 12) {
+                        keepTile
+                        lastRunTile
+                    }
+                    typeBar
+                    if counts.hiddenProtected > 0 {
+                        Label(L("home.hiddenProtected", Fmt.n(counts.hiddenProtected)), systemImage: "eye.slash")
+                            .font(.plex(13))
+                            .foregroundStyle(Color.ink2)
+                            .padding(.horizontal, 6)
+                    }
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 12)
-                .padding(.bottom, 24)
+                .padding(.horizontal, 20)
+                .padding(.top, 10)
+                .padding(.bottom, 16)
             }
             .scrollIndicators(.hidden)
-            bottomBar
+            cleanButton
         }
         .background(Color.paper)
-        .sheet(isPresented: $showConfirm, onDismiss: {
-            if confirmed {
-                confirmed = false
-                library.startDeletion()
-            }
-        }) {
-            ConfirmSheet { confirmed = true }
-                .appEnvironment(settings, library)
-        }
         .sheet(isPresented: $showHowItWorks) {
             OnboardingView(mode: .howItWorks) { showHowItWorks = false }
                 .appEnvironment(settings, library)
         }
-        .fullScreenCover(isPresented: Binding(
-            get: { library.stage != .idle },
-            set: { if !$0 { library.closeDeletion() } }
-        )) {
-            DeletionFlowView()
-                .appEnvironment(settings, library)
-        }
         .sensoryFeedback(.warning, trigger: lastTypeWarning)
+        .onAppear { lastRun = CleanupHistory.all().first }
+        .onChange(of: library.stage) { lastRun = CleanupHistory.all().first }
     }
 
     // MARK: Parts
 
     private var topBar: some View {
         HStack(spacing: 10) {
-            MarkView().frame(height: 25)
+            BrandIconView(size: 34)
             Text(verbatim: "DAEF")
-                .font(.plex(20, .semibold, relativeTo: .title3))
-                .tracking(1)
+                .font(.plex(19, .semibold, relativeTo: .title3))
                 .environment(\.layoutDirection, .leftToRight)
             Spacer()
-            Button {
+            CircleIconButton(systemImage: "info", label: L("home.how"), id: "home.how") {
                 showHowItWorks = true
-            } label: {
-                Image(systemName: "info")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(Color.ink)
-                    .frame(width: 40, height: 40)
-                    .overlay(Circle().strokeBorder(Color.line, lineWidth: 1))
-                    .contentShape(Circle())
             }
-            .accessibilityLabel(L("home.how"))
-            .accessibilityIdentifier("home.how")
         }
+        .foregroundStyle(Color.ink)
         .padding(.horizontal, 20)
         .frame(height: 56)
     }
 
-    private var deleteBlock: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            SectionLabel(text: L("home.toDelete"))
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(nothingToDelete ? L("home.nothingToDelete") : L("home.hero.label"))
+                .font(.plex(14, .medium))
             Text(verbatim: library.hasLoaded ? Fmt.n(counts.deleteTotal) : "—")
-                .font(.plexFixed(88, .extraLight))
+                .font(.plexFixed(44, .semibold))
                 .lineLimit(1)
-                .minimumScaleFactor(0.4)
+                .minimumScaleFactor(0.5)
                 .contentTransition(.numericText())
                 .animation(.snappy, value: counts.deleteTotal)
+                .padding(.top, 2)
                 .accessibilityIdentifier("home.deleteCount")
-            if counts.deleteTotal == 0 && library.hasLoaded {
-                Label(L("home.nothingToDelete"), systemImage: "checkmark")
-                    .font(.plex(15, .medium))
-                    .foregroundStyle(Color.ink)
-            } else {
-                Text(L("home.breakdown", Fmt.n(counts.deletePhotos), Fmt.n(counts.deleteVideos)))
-                    .font(.plex(15))
-                    .foregroundStyle(Color.ink2)
-                    .accessibilityIdentifier("home.breakdown")
-            }
+            Text(L("home.breakdown", Fmt.n(counts.deletePhotos), Fmt.n(counts.deleteVideos)))
+                .font(.plex(14))
+                .padding(.top, 4)
+                .accessibilityIdentifier("home.breakdown")
+        }
+        .frame(maxWidth: 210, alignment: .leading)
+        .foregroundStyle(Color.heroInk)
+        .padding(22)
+        .frame(maxWidth: .infinity, minHeight: 176, alignment: .topLeading)
+        .background(alignment: .bottomTrailing) {
+            MascotView()
+                .frame(width: 140, height: 140)
+                .padding(.trailing, 8)
+                .offset(y: 16)
+        }
+        .background(Color.hero)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+    }
+
+    private var keepTile: some View {
+        Tile {
+            Image(systemName: "heart.fill")
+                .font(.system(size: 20))
+                .foregroundStyle(Color.coral)
+        } value: {
+            Text(verbatim: library.hasLoaded ? Fmt.n(counts.keep) : "—")
+                .font(.plexFixed(26, .semibold))
+                .contentTransition(.numericText())
+                .animation(.snappy, value: counts.keep)
+                .accessibilityIdentifier("home.keepCount")
+        } caption: {
+            Text(L("home.keepTile"))
         }
     }
 
-    private var keepBlock: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 8) {
-                Image(systemName: "heart.fill").font(.system(size: 14)).foregroundStyle(Color.ink)
-                SectionLabel(text: L("home.toKeep"))
-            }
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(verbatim: library.hasLoaded ? Fmt.n(counts.keep) : "—")
-                    .font(.plexFixed(48, .light))
-                    .contentTransition(.numericText())
-                    .animation(.snappy, value: counts.keep)
-                    .accessibilityIdentifier("home.keepCount")
-                Text(L("home.favorites"))
-                    .font(.plex(15))
-                    .foregroundStyle(Color.ink2)
-            }
-            RatioBar(kept: counts.keep, total: counts.keep + counts.deleteTotal)
-                .padding(.top, 14)
-            Text(L("home.keptShare", Fmt.percent(counts.keep, of: counts.keep + counts.deleteTotal)))
-                .font(.plex(13))
+    private var lastRunTile: some View {
+        Tile {
+            Image(systemName: "clock.arrow.circlepath")
+                .font(.system(size: 19))
+                .foregroundStyle(Color.ink)
+        } value: {
+            Text(lastRun.map { Fmt.dayMonth($0.date) } ?? L("home.lastRun.none"))
+                .font(.plex(17, .semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .accessibilityIdentifier("home.lastRun")
+        } caption: {
+            Text(L("home.lastRun"))
+        }
+    }
+
+    private var typeBar: some View {
+        HStack(spacing: 6) {
+            Text(L("home.includes"))
+                .font(.plex(13, .medium))
                 .foregroundStyle(Color.ink2)
-                .padding(.top, 6)
-            if counts.hiddenProtected > 0 {
-                Text(L("home.hiddenProtected", Fmt.n(counts.hiddenProtected)))
-                    .font(.plex(13))
-                    .foregroundStyle(Color.ink2)
+                .padding(.horizontal, 12)
+            Spacer(minLength: 4)
+            TypeChip(title: L("home.photos"), isOn: settings.includePhotos, id: "home.chip.photos") {
+                toggle(photos: true)
+            }
+            TypeChip(title: L("home.videos"), isOn: settings.includeVideos, id: "home.chip.videos") {
+                toggle(photos: false)
             }
         }
-    }
-
-    private var typeBlock: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionLabel(text: L("home.includes"))
-            HStack(spacing: 10) {
-                TypeChip(title: L("home.photos"), isOn: settings.includePhotos, id: "home.chip.photos") {
-                    toggle(photos: true)
-                }
-                TypeChip(title: L("home.videos"), isOn: settings.includeVideos, id: "home.chip.videos") {
-                    toggle(photos: false)
-                }
-            }
-        }
+        .padding(4)
+        .background(Capsule().fill(Color.fill))
     }
 
     private var noFavoritesWarning: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "exclamationmark.triangle")
-                .font(.system(size: 18, weight: .medium))
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.system(size: 17))
+                .foregroundStyle(Color.coral)
             VStack(alignment: .leading, spacing: 4) {
                 Text(L("home.noFavorites.title")).font(.plex(15, .semibold))
                 Text(L("home.noFavorites.body")).font(.plex(14)).foregroundStyle(Color.ink2)
@@ -164,43 +163,41 @@ struct HomeView: View {
         .foregroundStyle(Color.ink)
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.ink, lineWidth: 1))
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.surface))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Color.coral, lineWidth: 1.5))
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("home.noFavorites")
     }
 
-    private var bottomBar: some View {
-        VStack(spacing: 6) {
-            Button {
-                showConfirm = true
-            } label: {
-                if library.hasLoaded && counts.deleteTotal == 0 {
-                    Label(L("home.allClean"), systemImage: "checkmark")
-                } else {
-                    Label {
-                        Text(L("home.deleteButton", Fmt.n(counts.deleteTotal)))
-                    } icon: {
-                        Image(systemName: "trash")
+    @ViewBuilder
+    private var cleanButton: some View {
+        Group {
+            if nothingToDelete && counts.keep > 0 {
+                // Nothing to clean: the button still opens Review, on the favorites.
+                Button {
+                    router.path.append(.review)
+                } label: {
+                    Label(L("home.seeFavorites", Fmt.n(counts.keep)), systemImage: "heart")
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            } else {
+                Button {
+                    router.path.append(.review)
+                } label: {
+                    if nothingToDelete {
+                        Label(L("home.allClean"), systemImage: "checkmark")
+                    } else {
+                        Text(L("home.clean"))
                     }
                 }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(!library.hasLoaded || nothingToDelete)
             }
-            .buttonStyle(PrimaryButtonStyle())
-            .disabled(!library.hasLoaded || counts.deleteTotal == 0)
-            .accessibilityIdentifier("home.delete")
-
-            Button(L("home.reviewFirst")) { tab = .review }
-                .buttonStyle(QuietButtonStyle())
-                .accessibilityIdentifier("home.reviewFirst")
-
-            Text(L("home.recoverNote"))
-                .font(.plex(12, relativeTo: .caption))
-                .foregroundStyle(Color.ink2)
-                .multilineTextAlignment(.center)
         }
+        .accessibilityIdentifier("home.clean")
         .padding(.horizontal, 20)
-        .padding(.top, 10)
+        .padding(.top, 8)
         .padding(.bottom, 12)
-        .background(Color.paper)
     }
 
     private func toggle(photos: Bool) {
@@ -214,6 +211,31 @@ struct HomeView: View {
     }
 }
 
+/// Small card on Home: an icon at the top, a value and a caption at the bottom.
+struct Tile<Icon: View, Value: View, Caption: View>: View {
+    @ViewBuilder var icon: Icon
+    @ViewBuilder var value: Value
+    @ViewBuilder var caption: Caption
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            icon
+            Spacer(minLength: 10)
+            value
+            caption
+                .font(.plex(13))
+                .foregroundStyle(Color.ink2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(Color.ink)
+        .padding(16)
+        .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color.surface))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.line, lineWidth: 1))
+    }
+}
+
 struct TypeChip: View {
     let title: String
     let isOn: Bool
@@ -224,38 +246,18 @@ struct TypeChip: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Image(systemName: isOn ? "checkmark" : "plus")
-                    .font(.system(size: 13, weight: .semibold))
-                Text(title).font(.plex(15, .medium))
+                    .font(.system(size: 12, weight: .bold))
+                Text(title).font(.plex(14, .medium))
             }
-            .foregroundStyle(isOn ? Color.paper : Color.ink)
-            .padding(.horizontal, 16)
-            .frame(minHeight: 40)
-            .background(Capsule().fill(isOn ? Color.ink : Color.clear))
-            .overlay(Capsule().strokeBorder(Color.ink, lineWidth: 1))
+            .foregroundStyle(isOn ? Color.inv : Color.ink)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 36)
+            .background(Capsule().fill(isOn ? Color.ink : Color.surface))
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])
         .accessibilityIdentifier(id)
         .sensoryFeedback(.selection, trigger: isOn)
-    }
-}
-
-/// Thin bar: the black part is what stays.
-struct RatioBar: View {
-    let kept: Int
-    let total: Int
-
-    var body: some View {
-        GeometryReader { geo in
-            let share = total > 0 ? CGFloat(kept) / CGFloat(total) : 0
-            let width = kept > 0 ? max(6, geo.size.width * share) : 0
-            ZStack(alignment: .leading) {
-                Capsule().fill(Color.line)
-                Capsule().fill(Color.ink).frame(width: width)
-            }
-        }
-        .frame(height: 6)
-        .accessibilityHidden(true)
     }
 }

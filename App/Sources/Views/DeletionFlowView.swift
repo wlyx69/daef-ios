@@ -38,9 +38,13 @@ private struct WaitingView: View {
 
     var body: some View {
         VStack(spacing: 18) {
+            Halo(size: 170) {
+                MascotView().frame(width: 120, height: 120)
+            }
             ProgressView()
                 .controlSize(.large)
                 .tint(Color.ink)
+                .padding(.top, 6)
             Text(title)
                 .font(.plex(22, .semibold, relativeTo: .title2))
                 .accessibilityIdentifier(id)
@@ -61,9 +65,10 @@ private struct StuckView: View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
             Image(systemName: "hourglass")
-                .font(.system(size: 30, weight: .light))
+                .font(.system(size: 28, weight: .medium))
                 .frame(width: 64, height: 64)
-                .overlay(Circle().strokeBorder(Color.ink, lineWidth: 1.5))
+                .background(Circle().fill(Color.hero))
+                .foregroundStyle(Color.heroInk)
             Text(L("flow.stuck.title"))
                 .font(.plex(24, .semibold, relativeTo: .title2))
                 .accessibilityIdentifier("flow.stuck")
@@ -76,7 +81,9 @@ private struct StuckView: View {
                 StepRow(number: 3, text: L("flow.stuck.step3"))
             }
             .padding(18)
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.ink, lineWidth: 1))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.surface))
+            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Color.line, lineWidth: 1))
             Spacer()
             Button(L("common.back")) { library.closeDeletion() }
                 .buttonStyle(PrimaryButtonStyle())
@@ -98,9 +105,9 @@ private struct MessageView: View {
         VStack(spacing: 18) {
             Spacer()
             Image(systemName: icon)
-                .font(.system(size: 28, weight: .light))
-                .frame(width: 72, height: 72)
-                .overlay(Circle().strokeBorder(Color.ink, lineWidth: 1.5))
+                .font(.system(size: 28, weight: .medium))
+                .frame(width: 76, height: 76)
+                .background(Circle().fill(Color.fill))
             Text(title)
                 .font(.plex(24, .semibold, relativeTo: .title2))
                 .accessibilityIdentifier(id)
@@ -126,8 +133,8 @@ struct StepRow: View {
         HStack(alignment: .top, spacing: 12) {
             Text(verbatim: "\(number)")
                 .font(.plexFixed(12, .medium))
-                .frame(width: 24, height: 24)
-                .overlay(Circle().strokeBorder(Color.ink, lineWidth: 1))
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(Color.fill))
             Text(text)
                 .font(.plex(15))
                 .fixedSize(horizontal: false, vertical: true)
@@ -148,16 +155,15 @@ private struct ResultView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: 0) {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 30, weight: .light))
-                        .frame(width: 76, height: 76)
-                        .overlay(Circle().strokeBorder(Color.ink, lineWidth: 1.5))
-                        .padding(.top, 40)
+                    Halo(size: 170) {
+                        MascotView().frame(width: 128, height: 128)
+                    }
+                    .padding(.top, 28)
                     Text(L("result.title"))
                         .font(.plex(26, .semibold, relativeTo: .title))
                         .padding(.top, 22)
                     Text(verbatim: Fmt.n(deleted))
-                        .font(.plexFixed(76, .extraLight))
+                        .font(.plexFixed(64, .semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.4)
                         .padding(.top, 6)
@@ -166,12 +172,12 @@ private struct ResultView: View {
                         .font(.plex(16))
                         .foregroundStyle(Color.ink2)
                     HStack(spacing: 8) {
-                        Image(systemName: "heart.fill").font(.system(size: 13))
+                        Image(systemName: "heart.fill").font(.system(size: 13)).foregroundStyle(Color.coral)
                         Text(L("result.kept", Fmt.n(kept))).font(.plex(15, .medium))
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
-                    .overlay(Capsule().strokeBorder(Color.line, lineWidth: 1))
+                    .background(Capsule().fill(Color.fill))
                     .padding(.top, 14)
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("result.kept")
@@ -184,8 +190,9 @@ private struct ResultView: View {
                     }
                     .padding(18)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.ink, lineWidth: 1))
-                    .padding(.top, 30)
+                    .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.surface))
+                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Color.line, lineWidth: 1))
+                    .padding(.top, 26)
                 }
                 .foregroundStyle(Color.ink)
                 .padding(.horizontal, 24)
